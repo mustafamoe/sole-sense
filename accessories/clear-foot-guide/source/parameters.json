@@ -1,0 +1,115 @@
+{
+  "revision": "P03",
+  "status": "FIT PROTOTYPE - FOUR USER-REFERENCE SITES; EXACT POSITIONS UNVALIDATED",
+  "acrylic_thickness_mm_assumed": 3.0,
+  "sizes": [
+    {
+      "id": "F140",
+      "foot_length_mm": 140,
+      "forefoot_width_mm": 65,
+      "windows_mm": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_fraction_width": 0.31,
+          "x_offset_mm": 5,
+          "y_fraction_length_from_toe": 0.06,
+          "width_mm": 14,
+          "height_mm": 16
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_fraction_width": 0.37,
+          "y_fraction_length_from_toe": 0.29,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_fraction_width": 0,
+          "y_fraction_length_from_toe": 0.28,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_fraction_width": -0.35,
+          "y_fraction_length_from_toe": 0.36,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "id": "F180",
+      "foot_length_mm": 180,
+      "forefoot_width_mm": 78
+    },
+    {
+      "id": "F220",
+      "foot_length_mm": 220,
+      "forefoot_width_mm": 90
+    },
+    {
+      "id": "F260",
+      "foot_length_mm": 260,
+      "forefoot_width_mm": 104
+    },
+    {
+      "id": "F300",
+      "foot_length_mm": 300,
+      "forefoot_width_mm": 116
+    }
+  ],
+  "concept_windows": [
+    {
+      "id": "1",
+      "region": "Great toe",
+      "x_fraction_width": 0.31,
+      "x_offset_mm": 5,
+      "y_fraction_length_from_toe": 0.06,
+      "width_mm": 18,
+      "height_mm": 18
+    },
+    {
+      "id": "2",
+      "region": "First metatarsal (inner ball)",
+      "x_fraction_width": 0.37,
+      "y_fraction_length_from_toe": 0.29,
+      "width_mm": 18,
+      "height_mm": 18
+    },
+    {
+      "id": "3",
+      "region": "Third metatarsal (middle ball)",
+      "x_fraction_width": 0,
+      "y_fraction_length_from_toe": 0.28,
+      "width_mm": 18,
+      "height_mm": 18
+    },
+    {
+      "id": "4",
+      "region": "Fifth metatarsal (outer ball)",
+      "x_fraction_width": -0.35,
+      "y_fraction_length_from_toe": 0.36,
+      "width_mm": 18,
+      "height_mm": 18
+    }
+  ],
+  "minimum_web_mm": 5,
+  "note": "Reference-inspired contour, not a patient tracing. Nominal L/W plus 16 mm overall construction allowance, not a uniform offset. Positions are engineering starting points. Per-size windows_mm overrides require all four IDs. x is positive toward the medial side of the right sole; y starts at the toe datum 8 mm below plate top.",
+  "site_source": {
+    "file": "accessories/clear-foot-guide/reference/user_four_site_reference.png",
+    "description": "User-supplied Figure 2: four marked sites; user instruction supersedes earlier seven-site hardware brief.",
+    "required_site_ids": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "outline_allowance_mm": 8
+}

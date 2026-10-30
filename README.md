@@ -20,6 +20,7 @@ The device explores interchangeable pressure and vibration heads, a replaceable 
 | Understand the mechanism | [Inside the head](revisions/R08/previews/02_Inside_Head.png) · [Exploded cassette](revisions/R08/previews/03_Exploded_Cassette.png) · [Printed flexure](revisions/R08/previews/04_Printable_Cassette.png) |
 | Work on electronics or calibration | [Wiring and calibration](revisions/R08/docs/WIRING_AND_CALIBRATION.md) · [Calibration log](revisions/R08/docs/calibration_log_template.csv) |
 | Start device software | [Firmware workspace](firmware/) · [Software workspace](software/) |
+| Review the clear acrylic sole guide | [P03 four-point sole template](accessories/clear-foot-guide/README.md) · [Overview](accessories/clear-foot-guide/previews/P03_overview.png) · foot-shaped contour, five sizes, left/right SVG and DXF; exact positions unvalidated |
 
 Use R08 **chassis 42, carriage 44, bridge 55 and ONE cassette 57/58/59 together**. The three beam widths (0.8/1.0/1.2 mm) are test alternatives, not force ratings. The real magnet, Hall sensor and fasteners remain. Start with coupons and inspect the beam toolpaths. 3MF files contain geometry only.
 
@@ -37,6 +38,7 @@ See [engineering notes](revisions/R08/docs/ENGINEERING_NOTES.md) and [R07 → R0
 ## Assembly and printing
 
 - [R08 assembly video, 4:43](output/video/SoleSense_R08_Assembly_Guide.mp4) and [illustrated assembly PDF](output/pdf/SoleSense_R08_Head_Assembly_Guide.pdf): numbered parts, hardware inventory, screw directions, bridge removal, sensor orientation and bench checks.
+- [Vibration-head assembly video, 3:28](output/video/SoleSense_R08_Vibration_Head_Assembly.mp4): motor installation, lead restraint, external 3 V bench test, cap screws and mechanical collar check. [Guide notes and sources](guides/R08-vibration-head/README.md) record the unvalidated cap-screw fit and unfinished electrical contacts.
 - [Assembly guide sources](guides/R08-head-assembly/README.md): editable scenes, narration and production scripts.
 - [Prepared R08 print projects](printing/R08/README.md), [fine-finish settings](printing/R08/fine_finish/README.md), [optimized orientations](printing/R08/orientation_optimized/README.md) and [replacement-part plate](printing/R08/reprint_skipped/README.md).
 
@@ -48,6 +50,7 @@ See [engineering notes](revisions/R08/docs/ENGINEERING_NOTES.md) and [R07 → R0
 | `revisions/SoleSense_R08_Print_and_Build.zip` | Self-contained R08 build package |
 | `printing/R08/` | Prepared print projects, layouts and slicing records for R08 |
 | `guides/R08-head-assembly/` | Illustrated assembly guide sources and assets |
+| `guides/R08-vibration-head/` | Vibration-head video sources, narration and CAD illustrations |
 | `output/` | R08 assembly video, subtitles and PDF |
 | `firmware/` | Future device firmware |
 | `software/` | Future calibration tools and companion software |

@@ -1,0 +1,68 @@
+{
+  "inputs": [
+    {
+      "path": "revisions/R08/reference/10_Vibration_Head_Body.stl",
+      "sha256": "c00799709e56d4c5866c4fb3dd1242608d0ebae8088be10612d88cef5f9e0687"
+    },
+    {
+      "path": "revisions/R08/reference/11_Vibration_Dome_Cap.stl",
+      "sha256": "18e196224435b67cae6d4f30a5c87ba63f5b4357eb52db9b0d73b0bd02f2a8a2"
+    },
+    {
+      "path": "revisions/R08/reference/REF_CoinMotor_10x2p7.stl",
+      "sha256": "91df01ef7db888c2bc607e58afe69b5c4effa18d7d84ee97ab19ad4597df6d4a"
+    },
+    {
+      "path": "revisions/R08/reference/REF_Vibration_Driver_Reserve_6x20x10.stl",
+      "sha256": "9c3bc429a882bc717ab8bb23c69bd8b2519cbf3472f7cc12cc9b3ab37c70e026"
+    },
+    {
+      "path": "revisions/R08/reference/01_Handle_Lower.stl",
+      "sha256": "05d775593d4bb354da4072a7b9ee57f1ea5175c7d49302c164cda4371930bbca"
+    },
+    {
+      "path": "revisions/R08/reference/02_Handle_Upper.stl",
+      "sha256": "fb318732bba0115901738c36932c9f41c912c57230417d54be17574913b8c725"
+    },
+    {
+      "path": "revisions/R08/reference/12_Button_Cap.stl",
+      "sha256": "62779333e35309039b21505c59027544c4768ba475ea87bf826cfcbe358acb75"
+    },
+    {
+      "path": "revisions/R08/reference/32_Collar_Safety_Slider.stl",
+      "sha256": "8c8fe1146704452cdda8aac4ffbce8405b021b4ce87c8191ba8326de8c97ceaa"
+    },
+    {
+      "path": "revisions/R08/reference/33_Captive_Collar_Right.stl",
+      "sha256": "a83c1c6a3003f7f308da893cc50dba1d5fe90f1948b5c787461e6f33fc61d5b5"
+    },
+    {
+      "path": "revisions/R08/reference/40_Captive_Collar_Left.stl",
+      "sha256": "6e802ad9be9fa798e20149e2a898fcfd6b7041464c160f239f5efd175c8f9a8f"
+    },
+    {
+      "path": "revisions/R08/reference/REF_OLED_Adafruit938_35p6x33x6p2.stl",
+      "sha256": "6b04ba56f928dba7a79f58c7b7b74a8e75298784599c191c40283f20cd058d5f"
+    },
+    {
+      "path": "revisions/R08/cad/10_Vibration_Head_Body.step",
+      "sha256": "52ac5f23afab9f6aba011d4f103e689471b0331f5698751eafd16fc89854d2b5"
+    },
+    {
+      "path": "revisions/R08/cad/11_Vibration_Dome_Cap.step",
+      "sha256": "496c81799dbeb1cb2a5ec5fea7f5561c7799fb14adad459facd19f11f05736f6"
+    }
+  ],
+  "manufacturer_sources": [
+    {
+      "url": "https://www.adafruit.com/product/1201",
+      "purpose": "Motor identity, dimensions, lead polarity"
+    },
+    {
+      "url": "https://cdn-shop.adafruit.com/product-files/1201/P1012_datasheet.pdf",
+      "purpose": "Rated DC 3.0 V; operating 2.5\u20133.8 V; preferred over legacy supply note"
+    }
+  ],
+  "historical_source_commit": "cf30348",
+  "status": "Reference-based assembly illustration; not a record of physical assembly or electrical validation"
+}

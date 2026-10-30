@@ -1,0 +1,163 @@
+1
+00:00:00,700 --> 00:00:02,962
+This is the SoleSense vibration head.
+
+2
+00:00:03,182 --> 00:00:11,230
+We will fit the coin motor to dome cap eleven, route the wiring through body ten, close the cap, and check the mechanical handle connection.
+
+3
+00:00:14,700 --> 00:00:18,169
+Clean the motor pocket, wire notch and three cap bosses.
+
+4
+00:00:18,389 --> 00:00:19,601
+Dry-fit the cap.
+
+5
+00:00:19,821 --> 00:00:27,157
+The old hardware list suggests M two point five by eight screws, but the body pilots are nominally two point five millimetres.
+
+6
+00:00:27,377 --> 00:00:29,432
+Test actual thread grip first.
+
+7
+00:00:29,652 --> 00:00:34,293
+If a screw spins freely, stop and resolve the fastener fit before proceeding.
+
+8
+00:00:41,700 --> 00:00:43,186
+Turn cap eleven over.
+
+9
+00:00:43,406 --> 00:00:46,367
+The motor fits into the central pocket behind the dome.
+
+10
+00:00:46,587 --> 00:00:50,051
+Use a thin compatible adhesive bond against the pocket floor.
+
+11
+00:00:50,271 --> 00:00:54,465
+Seat the disc flat and guide its leads through the side notch without pinching them.
+
+12
+00:00:54,685 --> 00:00:57,562
+Press on the motor body, then let the bond cure.
+
+13
+00:01:04,700 --> 00:01:09,505
+The upper cavity reserves twenty by ten by six millimetres for a small motor driver.
+
+14
+00:01:09,725 --> 00:01:13,476
+The green block is a size envelope, not a finished circuit board.
+
+15
+00:01:13,696 --> 00:01:19,510
+Check your assembled board, insulate exposed solder joints, and secure it with an adhesive pad.
+
+16
+00:01:19,730 --> 00:01:21,981
+Keep all three cap screw paths clear.
+
+17
+00:01:25,700 --> 00:01:28,575
+Route the motor leads along the fixed side of the chamber.
+
+18
+00:01:28,795 --> 00:01:33,489
+Use the two internal anchors for strain relief, without crushing the insulation.
+
+19
+00:01:33,709 --> 00:01:36,384
+Leave enough slack to remove the cap for service.
+
+20
+00:01:36,604 --> 00:01:40,015
+Keep the bundle away from the cap rim and all three screw bosses.
+
+21
+00:01:40,235 --> 00:01:42,440
+The illustrated wire route is schematic.
+
+22
+00:01:46,700 --> 00:01:50,345
+Test with the head open, using a current-limited bench supply.
+
+23
+00:01:50,565 --> 00:01:56,940
+The reference motor datasheet rates it at three volts, with a two point five to three point eight volt operating range.
+
+24
+00:01:57,160 --> 00:02:00,183
+Use a suitable driver and a common control ground.
+
+25
+00:02:00,403 --> 00:02:03,867
+Verify flyback protection and start-stop operation.
+
+26
+00:02:04,087 --> 00:02:09,779
+Do not wire the motor directly to a G P I O, or copy the old five volt motor-rail note.
+
+27
+00:02:14,700 --> 00:02:15,867
+Disconnect power.
+
+28
+00:02:16,087 --> 00:02:20,857
+Check that the wires remain clear, then align the three cap holes with the body bosses.
+
+29
+00:02:21,077 --> 00:02:23,007
+Seat the cap without forcing it.
+
+30
+00:02:23,227 --> 00:02:28,030
+Insert the three fit-tested screws from the dome side and tighten gently in small turns.
+
+31
+00:02:28,250 --> 00:02:32,396
+The model leaves a small flange gap; do not crush the print to remove it.
+
+32
+00:02:36,700 --> 00:02:39,685
+For a mechanical fit check, keep power off.
+
+33
+00:02:39,905 --> 00:02:46,045
+Pull the safety slider five millimetres toward the handle heel, then turn the collar thirty degrees to unlock it.
+
+34
+00:02:46,265 --> 00:02:48,340
+Align the head key and insert straight.
+
+35
+00:02:48,560 --> 00:02:51,950
+Turn the collar back to its stop and push the slider forward.
+
+36
+00:02:52,170 --> 00:02:54,167
+The head itself does not rotate.
+
+37
+00:02:54,387 --> 00:03:00,214
+The R eight electrical contacts are still unfinished; this step does not establish a powered connection.
+
+38
+00:03:07,700 --> 00:03:11,193
+Check cap retention, motor bonding and wire clearance.
+
+39
+00:03:11,413 --> 00:03:16,505
+During bench testing, stop for loose parts, unusual heating or abnormal current.
+
+40
+00:03:16,725 --> 00:03:20,665
+Measure vibration at the assembled dome before assigning an output level.
+
+41
+00:03:20,885 --> 00:03:25,239
+The motor speed alone does not establish a calibrated vibration stimulus.

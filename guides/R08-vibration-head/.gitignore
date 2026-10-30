@@ -1,0 +1,5 @@
+assets/audio/
+assets/motion/
+previews/
+__pycache__/
+*.blend1

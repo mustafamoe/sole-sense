@@ -1,0 +1,648 @@
+{
+  "status": "PASS: geometry and file integrity only",
+  "revision": "P03",
+  "site_source": {
+    "file": "accessories/clear-foot-guide/reference/user_four_site_reference.png",
+    "description": "User-supplied Figure 2: four marked sites; user instruction supersedes earlier seven-site hardware brief.",
+    "required_site_ids": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "units": "mm",
+  "physical_tests_performed": false,
+  "checks": [
+    "Exactly four unique user-reference site IDs per windowed template",
+    "Simple cut polygons without crossed edges",
+    "Windows inside boundary",
+    "No overlapping apertures",
+    "Sampled material webs >= 5 mm",
+    "Engravings inside material and clear of apertures",
+    "Left/right outline and aperture mirroring",
+    "DXF audit and units",
+    "Five closed cut loops per windowed SVG/DXF",
+    "SVG XML parsing"
+  ],
+  "not_checked": [
+    "Exact clinical site positions",
+    "Patient fit",
+    "Material suitability",
+    "Laser kerf",
+    "Probe clearance",
+    "Structural strength"
+  ],
+  "parts": [
+    {
+      "file": "P03_F140_L_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 140,
+      "nominal_forefoot_width_mm": 65,
+      "plate_width_mm": 81.0,
+      "plate_length_mm": 156.0,
+      "svg_canvas_mm": [
+        89.0,
+        164.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F140_L_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 140,
+      "nominal_forefoot_width_mm": 65,
+      "plate_width_mm": 81.0,
+      "plate_length_mm": 156.0,
+      "svg_canvas_mm": [
+        89.0,
+        164.0
+      ],
+      "min_sampled_web_mm": 5.102,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": -25.15,
+          "y_mm": 16.4,
+          "width_mm": 14,
+          "height_mm": 16
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": -24.05,
+          "y_mm": 48.599999999999994,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 47.2,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": 22.75,
+          "y_mm": 58.4,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F140_R_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 140,
+      "nominal_forefoot_width_mm": 65,
+      "plate_width_mm": 81.0,
+      "plate_length_mm": 156.0,
+      "svg_canvas_mm": [
+        89.0,
+        164.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F140_R_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 140,
+      "nominal_forefoot_width_mm": 65,
+      "plate_width_mm": 81.0,
+      "plate_length_mm": 156.0,
+      "svg_canvas_mm": [
+        89.0,
+        164.0
+      ],
+      "min_sampled_web_mm": 5.102,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": 25.15,
+          "y_mm": 16.4,
+          "width_mm": 14,
+          "height_mm": 16
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": 24.05,
+          "y_mm": 48.599999999999994,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 47.2,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": -22.75,
+          "y_mm": 58.4,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F180_L_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 180,
+      "nominal_forefoot_width_mm": 78,
+      "plate_width_mm": 94.0,
+      "plate_length_mm": 196.0,
+      "svg_canvas_mm": [
+        102.0,
+        204.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F180_L_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 180,
+      "nominal_forefoot_width_mm": 78,
+      "plate_width_mm": 94.0,
+      "plate_length_mm": 196.0,
+      "svg_canvas_mm": [
+        102.0,
+        204.0
+      ],
+      "min_sampled_web_mm": 5.497,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": -29.18,
+          "y_mm": 18.799999999999997,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": -28.86,
+          "y_mm": 60.199999999999996,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 58.400000000000006,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": 27.299999999999997,
+          "y_mm": 72.8,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F180_R_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 180,
+      "nominal_forefoot_width_mm": 78,
+      "plate_width_mm": 94.0,
+      "plate_length_mm": 196.0,
+      "svg_canvas_mm": [
+        102.0,
+        204.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F180_R_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 180,
+      "nominal_forefoot_width_mm": 78,
+      "plate_width_mm": 94.0,
+      "plate_length_mm": 196.0,
+      "svg_canvas_mm": [
+        102.0,
+        204.0
+      ],
+      "min_sampled_web_mm": 5.497,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": 29.18,
+          "y_mm": 18.799999999999997,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": 28.86,
+          "y_mm": 60.199999999999996,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 58.400000000000006,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": -27.299999999999997,
+          "y_mm": 72.8,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F220_L_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 220,
+      "nominal_forefoot_width_mm": 90,
+      "plate_width_mm": 106.0,
+      "plate_length_mm": 236.0,
+      "svg_canvas_mm": [
+        114.0,
+        244.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F220_L_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 220,
+      "nominal_forefoot_width_mm": 90,
+      "plate_width_mm": 106.0,
+      "plate_length_mm": 236.0,
+      "svg_canvas_mm": [
+        114.0,
+        244.0
+      ],
+      "min_sampled_web_mm": 7.747,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": -32.9,
+          "y_mm": 21.2,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": -33.3,
+          "y_mm": 71.8,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 69.60000000000001,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": 31.499999999999996,
+          "y_mm": 87.2,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F220_R_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 220,
+      "nominal_forefoot_width_mm": 90,
+      "plate_width_mm": 106.0,
+      "plate_length_mm": 236.0,
+      "svg_canvas_mm": [
+        114.0,
+        244.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F220_R_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 220,
+      "nominal_forefoot_width_mm": 90,
+      "plate_width_mm": 106.0,
+      "plate_length_mm": 236.0,
+      "svg_canvas_mm": [
+        114.0,
+        244.0
+      ],
+      "min_sampled_web_mm": 7.747,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": 32.9,
+          "y_mm": 21.2,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": 33.3,
+          "y_mm": 71.8,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 69.60000000000001,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": -31.499999999999996,
+          "y_mm": 87.2,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F260_L_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 260,
+      "nominal_forefoot_width_mm": 104,
+      "plate_width_mm": 120.0,
+      "plate_length_mm": 276.0,
+      "svg_canvas_mm": [
+        128.0,
+        284.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F260_L_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 260,
+      "nominal_forefoot_width_mm": 104,
+      "plate_width_mm": 120.0,
+      "plate_length_mm": 276.0,
+      "svg_canvas_mm": [
+        128.0,
+        284.0
+      ],
+      "min_sampled_web_mm": 10.479,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": -37.24,
+          "y_mm": 23.6,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": -38.48,
+          "y_mm": 83.39999999999999,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 80.80000000000001,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": 36.4,
+          "y_mm": 101.6,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F260_R_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 260,
+      "nominal_forefoot_width_mm": 104,
+      "plate_width_mm": 120.0,
+      "plate_length_mm": 276.0,
+      "svg_canvas_mm": [
+        128.0,
+        284.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F260_R_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 260,
+      "nominal_forefoot_width_mm": 104,
+      "plate_width_mm": 120.0,
+      "plate_length_mm": 276.0,
+      "svg_canvas_mm": [
+        128.0,
+        284.0
+      ],
+      "min_sampled_web_mm": 10.479,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": 37.24,
+          "y_mm": 23.6,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": 38.48,
+          "y_mm": 83.39999999999999,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 80.80000000000001,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": -36.4,
+          "y_mm": 101.6,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F300_L_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 300,
+      "nominal_forefoot_width_mm": 116,
+      "plate_width_mm": 132.0,
+      "plate_length_mm": 316.0,
+      "svg_canvas_mm": [
+        140.0,
+        324.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F300_L_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 300,
+      "nominal_forefoot_width_mm": 116,
+      "plate_width_mm": 132.0,
+      "plate_length_mm": 316.0,
+      "svg_canvas_mm": [
+        140.0,
+        324.0
+      ],
+      "min_sampled_web_mm": 12.817,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": -40.96,
+          "y_mm": 26.0,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": -42.92,
+          "y_mm": 95.0,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 92.00000000000001,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": 40.599999999999994,
+          "y_mm": 116.0,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    },
+    {
+      "file": "P03_F300_R_blank_FIT_ONLY",
+      "nominal_foot_length_mm": 300,
+      "nominal_forefoot_width_mm": 116,
+      "plate_width_mm": 132.0,
+      "plate_length_mm": 316.0,
+      "svg_canvas_mm": [
+        140.0,
+        324.0
+      ],
+      "min_sampled_web_mm": null,
+      "cut_loops": 1,
+      "windows": []
+    },
+    {
+      "file": "P03_F300_R_concept_FIT_ONLY",
+      "nominal_foot_length_mm": 300,
+      "nominal_forefoot_width_mm": 116,
+      "plate_width_mm": 132.0,
+      "plate_length_mm": 316.0,
+      "svg_canvas_mm": [
+        140.0,
+        324.0
+      ],
+      "min_sampled_web_mm": 12.817,
+      "cut_loops": 5,
+      "windows": [
+        {
+          "id": "1",
+          "region": "Great toe",
+          "x_mm": 40.96,
+          "y_mm": 26.0,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "2",
+          "region": "First metatarsal (inner ball)",
+          "x_mm": 42.92,
+          "y_mm": 95.0,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "3",
+          "region": "Third metatarsal (middle ball)",
+          "x_mm": 0,
+          "y_mm": 92.00000000000001,
+          "width_mm": 18,
+          "height_mm": 18
+        },
+        {
+          "id": "4",
+          "region": "Fifth metatarsal (outer ball)",
+          "x_mm": -40.599999999999994,
+          "y_mm": 116.0,
+          "width_mm": 18,
+          "height_mm": 18
+        }
+      ]
+    }
+  ]
+}
