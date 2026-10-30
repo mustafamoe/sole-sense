@@ -1,0 +1,122 @@
+;FFMETADATA1
+title=SoleSense - Assembly guide
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=16000
+title=Build the complete SoleSense
+[CHAPTER]
+TIMEBASE=1/1000
+START=16000
+END=34000
+title=Lay out the printed parts
+[CHAPTER]
+TIMEBASE=1/1000
+START=34000
+END=54000
+title=Count the screws and electronics
+[CHAPTER]
+TIMEBASE=1/1000
+START=54000
+END=70000
+title=Check the electronic modules
+[CHAPTER]
+TIMEBASE=1/1000
+START=70000
+END=94000
+title=Wire and test on the bench first
+[CHAPTER]
+TIMEBASE=1/1000
+START=94000
+END=109000
+title=Fit the six handle inserts
+[CHAPTER]
+TIMEBASE=1/1000
+START=109000
+END=128000
+title=Fit the battery and charger
+[CHAPTER]
+TIMEBASE=1/1000
+START=128000
+END=149000
+title=Fit the microSD tray and boost shelf
+[CHAPTER]
+TIMEBASE=1/1000
+START=149000
+END=167000
+title=Fit the ESP32 controller
+[CHAPTER]
+TIMEBASE=1/1000
+START=167000
+END=188000
+title=Fit the display and switch
+[CHAPTER]
+TIMEBASE=1/1000
+START=188000
+END=207000
+title=Fit the button and head harness
+[CHAPTER]
+TIMEBASE=1/1000
+START=207000
+END=224000
+title=Close the handle
+[CHAPTER]
+TIMEBASE=1/1000
+START=224000
+END=243000
+title=Fit the collar and safety slider
+[CHAPTER]
+TIMEBASE=1/1000
+START=243000
+END=263000
+title=Prepare the head chassis
+[CHAPTER]
+TIMEBASE=1/1000
+START=263000
+END=286000
+title=Build the carriage and magnet holder
+[CHAPTER]
+TIMEBASE=1/1000
+START=286000
+END=307000
+title=Attach the moving rail from below
+[CHAPTER]
+TIMEBASE=1/1000
+START=307000
+END=326000
+title=Fit the lock and lower the carriage
+[CHAPTER]
+TIMEBASE=1/1000
+START=326000
+END=345000
+title=Locate the carriage with bridge 55
+[CHAPTER]
+TIMEBASE=1/1000
+START=345000
+END=363000
+title=Secure the fixed rail from above
+[CHAPTER]
+TIMEBASE=1/1000
+START=363000
+END=385000
+title=Fit the 49E Hall sensor
+[CHAPTER]
+TIMEBASE=1/1000
+START=385000
+END=405000
+title=Exchange the bridge for the cover
+[CHAPTER]
+TIMEBASE=1/1000
+START=405000
+END=427000
+title=Build the vibration head
+[CHAPTER]
+TIMEBASE=1/1000
+START=427000
+END=447000
+title=Fit a head to the handle
+[CHAPTER]
+TIMEBASE=1/1000
+START=447000
+END=469000
+title=Fit the bench cartridge and power up

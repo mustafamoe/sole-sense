@@ -1,0 +1,62 @@
+{
+  "_note": "Purchased electronics the CAD is fitted around. Millimetres. 'status' says where each number came from: published = seller or manufacturer listing, photo = estimated from the parts photo, assumed = design choice pending a sample. Measure the parts marked photo or assumed, edit here and rebuild with build_model.py.",
+  "controller": {
+    "part": "ESP32-WROOM-32 development board, 38 pins, USB-C, CP2102",
+    "pcb_mm": [55.0, 28.5, 1.6],
+    "top_components_mm": 3.4,
+    "usb_c_overhang_mm": 1.0,
+    "status": "published range 51-55 x 25.5-28 mm; envelope uses the largest. Headers assumed NOT soldered; wires solder to the pin holes from the top."
+  },
+  "display": {
+    "part": "0.96 in SSD1306 I2C OLED, GME12864-13, 4 pins (GND VCC SCL SDA), two-colour",
+    "pcb_mm": [27.3, 27.8, 1.2],
+    "glass_mm": [26.7, 19.26, 1.9],
+    "active_area_mm": [21.74, 10.86],
+    "glass_center_offset_from_pin_edge_mm": 0.93,
+    "mounting_hole_offsets_mm": [11.65, 11.9],
+    "status": "common 0.96 in module drawing; no GME12864-13 drawing found. Window is oversized 1 mm each side to absorb glass position error."
+  },
+  "charger": {
+    "part": "TP4056 USB-C charger with DW01 protection (HiLetgo, HW-373 V1.2.1)",
+    "pcb_mm": [17.5, 28.0, 1.6],
+    "status": "published 28 x 17-17.5 mm for this module type"
+  },
+  "boost": {
+    "part": "EC Buying TPS61088 boost module, set to 5 V",
+    "pcb_mm": [40.0, 22.0, 1.6],
+    "inductor_mm": [10.5, 10.5, 4.6],
+    "inductor_offset_mm": [-8.0, -4.2],
+    "status": "40 x 22 mm published (seller: 'manually measured, with deviation'); inductor size and position from photo"
+  },
+  "microsd": {
+    "part": "Mini microSD SPI module, 3.3 V, 6 pins (WWZMDiB)",
+    "pcb_mm": [22.0, 21.0, 1.2],
+    "socket_height_mm": 1.9,
+    "status": "photo estimate; no listing dimensions found"
+  },
+  "hall_sensor": {
+    "part": "49E linear Hall sensor, TO-92S",
+    "body_mm": [1.5, 4.0, 3.0],
+    "lead_pitch_mm": 1.27,
+    "status": "typical 49E TO-92S package; pinout VCC, GND, OUT facing the branded face"
+  },
+  "magnet": {
+    "part": "Neodymium disc magnets from the parts bag",
+    "diameter_mm": 3.0,
+    "thickness_mm": 2.0,
+    "stack": 2,
+    "status": "photo estimate (about +/-0.5 mm). MEASURE one disc, then edit and rebuild."
+  },
+  "motor": {
+    "part": "Fafeicy flat vibration motor 10 x 2 mm, 3.0 V rated (2.3-4.0 V), 80 mA, 27 mm leads",
+    "diameter_mm": 10.0,
+    "thickness_mm": 2.0,
+    "status": "published"
+  },
+  "battery": {
+    "part": "18650 Li-ion cell with solder tabs",
+    "diameter_mm": 18.6,
+    "length_mm": 67.0,
+    "status": "assumed; no battery purchased yet"
+  }
+}

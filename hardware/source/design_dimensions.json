@@ -12,15 +12,16 @@
   "compression_stop_mm": 2.0,
   "extension_stop_mm": 0.6,
   "magnet_mm": [
-    6,
-    3
+    3.0,
+    2.0
   ],
-  "magnet_type": "axially magnetized N35\u2013N42",
-  "hall_part": "DRV5055A3QLPG, TI LPG TO92",
-  "package_face_gap_nominal_mm": 8.2,
+  "magnet_stack": 2,
+  "magnet_type": "axially magnetized neodymium discs, grade unknown",
+  "hall_part": "49E linear Hall, TO-92S",
+  "package_face_gap_nominal_mm": 5.0,
   "gap_adjustment_mm": [
-    7.2,
-    9.2
+    4.0,
+    6.0
   ],
   "housing_mm": [
     76,
@@ -35,9 +36,12 @@
   "lower_edge_radius_mm": 2,
   "front_face_width_mm": 28,
   "cover_fasteners": "4 x M3 x 35 from underneath",
-  "service_pin": "M3 x 30",
-  "R05_housing_width_mm": 70,
-  "width_reduction_from_R05_percent": 20,
+  "service_pin": "M3 x 20",
+  "controller": "ESP32-WROOM-32 development board, 38 pins, USB-C, CP2102",
+  "display": "0.96 in SSD1306 I2C OLED, GME12864-13, 4 pins (GND VCC SCL SDA), two-colour",
+  "charger": "TP4056 USB-C charger with DW01 protection (HiLetgo, HW-373 V1.2.1)",
+  "boost": "EC Buying TPS61088 boost module, set to 5 V",
+  "storage": "Mini microSD SPI module, 3.3 V, 6 pins (WWZMDiB)",
   "front_planform": "tangent Bezier taper",
   "stage_offset_y_mm": 7,
   "filament_axis_y_mm": 0,
@@ -46,5 +50,5 @@
   "new_head_length_from_joint_mm": 140.05,
   "overall_length_with_reference_filament_mm": 283.4,
   "printer_assumption": "FDM 0.4 mm nozzle, 0.2 mm layer, PLA for bench prototype; coupons required",
-  "date": "2026-10-20"
+  "date": "2026-10-30"
 }

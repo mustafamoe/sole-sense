@@ -139,11 +139,11 @@
     },
     {
       "travel_mm": 0.5,
-      "overlap_mm3": 2.6418782176278017
+      "overlap_mm3": 0.3232137268150127
     },
     {
       "travel_mm": -0.5,
-      "overlap_mm3": 2.641873214560638
+      "overlap_mm3": 0.3232137264056905
     }
   ],
   "cartridge_swap": [

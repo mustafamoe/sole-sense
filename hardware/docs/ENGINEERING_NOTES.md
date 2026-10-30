@@ -8,7 +8,7 @@ The baseline beams are 0.8 mm wide in the X bending direction and 2.4 mm high in
 
 Compression is geometrically limited to 2.0 mm and extension to 0.6 mm. Stops act on the carriage shoulder. After stop contact, extra tip force bypasses the spring into the housing; the Hall signal then cannot measure total applied force. The stop is not a calibrated force limiter.
 
-The curved 76 × 56 × 44 mm housing, centered filament, 46 mm grip, 62 mm collar and 1.3-inch display geometry are retained. The magnet face is 8.2 mm from the Hall package face at rest, with ±1 mm mount adjustment. This is not the gap to the internal sensing die.
+The curved 76 × 56 × 44 mm housing, centered filament, 46 mm grip and 62 mm collar are retained. A stack of two small disc magnets (about Ø3 × 2 mm each, from the parts bag) sits in holder 46, its face 5.0 mm from the 49E package face at rest, with ±1 mm mount adjustment. This is not the gap to the internal sensing die. The smaller magnet needs the shorter gap: at the old 8.2 mm it would give about a fifth of the field. The estimated field runs from about 17 mT at rest to 50 mT at the compression stop, inside the 49E's typical ±65 mT linear range; see [wiring and calibration](WIRING_AND_CALIBRATION.md#sensing-resolution) for what that means for resolution.
 
 ## Preliminary sizing, not performance
 
@@ -32,6 +32,7 @@ Printed flexure stages are feasible, as demonstrated in [Sharkey et al., 2016](h
 - `export_validation.json`: each printable STL is closed, connected, without detected self-intersections/non-manifold edges, at Z≈0, and agrees with its STEP volume within 1%.
 - `assembly_checks.json`: unexpected static intersections, sampled rigid travel, all three flexure clearance shapes, sensor adjustment, cartridge rotation/withdrawal, head exchange and intentional engagement beyond both travel stops.
 - `service_fixture.json`: bridge clearance and a 3 mm diameter driver-access envelope over each fixed-rail screw.
+- `electronics_checks.json`: a USB-C plug overmould (12.4 × 6.5 mm) reaches the ESP32 and charger ports, nothing covers the display's active area, the motor and driver fit the vibration head, and the magnet's estimated field range.
 - `plate_validation.json`: millimetre units, nonoverlapping placements and archive/XML integrity for geometry-only 180 × 180 mm 3MF plates.
 - `flexure_sizing.json`: reproducible ideal-beam sensitivity calculation, explicitly unvalidated.
 
@@ -43,7 +44,7 @@ No physical print, slicer toolpath, stress analysis, fatigue test, force calibra
 
 The FreeCAD file contains named solids and groups, not a fully constrained sketch history. Construction is reproducible through `source/build_model.py` and `source/flexure_geometry.py`. The build reuses the joint, cartridge, handle and vibration-head geometry in `source/retained/`.
 
-Use FreeCAD's bundled Python (`/Applications/FreeCAD.app/Contents/Resources/bin/python`) for construction, assembly/export/fixture checks, `check_changes.py` and `package_plates.py`. Use ordinary Python for `calculate_flexure.py` and `package_release.py`, and background Blender for `render_review.py`. Run checks again after geometry changes. Recalibrate after changing the cassette, printer process, magnet, sensor, hardware, cartridge or wiring.
+Use FreeCAD's bundled Python (`/Applications/FreeCAD.app/Contents/Resources/bin/python`) for construction, assembly/export/fixture checks, `check_electronics.py`, `check_changes.py` and `package_plates.py`. Use ordinary Python for `calculate_flexure.py` and `package_release.py`, and background Blender for `render_review.py`. Run checks again after geometry changes. Recalibrate after changing the cassette, printer process, magnet, sensor, hardware, cartridge or wiring.
 
 `check_changes.py [REF]` compares every part in the current FreeCAD model with the model at a Git commit or tag, by symmetric-difference volume. It reports changed, unchanged, new and removed parts and the key housing dimensions. With no argument it compares against `HEAD`, which lists uncommitted CAD edits. For refs before the move to `hardware/`, pass the old paths, for example:
 

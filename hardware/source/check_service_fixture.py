@@ -7,7 +7,7 @@ o=Path(__file__).resolve().parents[1];d=A.openDocument(str(o/'cad/SoleSense.FCSt
 def shape(n):return d.getObject('P_'+n).Shape
 bridge=shape('55_Spring_Assembly_Bridge')
 checks=[]
-for n in ['42_Magnetic_Chassis','44_Moving_Carriage','REF_Service_Pin_M3x30','REF_Lid_Screw_2_1','REF_Lid_Screw_2_2']:
+for n in ['42_Magnetic_Chassis','44_Moving_Carriage','REF_Service_Pin_M3x20','REF_Lid_Screw_2_1','REF_Lid_Screw_2_2']:
  checks.append({'part':n,'overlap_mm3':bridge.common(shape(n)).Volume})
 # 3 mm diameter straight driver envelope above each fixed M2 screw.
 for i,(x,y) in enumerate([(185.5,-21.6),(222.5,-21.6)],1):

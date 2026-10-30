@@ -1,0 +1,56 @@
+{
+  "esp32_usb_plug": {
+    "receptacle_face_x_mm": 9.0,
+    "collisions": []
+  },
+  "charger_usb_plug": {
+    "receptacle_face_y_mm": -24.1,
+    "collisions": []
+  },
+  "display_view": {
+    "collisions": []
+  },
+  "vibration_head": {
+    "REF_CoinMotor_10x2_Fafeicy": [],
+    "REF_Vibration_Driver_Reserve_6x20x10": [],
+    "REF_Head_Harness_Dupont_1x4": []
+  },
+  "magnet_field_estimate": {
+    "assumption": "on-axis ideal cylinder, Br 1.2 T, package face gap (sensing element sits about 0.5 mm deeper)",
+    "nominal_gap_mm": 5.0,
+    "samples": [
+      {
+        "compression_mm": -0.6,
+        "gap_mm": 5.6,
+        "field_mT": 13.2
+      },
+      {
+        "compression_mm": 0,
+        "gap_mm": 5.0,
+        "field_mT": 17.1
+      },
+      {
+        "compression_mm": 0.5,
+        "gap_mm": 4.5,
+        "field_mT": 21.7
+      },
+      {
+        "compression_mm": 1,
+        "gap_mm": 4.0,
+        "field_mT": 27.9
+      },
+      {
+        "compression_mm": 1.5,
+        "gap_mm": 3.5,
+        "field_mT": 36.9
+      },
+      {
+        "compression_mm": 2,
+        "gap_mm": 3.0,
+        "field_mT": 50.0
+      }
+    ],
+    "span_mT": 32.9,
+    "linear_range_note": "Typical 49E datasheets guarantee linear output to about +/-65 mT; stay below that at full compression."
+  }
+}

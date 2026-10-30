@@ -1,34 +1,72 @@
-# First bench wiring and calibration
+# Wiring and calibration
 
-## Electrical connection
+Pin choices below are the reference wiring for firmware. Signal levels are all 3.3 V; only the boost output and the ESP32 board's 5 V pin carry 5 V.
 
-Use an external regulated **3.3 V** supply/controller and ADS1115 breakout for the first build. The Hall sensor mount is for **DRV5055A3QLPG**, the through-hole TI LPG/TO-92 package. Check the package orientation against the [TI pin drawing](https://www.ti.com/lit/ds/symlink/drv5055.pdf); do not infer pin order from an unrelated Hall sensor.
+## Power
 
-| Connection | Destination |
-|---|---|
-| Hall pin 1, VCC | Regulated 3.3 V |
-| Hall pin 2, GND | Common ground |
-| Hall pin 3, OUT | ADS1115 A0, directly or through the filter below |
-| 100 nF capacitor | Hall VCC to GND, close to the sensor |
-| ADS1115 supply | Same 3.3 V rail; follow the breakout's marked supply pins |
-| ADS1115 ground | Common ground |
-| ADS1115 SDA/SCL | Controller I²C pins, with pull-ups to 3.3 V |
-| ADS1115 A1, optional supply monitor | Hall's 3.3 V rail |
+```text
+18650 + ──► TP4056 B+          TP4056 OUT+ ──► slide switch ──► TPS61088 VIN
+18650 − ──► TP4056 B−          TP4056 OUT− ─────────────────► TPS61088 GND
+                               TPS61088 VOUT (5 V) ──► ESP32 5V/VIN pin
+                               TPS61088 GND ─────────► ESP32 GND
+ESP32 3V3 pin ──► display, microSD, head harness (Hall sensor or motor)
+```
 
-Optional low-pass: Hall OUT → 4.7 kΩ → A0; 2.2 µF ceramic from A0 to ground. This is approximately a 15 Hz filter. Calibrate with the final filter installed. Start with ADS1115 ±4.096 V input range and a moderate data rate such as 64 samples/second; slower averaging improves steadiness but adds delay. Inputs must remain within the ADC supply rails even when a wider full-scale range is selected. [TI ADS1115 documentation](https://www.ti.com/product/ADS1115) · [Adafruit breakout](https://www.adafruit.com/product/1085).
+- **Set the boost module to 5 V before connecting the ESP32.** Bridge its 5 V jumper pad, power VIN from the charger output and measure VOUT with a meter. The seller ships it in low-current PFM mode; leave it that way.
+- The TP4056 board charges through its own USB-C port in the side pod with the switch on or off. Its DW01 circuit gives over-discharge and over-current protection, so no separate protection board is fitted.
+- The slide switch carries the full battery current (about 0.3–0.5 A with Wi-Fi off). Keep Wi-Fi off in normal use; check the switch's current rating if you enable it.
+- **Switch the device off before plugging USB into the ESP32's heel port.** Many of these boards connect USB 5 V to the 5V pin through only a diode; with the boost running, both sources would meet on that pin. Check your board for a diode between USB VBUS and the 5V pin before programming with the switch on.
 
-The ADS1115 uses an internal reference. Sharing its supply with the Hall sensor does **not** itself make the measurement ratiometric. If you record both A0 and the sensor supply on A1, a starting calibration input is `A0_voltage / supply_voltage`; this helps track slow supply changes. Record temperature and do not treat supply normalization as compensation for all drift.
+## ESP32 pin map
 
-The Hall package's flat sensing face points toward a flat pole face of the magnet. At neutral, the CAD places the package face about **8.2 mm** from the magnet face, adjustable between approximately **7.2 and 9.2 mm**. The sensing element is inside the package, so this is not the distance to the active die. Choose either magnetic pole, keep it fixed, and determine the output direction during calibration.
+| Function | ESP32 pin | Other end |
+|---|---|---|
+| Display SDA | GPIO21 | OLED SDA |
+| Display SCL | GPIO22 | OLED SCL |
+| microSD CS | GPIO5 | SD CS |
+| microSD SCK | GPIO18 | SD CLK |
+| microSD MISO | GPIO19 | SD MISO (DO) |
+| microSD MOSI | GPIO23 | SD MOSI (DI) |
+| Hall output / head ID | GPIO34 (ADC1, input only) | Harness pin 3 |
+| Motor gate | GPIO25 | Harness pin 4 |
+| Button | GPIO27, internal pull-up | Tactile switch to GND |
+| Battery monitor (optional) | GPIO35 (ADC1, input only) | Midpoint of 100 kΩ / 100 kΩ divider from switched battery + to GND |
+| 3.3 V | 3V3 | Display VCC, microSD 3V3, harness pin 1 |
+| Ground | GND | All grounds |
 
-Route wires along stationary structure and out through the 8 × 5 mm side opening. Use the tie holes for strain relief. No wires or adhesive should touch the moving carriage or the free flexure spans. Keep the vibration motor off while evaluating the pressure signal.
+GPIO5 is a boot strapping pin; the microSD module's pull-up keeps it high at reset. Use only ADC1 pins (GPIO32–39) for analogue inputs, because ADC2 is unavailable while Wi-Fi runs.
 
-The retained spring-contact/pad models remain hidden references in the native CAD. They are not selected connectors or a tested pinout. The design provides a bench cable route; it does not validate hot swapping, implement head identification or connect the sensor to existing firmware. Do not connect a 5 V motor supply directly to a 3.3 V ADC input.
+## Head harness
+
+A 4-way Dupont connection passes through the joint bore. Unplug it before withdrawing a head, and keep about 60 mm of service loop behind wire clamp 14.
+
+| Pin | Signal | Pressure head | Vibration head |
+|---|---|---|---|
+| 1 | 3V3 | 49E VCC | Motor + and driver supply |
+| 2 | GND | 49E GND | Driver source, ID resistor |
+| 3 | HALL_OUT | 49E OUT | 10 kΩ to GND (head ID) |
+| 4 | MOTOR_GATE | Not connected | MOSFET gate via 100 Ω |
+
+Firmware can tell the heads apart from pin 3: the 49E sits near 1.2–2.1 V (half supply plus the magnet's field), while the vibration head's resistor holds it near 0 V.
+
+**Pressure head.** The 49E's branded flat face points at the magnet; with that face toward you and leads down, the pins are VCC, GND, OUT from left to right (check the datasheet for your exact part). Solder a 100 nF capacitor across VCC and GND at the sensor. Optional low-pass: OUT → 4.7 kΩ → harness pin 3, with 2.2 µF to GND, about 15 Hz. Calibrate with the filter installed.
+
+**Vibration head.** Build the driver on a ≤ 20 × 10 mm perfboard in the head's driver space: harness pin 4 → 100 Ω → MOSFET gate, 100 kΩ gate to GND, source to GND, drain to motor −, motor + to 3V3, and a 1N5819 across the motor (cathode to 3V3) with 100 nF in parallel. The motor is rated 3.0 V (2.3–4.0 V), 80 mA running and 120 mA starting, so the ESP32's 3.3 V rail drives it directly. Never connect it to the raw battery: a full cell reaches 4.2 V.
+
+## Sensing resolution
+
+At the nominal 5.0 mm gap, the estimated field from two Ø3 × 2 mm discs rises from about 17 mT at rest to 50 mT at the 2.0 mm stop ([`electronics_checks.json`](../validation/electronics_checks.json); assumes N35, which is not confirmed). A 49E at 3.3 V gives roughly 9 mV/mT, so the full travel spans about 0.3 V. That stays inside the 49E's linear range and the ESP32 ADC's useful 0.15–2.45 V window at 11 dB attenuation.
+
+The ESP32 ADC is nonlinear and noisy. Use `analogReadMilliVolts`-style calibrated readings, average many samples, and calibrate against force directly rather than trusting volts. With the 0.8 mm cassette, 1 gf moves the magnet only about 0.02 mm, around 2 mV. That is at the edge of what averaged ESP32 readings resolve. If 1 gf matters, add the optional ADS1115.
+
+Adjust the gap with the sensor mount's slots (4–6 mm). A smaller gap raises sensitivity but brings the stop closer to the 49E's linear limit. If you use different magnets, update `purchased_parts.json` and rebuild the CAD; the electronics check reports the new field range.
+
+Keep wires on stationary structure: from the sensor along the chassis floor, out through the rear opening into the joint. No wire or adhesive may touch the moving carriage or the free flexure spans. The 8 × 5 mm side opening and tie holes remain for an external bench cable if needed. Keep the vibration motor off while evaluating the pressure signal.
 
 ## Calibration sequence
 
 1. Fit rigid **bench cartridge 49**, remove the entire service screw, and leave the small cartridge lock tightened. Hold the device in the orientation in which it will be calibrated. Confirm the carriage returns freely and rests away from both stops.
-2. Power the circuit and let the baseline settle. Confirm the output is within the ADC/sensor rails and changes smoothly with gentle load. A saturated or flat signal is not a valid measurement. Adjust the sensor gap only while unloaded, then tighten the mount and repeat the baseline check.
+2. Power the circuit and let the baseline settle. Confirm the output is within the ADC/sensor rails and changes smoothly with gentle load. A saturated or flat signal is not a valid measurement. Adjust the sensor gap only while unloaded, then tighten the mount and repeat the baseline check. The output should stay between about 1.2 and 2.2 V across the full travel.
 3. Use a suitable checked balance and a steady fixture. Press the broad calibration pad axially on the balance. Increase load gradually while watching travel. Log the actual balance reading and raw Hall signal together at **0, 1, 2, 5, 10, 20, 50 and 75 gf**, first loading and then unloading, but only while clearly below the stop and within the sensor range. If a target reaches the stop, record it as unavailable; do not force it. Try a stiffer cassette and recalibrate if needed. Repeat at least five cycles. These are test points, not a safety limit for a person.
 4. Fit a monotonic lookup table or interpolation from the measured sensor signal to force. Magnetic field varies nonlinearly with distance, and the printed cassette and mounts will differ from the simple beam estimate. A single voltage-per-gram multiplier is not assumed.
 5. At a load comfortably below the stop, record a 30-second hold and at least 60 seconds of unloaded recovery. Repeat at a second load. Log continuing drift and return-to-zero; these intervals are exploratory tests, not a qualified duty cycle. Repeat a set of at least 20 gentle loading cycles and inspect the beams for cracks or permanent set. Longer-term fatigue and aging remain untested.

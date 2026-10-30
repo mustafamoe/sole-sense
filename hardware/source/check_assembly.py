@@ -36,7 +36,7 @@ for travel in [-.6,-.3,0,.25,.5,1,1.5,2]:
 for d in [2,2.1,-.6,-.7]:
     s=moving['44_Moving_Carriage'].copy();s.translate(V(-d,-.6*d*d/24,0))
     report['stops'].append({'compression_mm':d,'overlap_mm3':s.common(fixed['42_Magnetic_Chassis']).Volume})
-pin=items['REF_Service_Pin_M3x30']['shape']
+pin=items['REF_Service_Pin_M3x20']['shape']
 for d in [0,.5,-.5]:
     s=moving['44_Moving_Carriage'].copy();s.translate(V(-d,0,0))
     report['service_lock'].append({'travel_mm':d,'overlap_mm3':s.common(pin).Volume})
@@ -63,7 +63,7 @@ for width in [.8,1.0,1.2]:
             if vol>worst:worst=vol;hit=n
         report['flexure_clearance'].append({'beam_width_mm':width,'compression_mm':d,'max_overlap_mm3':worst,'part':hit,'note':'Prescribed filleted outline, not FEA or fatigue qualification'})
 report['sensor_adjustment']=[]
-sensor_names=['47_Adjustable_Hall_Mount','REF_DRV5055A3QLPG_Envelope','REF_Hall_Lead_1','REF_Hall_Lead_2','REF_Hall_Lead_3']
+sensor_names=['47_Adjustable_Hall_Mount','REF_49E_Hall_TO92S','REF_Hall_Lead_1','REF_Hall_Lead_2','REF_Hall_Lead_3']
 for offset in [-1,0,1]:
     worst=0;hit=None
     for n in sensor_names:

@@ -16,6 +16,11 @@ Do not allow the slicer to omit thin walls or leave unbonded lines.
 Do not attach a brim to the narrow beams or remove material from them.
 Inspect for cracks, gaps, warped rails and damaged roots.
 
+HANDLE:
+Lower half 01 prints open side up. Upper half 02 is exported dome-up:
+it needs support inside, including under the display pod roof.
+Trays 03/04/05, shelf 20 and display retainer 30 print flat, no support.
+
 MAIN HEAD:
 Use chassis 42 and carriage 44 with one printed cassette (57/58/59) and bridge 55.
 Keep support residue off mounting faces and tracks.

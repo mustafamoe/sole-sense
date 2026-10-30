@@ -1,42 +1,42 @@
 [
   {
     "name": "01_Handle_Lower.stl",
-    "facets": 20678,
+    "facets": 21934,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.013091170229017735,
-    "mesh_volume_mm3": 36991.92578125,
+    "mesh_volume_mm3": 36936.26171875,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 0.0006576003743468121
+    "volume_relative_error": 0.0006623007712378867
   },
   {
     "name": "02_Handle_Upper.stl",
-    "facets": 19862,
+    "facets": 19606,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.024390242993831635,
-    "mesh_volume_mm3": 35338.71484375,
+    "mesh_volume_mm3": 34857.82421875,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 0.00036866328238898923
+    "volume_relative_error": 0.00036330673706269775
   },
   {
     "name": "03_Controller_Tray.stl",
-    "facets": 52,
+    "facets": 188,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 3277.1201171875,
+    "mesh_volume_mm3": 3765.779296875,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 3.5759294641145883e-08
+    "volume_relative_error": 1.8671430625264588e-07
   },
   {
     "name": "04_Charger_Tray.stl",
@@ -53,16 +53,16 @@
   },
   {
     "name": "05_SD_Tray.stl",
-    "facets": 3412,
+    "facets": 3460,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 1308.0313720703125,
+    "mesh_volume_mm3": 1336.7154541015625,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 4.319044386258097e-05
+    "volume_relative_error": 2.8884674347854524e-05
   },
   {
     "name": "10_Vibration_Head_Body.stl",
@@ -118,16 +118,16 @@
   },
   {
     "name": "20_Boost_Shelf.stl",
-    "facets": 1748,
+    "facets": 1636,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 840.96435546875,
+    "mesh_volume_mm3": 1242.0596923828125,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 1.275409299388153e-05
+    "volume_relative_error": 8.053774041935767e-06
   },
   {
     "name": "29_Button_Platform.stl",
@@ -143,30 +143,17 @@
     "volume_relative_error": 1.6139422630539393e-05
   },
   {
-    "name": "30_OLED_13in_Retainer.stl",
-    "facets": 32,
+    "name": "30_OLED_096in_Retainer.stl",
+    "facets": 2572,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 620.3999633789062,
+    "mesh_volume_mm3": 1295.5985107421875,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 5.902819823019013e-08
-  },
-  {
-    "name": "31_Battery_Protection_Tray.stl",
-    "facets": 52,
-    "mesh_closed": true,
-    "non_manifold": false,
-    "components": 1,
-    "self_intersections": false,
-    "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 421.6000061035156,
-    "step_valid": true,
-    "step_solids": 1,
-    "volume_relative_error": 1.4477030226098553e-08
+    "volume_relative_error": 1.624170396716127e-05
   },
   {
     "name": "32_Collar_Safety_Slider.stl",
@@ -287,29 +274,29 @@
   },
   {
     "name": "46_Magnet_Retainer.stl",
-    "facets": 1284,
+    "facets": 2120,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 186.0220489501953,
+    "mesh_volume_mm3": 304.4635925292969,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 0.00012233211950955864
+    "volume_relative_error": 0.0001575175008309534
   },
   {
     "name": "47_Adjustable_Hall_Mount.stl",
-    "facets": 2196,
+    "facets": 3068,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 891.5576171875,
+    "mesh_volume_mm3": 989.0978393554688,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 3.760511622435909e-05
+    "volume_relative_error": 6.8510636654623124e-06
   },
   {
     "name": "48_Locking_Filament_Cartridge.stl",
@@ -371,10 +358,10 @@
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 8689.3291015625,
+    "mesh_volume_mm3": 8765.5205078125,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 1.4174514792912237e-05
+    "volume_relative_error": 7.995176226462251e-06
   },
   {
     "name": "53_Cartridge_Receiver_Coupon.stl",

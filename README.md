@@ -4,7 +4,7 @@ Shared workspace for the SoleSense handheld tactile-testing prototype: editable 
 
 ![SoleSense printed-flexure head](hardware/previews/00_Design_Hero.png)
 
-The device explores interchangeable pressure and vibration heads, a replaceable nylon filament cartridge, and a larger 1.3-inch display. The pressure head uses one flat printed spring cassette, a moving magnet, and a fixed Hall sensor to infer force from calibrated displacement. [Design overview](hardware/README.md).
+The device explores interchangeable pressure and vibration heads and a replaceable nylon filament cartridge. The pressure head uses one flat printed spring cassette, a moving magnet stack, and a fixed 49E Hall sensor to infer force from calibrated displacement. The handle carries an ESP32, a 0.96 in OLED, an 18650 cell with USB-C charging, a 5 V boost module and a microSD logger, all fitted to the parts already bought. [Design overview](hardware/README.md).
 
 ## Start here
 
@@ -13,10 +13,10 @@ The device explores interchangeable pressure and vibration heads, a replaceable 
 | Print parts | [Print-first parts](hardware/print_first/) · [35 individual STLs](hardware/stl/) · [Six 3MF plates](hardware/print_plates/) · [Prepared Bambu Studio projects](printing/README.md) |
 | Edit the 3D design | [FreeCAD model](hardware/cad/SoleSense.FCStd) · [CAD and STEP files](hardware/cad/) |
 | View in another CAD tool | [Full STEP assembly](hardware/cad/SoleSense_Pressure_Assembly.step) |
-| Build the pressure head | [Assembly video](output/video/SoleSense_Pressure_Head_Assembly.mp4) · [Illustrated assembly PDF](output/pdf/SoleSense_Pressure_Head_Assembly.pdf) · [Build guide](hardware/docs/BUILD_GUIDE.md) · [Shopping list](hardware/docs/SHOPPING_LIST.md) · [Print-shop brief](hardware/docs/PRINT_SHOP_BRIEF.txt) |
-| Build the vibration head | [Assembly video](output/video/SoleSense_Vibration_Head_Assembly.mp4) · [Motor, screw-fit and wiring notes](guides/vibration-head/README.md) |
+| Build the device | [Assembly video](output/video/SoleSense_Assembly_Guide.mp4) · [Illustrated assembly PDF](output/pdf/SoleSense_Assembly_Guide.pdf) · [Build guide](hardware/docs/BUILD_GUIDE.md) · [Print-shop brief](hardware/docs/PRINT_SHOP_BRIEF.txt) |
 | Understand the mechanism | [Inside the head](hardware/previews/02_Inside_Head.png) · [Exploded cassette](hardware/previews/03_Exploded_Cassette.png) · [Printed flexure](hardware/previews/04_Printable_Cassette.png) |
-| Work on electronics or calibration | [Wiring and calibration](hardware/docs/WIRING_AND_CALIBRATION.md) · [Calibration log](hardware/docs/calibration_log_template.csv) |
+| Order or check parts | [Parts list](hardware/docs/SHOPPING_LIST.md): on hand, still to buy, every screw · [Part dimensions and sources](hardware/source/purchased_parts.json) |
+| Work on electronics or calibration | [Wiring and ESP32 pin map](hardware/docs/WIRING_AND_CALIBRATION.md) · [Calibration log](hardware/docs/calibration_log_template.csv) |
 | Start device software | [Firmware workspace](firmware/) · [Software workspace](software/) |
 | Review the clear acrylic sole guide | [Four-point sole template](accessories/clear-foot-guide/README.md) · [Overview](accessories/clear-foot-guide/previews/overview.png) · foot-shaped contour, five sizes, left/right SVG and DXF; exact positions unvalidated |
 
@@ -27,16 +27,15 @@ Use **chassis 42, carriage 44, bridge 55 and ONE cassette 57/58/59 together**. T
 This is an **experimental bench prototype**. [CAD checks](hardware/validation/) pass for solids, exports, sampled travel, all cassette variants, service access and retained interfaces. Physical printing, fit, plastic creep/fatigue and force calibration remain outstanding.
 
 - **1, 10 and 75 gf are intended force targets**, not demonstrated accuracy. A soft cassette may bottom out before 75 gf; select and calibrate based on bench results.
-- Initial Hall sensing uses external electronics. Built-in head electrical contacts remain unfinished.
+- The magnets and microSD module are sized from a photo; measure them and rebuild before printing (see [parts list](hardware/docs/SHOPPING_LIST.md)). A battery, switches, heat-set inserts and a few long screws are still to buy.
+- Heads connect through a 4-way Dupont harness in the joint. The ESP32's own ADC reads the Hall sensor; resolving 1 gf may need the optional ADS1115.
 - The nylon filament is an unrated geometry reference; firmware is not implemented.
-- The [original buying spreadsheet](source_documents/) is not a fully matched BOM. The spring system has changed since it was written, and other board/display/part-fit mismatches still need reconciliation.
 
 See the [engineering notes](hardware/docs/ENGINEERING_NOTES.md).
 
 ## Assembly and printing
 
-- [Pressure-head assembly video, 4:43](output/video/SoleSense_Pressure_Head_Assembly.mp4) and [illustrated assembly PDF](output/pdf/SoleSense_Pressure_Head_Assembly.pdf): numbered parts, hardware inventory, screw directions, bridge removal, sensor orientation and bench checks. [Guide sources](guides/pressure-head/README.md): editable scenes, narration and production scripts.
-- [Vibration-head assembly video, 3:28](output/video/SoleSense_Vibration_Head_Assembly.mp4): motor installation, lead restraint, external 3 V bench test, cap screws and mechanical collar check. [Guide notes and sources](guides/vibration-head/README.md) record the unvalidated cap-screw fit and unfinished electrical contacts.
+- [Assembly video, 7:49](output/video/SoleSense_Assembly_Guide.mp4) and [illustrated 29-page PDF](output/pdf/SoleSense_Assembly_Guide.pdf): the handle electronics, both heads, fitting a head and first power-up, with every screw and the wiring. [Guide sources](guides/device-assembly/README.md): content, render, narration and production scripts.
 - [Prepared Bambu Studio projects](printing/README.md): one-plate head with lower-support orientations, split fine-finish plates, and a replacement-part plate.
 
 ## Repository layout
@@ -45,10 +44,9 @@ See the [engineering notes](hardware/docs/ENGINEERING_NOTES.md).
 | --- | --- |
 | `hardware/` | Device CAD, print files, images, documentation, source scripts and recorded checks |
 | `printing/` | Prepared Bambu Studio projects, layouts and slicing records |
-| `guides/pressure-head/` | Pressure-head video and PDF sources and assets |
-| `guides/vibration-head/` | Vibration-head video sources, narration and CAD illustrations |
+| `guides/device-assembly/` | Assembly video and PDF sources and assets |
 | `accessories/clear-foot-guide/` | Laser-cut acrylic sole template, generator and exports |
-| `output/` | Rendered assembly videos, subtitles and PDF |
+| `output/` | Rendered assembly video, subtitles and PDF |
 | `firmware/` | Future device firmware |
 | `software/` | Future calibration tools and companion software |
 | `source_documents/` | Original hardware brief and connector reference; not a matched bill of materials |

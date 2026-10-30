@@ -1,43 +1,61 @@
-# Parts to order — printed-flexure head
+# Parts list
 
-This list covers the magnetic head. No purchases have been made. The metal spring stock is removed. Real sensing hardware and fasteners remain. The existing handle/display/vibration parts retain their earlier geometry and unresolved supplier-fit limitations; this is not a reconciliation of every item in the previous buying spreadsheet.
+The design is fitted to the electronics already bought. Their dimensions, and where each number came from, are in [`source/purchased_parts.json`](../source/purchased_parts.json). Parts marked *photo estimate* there should be measured before printing; edit the file and rebuild the CAD if they differ.
 
-## Sensing parts
+## Parts on hand
 
-| Qty | Part | Exact requirement / sourcing |
+| Qty used | Part | Used for |
 |---|---|---|
-| 2 recommended; 1 fitted | **Texas Instruments DRV5055A3QLPG** | Through-hole **TO-92 / LPG**, analogue linear Hall sensor. The A3 sensitivity variant is selected. [TI product and datasheet](https://www.ti.com/product/DRV5055) · [Mouser listing](https://www.mouser.com/en/ProductDetail/Texas-Instruments/DRV5055A3QLPG?qs=rrS6PyfT74edxx5gtGLh9w%3D%3D). Do not substitute a digital Hall switch such as A3144. |
-| 2 recommended; 1 fitted | **6 mm diameter × 3 mm disc magnet** | Axially magnetized, N35–N42, coated neodymium; no centre hole. [RS UAE Eclipse N807 / 695-0175](https://ae.rsdelivers.com/lt/product/eclipse/n807/eclipse-neodymium-magnet-1kg-length-3mm-width-6mm/6950175) lists the size and N35 grade; confirm axial polarity and availability. RS PRO **219-2237** is another 6 × 3 mm reference; its [manufacturer table](https://docs.rs-online.com/dbe9/A700000007817423.pdf) specifies magnetization through thickness. |
-| 1 | **ADS1115 analogue-to-digital breakout** | Use externally for the first bench build. [Adafruit 1085](https://www.adafruit.com/product/1085) is a documented option. A different breakout can work electrically but is not assigned an internal mounting footprint in this release. |
-| 1 | **100 nF ceramic capacitor** | Across Hall VCC/GND, close to the package. |
-| 1 each, optional filter | **4.7 kΩ resistor + 2.2 µF ceramic capacitor** | Hall output low-pass filter before ADC; roughly 15 Hz. Include the filter during calibration. |
-| As needed | 3.3 V controller, regulated supply, insulated leads, heat-shrink | Keep external for first tests. No battery/charger wiring is changed by the printed-flexure head. |
+| 1 | ESP32-WROOM-32 development board, 38 pins, USB-C | Controller. Headers are not soldered; wires solder straight to the pin holes. |
+| 1 | 0.96 in SSD1306 I2C OLED, GME12864-13, 4 pins | Display |
+| 1 | TP4056 USB-C charger with protection (HiLetgo, HW-373) | Charging and battery protection. Its DW01 protection replaces the separate protection board the earlier design needed. |
+| 1 | TPS61088 boost module (EC Buying) | Battery to 5 V for the ESP32 board. Set the 5 V jumper and measure the output before connecting anything. |
+| 1 | Mini microSD SPI module, 3.3 V, plus SanDisk 32 GB card | Measurement logging |
+| 1 fitted, spares | 49E linear Hall sensor, TO-92S | Pressure-head displacement sensor |
+| 2 per head | Small neodymium disc magnets, about Ø3 × 2 mm (**measure**) | Stacked in magnet holder 46 |
+| 1 | Fafeicy 10 × 2 mm vibration motor, 3 V | Vibration head |
+| — | M2–M5 button-head screw kit with nuts and washers | Almost every fastener; see below |
 
-The Hall device responds to magnetic field; the **calibrated printed flexure assembly** supplies the relationship to force. Its range and the ADC bit count do not establish 1 gf accuracy. TI specifies operation around 3.3 V or 5 V, a half-supply zero-field output and different sensitivity choices; use the A3 variant and the 3.3 V bench wiring described here. [TI datasheet](https://www.ti.com/lit/ds/symlink/drv5055.pdf)
+## Still to buy
+
+| Qty | Part | Notes |
+|---|---|---|
+| 1 | **18650 Li-ion cell with solder tabs** | Ø18.6 × 67 mm saddle in the lower handle. Tabs avoid soldering to the cell body. |
+| 1 | Slide switch, SS12D00G3 style, 0.5 A | Heel power switch between charger output and boost input |
+| 1 | 6 × 6 × 5 mm through-hole tactile switch | Top button |
+| 6 | **M3 heat-set inserts**, ≤4 mm long, for a 4.1 mm bore | Lower handle screw seats. Test one in coupon 52's 4.1 mm hole first. |
+| 4 | **M3 × 35 socket-cap screws** | Head cover, from underneath. Two also hold the assembly bridge. |
+| 2 | **M2 × 25 screws** | Collar half through-bolts; nuts come from the kit |
+| 1 each | AO3400A N-MOSFET (SOT-23 on a small adapter) or 2N7000, 1N5819 Schottky diode, 100 Ω, 100 kΩ and 10 kΩ resistors, small perfboard ≤ 20 × 10 mm | Vibration-head motor driver and head ID |
+| 2 | 100 nF ceramic capacitors | Hall sensor and motor decoupling |
+| — | 26–28 AWG silicone wire, a 4-way female–male Dupont jumper (≥ 20 cm), heat-shrink, 2.5 mm cable ties, thin double-sided foam tape | Harness, board straps, display face |
+
+Optional: an **ADS1115** ADC breakout for finer force resolution than the ESP32's own ADC (no internal mount yet), and two 100 kΩ resistors for a battery-voltage divider.
 
 ## Fasteners
 
-| Qty fitted | Fastener | Use |
+All screws are from the kit (button head, 10.9 alloy steel) unless marked **buy**. Lengths are below the head.
+
+| Qty | Fastener | Where |
 |---|---|---|
-| 4 | **M2 × 8 socket-cap screws** | 2 fixed cassette rail screws, 2 moving rail screws |
-| 2 | M2 × 10 socket-cap screws | Magnet-retainer screws |
-| 1 | M2 × 12 socket-cap screw | Cartridge lock; tip seats in blind pocket, head remains above boss |
-| 7 | M2 hex nuts, nominal 4 mm across flats × 1.6 mm thick | Matching locations; printed pockets are AF4.5 |
-| 4 | **M3 × 8 button-head** screws, head diameter ≤6.4 mm and height ≤2 mm | Rear adaptor counterbores; taller socket caps will foul the joint |
-| 4 | **M3 × 35 socket-cap screws** | Concealed underside cover fasteners; borrow two for the assembly bridge |
-| 2 | M3 × 6 socket-cap screws | Adjustable sensor mount |
-| 1 | **M3 × 30 socket-cap screw** | Removable service lock; red printed knob fits over the head |
-| 14 | M3 hex nuts, nominal 5.5 mm across flats × 2.4 mm thick | 4 adaptor, 4 cover, 2 sensor mount, 1 service lock in cover + 3 in assembly bridge; printed pockets are AF5.8 |
+| 4 | M2 × 8 | Flexure cassette: 2 fixed-rail screws from above, 2 moving-rail screws from below |
+| 2 | M2 × 12 | Magnet holder 46 |
+| 1 | M2 × 12 | Cartridge lock |
+| 7 | M2 nuts | 2 + 2 cassette, 2 magnet holder, 1 cartridge lock |
+| 4 | M3 × 8 | Joint adaptor 41 (button heads are required in its counterbores) |
+| 2 | M3 × 8 | Sensor mount 47; the tips finish flush with the chassis underside |
+| 1 | M3 × 20 | Service lock pin; knob 50 bonds over its head |
+| 4 | **M3 × 35 socket cap (buy)** | Head cover |
+| 14 | M3 nuts | 4 adaptor, 4 cover, 2 sensor mount, 1 service lock in the cover, 3 spare for the bridge |
+| 6 | M3 × 16 | Handle halves into the heat-set inserts |
+| 2 | M2 × 8 | Display retainer 30, threading into printed bosses |
+| 4 | M2 × 8 | Boost shelf 20 into the microSD tray columns |
+| 2 | M2 × 8 | Button platform 29 |
+| 2 | M2 × 8 | Wire clamp 14 |
+| 1 | M2 × 8 + M2 washer | Collar safety slider 32; snug only, so the slider still slides |
+| 2 | **M2 × 25 (buy)** + 2 M2 nuts | Collar halves 33/40 |
+| 3 | M3 × 8 | Vibration dome cap 11 into the body's 2.5 mm pilots (thread-forming; check grip on a test print) |
 
-Prefer brass screws/nuts around the magnetic head. Ferromagnetic hardware changes the field and can add attraction forces; if a material is changed, check clearance/signal and recalibrate the final assembly. Fastener envelopes in CAD omit threads and socket recesses. Nut clearances are starting print allowances, checked by coupon 52.
+M2 holes in printed parts marked as pilots (1.6–1.7 mm) are for screws threading directly into PLA. Drive them gently and stop when snug.
 
-## Consumables and bench tools
-
-- PLA for the first room-temperature bench prints; 0.4 mm nozzle assumed. White for the shell and teal for the separate optional inlay give the pictured finish.
-- A small compatible adhesive for magnet retention, Hall-package retention optional knob bonding and decorative inlay bonding. Keep it off flexure beams and mounting faces and cartridge tracks.
-- Small M2/M3 hex drivers and calipers; a 3 mm diameter driver-access envelope was checked above the fixed cassette screws.
-- Soldering iron, fine solder, insulating heat-shrink and small cable ties.
-- A suitable reference balance, preferably with 0.01 g readability or better for early experiments, plus known check weights. Readability alone is not accuracy; verify it before assessing a 1 gf signal.
-- Nylon monofilament appropriate to the intended test. The displayed Ø0.9 × 38 mm geometry is **not** an order specification for calibrated force grades. Use the rigid printed bench cartridge for initial calibration.
-
-The links are carried forward as sourcing references; no new stock or delivery check is claimed. Confirm the exact part, package, size and delivery before ordering. Print cassette 57, 58 or 59 instead of buying bronze foil. Only one cassette is installed.
+The kit screws are steel. Near the magnet they slightly shape its field and attract it, so calibrate with the final screws installed and do not swap them for a different material afterwards.

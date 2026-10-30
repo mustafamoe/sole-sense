@@ -1,50 +1,5 @@
 [
   {
-    "name": "01_Handle_Lower",
-    "group": "Handle",
-    "kind": "print",
-    "color": [
-      0.79,
-      0.84,
-      0.84
-    ],
-    "description": "Retained handle geometry.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/01_Handle_Lower.stl"
-  },
-  {
-    "name": "02_Handle_Upper",
-    "group": "Handle",
-    "kind": "print",
-    "color": [
-      0.79,
-      0.84,
-      0.84
-    ],
-    "description": "Retained handle geometry.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/02_Handle_Upper.stl"
-  },
-  {
-    "name": "03_Controller_Tray",
-    "group": "Handle",
-    "kind": "print",
-    "color": [
-      0.035,
-      0.29,
-      0.32
-    ],
-    "description": "Retained handle geometry.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/03_Controller_Tray.stl"
-  },
-  {
     "name": "04_Charger_Tray",
     "group": "Handle",
     "kind": "print",
@@ -58,21 +13,6 @@
     "print_orientation": "flat",
     "quantity": 1,
     "assembly_mesh": "reference/04_Charger_Tray.stl"
-  },
-  {
-    "name": "05_SD_Tray",
-    "group": "Handle",
-    "kind": "print",
-    "color": [
-      0.035,
-      0.29,
-      0.32
-    ],
-    "description": "Retained handle geometry.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/05_SD_Tray.stl"
   },
   {
     "name": "12_Button_Cap",
@@ -105,21 +45,6 @@
     "assembly_mesh": "reference/14_Handle_Wire_Clamp.stl"
   },
   {
-    "name": "20_Boost_Shelf",
-    "group": "Handle",
-    "kind": "print",
-    "color": [
-      0.035,
-      0.29,
-      0.32
-    ],
-    "description": "Retained handle geometry.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/20_Boost_Shelf.stl"
-  },
-  {
     "name": "29_Button_Platform",
     "group": "Handle",
     "kind": "print",
@@ -133,36 +58,6 @@
     "print_orientation": "flat",
     "quantity": 1,
     "assembly_mesh": "reference/29_Button_Platform.stl"
-  },
-  {
-    "name": "31_Battery_Protection_Tray",
-    "group": "Handle",
-    "kind": "print",
-    "color": [
-      0.035,
-      0.29,
-      0.32
-    ],
-    "description": "Retained handle geometry.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/31_Battery_Protection_Tray.stl"
-  },
-  {
-    "name": "30_OLED_13in_Retainer",
-    "group": "Handle",
-    "kind": "print",
-    "color": [
-      0.025,
-      0.28,
-      0.29
-    ],
-    "description": "Foam/adhesive rear retainer; headerless module. Final glass offset and cable egress require sample verification.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/30_OLED_13in_Retainer.stl"
   },
   {
     "name": "32_Collar_Safety_Slider",
@@ -300,21 +195,6 @@
     "assembly_mesh": "reference/39_Joint_Female_Coupon.stl"
   },
   {
-    "name": "REF_OLED_Adafruit938_35p6x33x6p2",
-    "group": "Handle",
-    "kind": "reference",
-    "color": [
-      0.035,
-      0.065,
-      0.075
-    ],
-    "description": "Published Adafruit 938 envelope. Active area 29.42 x 14.70; screen aperture 30.4 x 15.8. Centered active-area location is provisional; verify current PCB drawing/sample.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_OLED_Adafruit938_35p6x33x6p2.stl"
-  },
-  {
     "name": "REF_Handle_Pad_1",
     "group": "Legacy_contact_concept",
     "kind": "reference",
@@ -450,81 +330,6 @@
     "assembly_mesh": "reference/REF_18650_67x18p6.stl"
   },
   {
-    "name": "REF_Controller_52x28x12",
-    "group": "Handle",
-    "kind": "reference",
-    "color": [
-      0.03,
-      0.24,
-      0.17
-    ],
-    "description": "",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Controller_52x28x12.stl"
-  },
-  {
-    "name": "REF_TP4056_28x17x5",
-    "group": "Handle",
-    "kind": "reference",
-    "color": [
-      0.03,
-      0.24,
-      0.17
-    ],
-    "description": "",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_TP4056_28x17x5.stl"
-  },
-  {
-    "name": "REF_MicroSD_24x25x5",
-    "group": "Handle",
-    "kind": "reference",
-    "color": [
-      0.03,
-      0.24,
-      0.17
-    ],
-    "description": "",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_MicroSD_24x25x5.stl"
-  },
-  {
-    "name": "REF_Pololu_U3V40F5",
-    "group": "Handle",
-    "kind": "reference",
-    "color": [
-      0.03,
-      0.24,
-      0.17
-    ],
-    "description": "Pololu 4012 U3V40F5 boost regulator, headerless 15.24 x 15.24 x 5.6 mm. Validate servo transient load, not a 4 A output claim.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Pololu_U3V40F5.stl"
-  },
-  {
-    "name": "REF_1S_Protection_16x12x5",
-    "group": "Handle",
-    "kind": "reference",
-    "color": [
-      0.03,
-      0.24,
-      0.17
-    ],
-    "description": "",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_1S_Protection_16x12x5.stl"
-  },
-  {
     "name": "REF_Button_6x6x5",
     "group": "Handle",
     "kind": "reference",
@@ -570,19 +375,199 @@
     "assembly_mesh": "reference/REF_Vibration_Driver_Reserve_6x20x10.stl"
   },
   {
-    "name": "REF_CoinMotor_10x2p7",
+    "name": "03_Controller_Tray",
+    "group": "Handle",
+    "kind": "print",
+    "color": [
+      0.025,
+      0.32,
+      0.34
+    ],
+    "description": "ESP32 board sits on two 1.5 mm rails between its pin rows, USB-C end against the two heel stops so the port lines up with the heel opening. Strap the board through the two slots. Lift out to reach the battery.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/03_Controller_Tray.stl"
+  },
+  {
+    "name": "REF_ESP32_DevKit_38pin",
+    "group": "Handle",
+    "kind": "reference",
+    "color": [
+      0.03,
+      0.24,
+      0.17
+    ],
+    "description": "ESP32-WROOM-32 development board, 38 pins, USB-C, CP2102. published range 51-55 x 25.5-28 mm; envelope uses the largest. Headers assumed NOT soldered; wires solder to the pin holes from the top.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_ESP32_DevKit_38pin.stl"
+  },
+  {
+    "name": "30_OLED_096in_Retainer",
+    "group": "Handle",
+    "kind": "print",
+    "color": [
+      0.025,
+      0.32,
+      0.34
+    ],
+    "description": "Drop the display face-down into the pod, pins toward +Y, then fit this frame with two M2 x 8 screws. Four pads press the module corners; the slot passes the four pin wires.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/30_OLED_096in_Retainer.stl"
+  },
+  {
+    "name": "REF_OLED_096in_SSD1306",
+    "group": "Handle",
+    "kind": "reference",
+    "color": [
+      0.045,
+      0.065,
+      0.08
+    ],
+    "description": "0.96 in SSD1306 I2C OLED, GME12864-13, 4 pins (GND VCC SCL SDA), two-colour. common 0.96 in module drawing; no GME12864-13 drawing found. Window is oversized 1 mm each side to absorb glass position error.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_OLED_096in_SSD1306.stl"
+  },
+  {
+    "name": "20_Boost_Shelf",
+    "group": "Handle",
+    "kind": "print",
+    "color": [
+      0.025,
+      0.32,
+      0.34
+    ],
+    "description": "Four M2 x 8 screws into the microSD tray columns; remove for card access. Strap the TPS61088 board, VIN end toward the heel, through the two slots.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/20_Boost_Shelf.stl"
+  },
+  {
+    "name": "REF_TPS61088_Boost_40x22",
+    "group": "Handle",
+    "kind": "reference",
+    "color": [
+      0.03,
+      0.24,
+      0.17
+    ],
+    "description": "EC Buying TPS61088 boost module, set to 5 V. 40 x 22 mm published (seller: 'manually measured, with deviation'); inductor size and position from photo",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_TPS61088_Boost_40x22.stl"
+  },
+  {
+    "name": "05_SD_Tray",
+    "group": "Handle",
+    "kind": "print",
+    "color": [
+      0.025,
+      0.32,
+      0.34
+    ],
+    "description": "microSD module on two 1 mm rails, card slot toward the front (+X). Strap through the slots; the four columns carry the boost shelf.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/05_SD_Tray.stl"
+  },
+  {
+    "name": "REF_MicroSD_Mini_SPI",
+    "group": "Handle",
+    "kind": "reference",
+    "color": [
+      0.03,
+      0.24,
+      0.17
+    ],
+    "description": "Mini microSD SPI module, 3.3 V, 6 pins (WWZMDiB). photo estimate; no listing dimensions found",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_MicroSD_Mini_SPI.stl"
+  },
+  {
+    "name": "REF_TP4056_USB_C_Protected",
+    "group": "Handle",
+    "kind": "reference",
+    "color": [
+      0.03,
+      0.24,
+      0.17
+    ],
+    "description": "TP4056 USB-C charger with DW01 protection (HiLetgo, HW-373 V1.2.1). Its DW01 protection replaces the separate protection board.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_TP4056_USB_C_Protected.stl"
+  },
+  {
+    "name": "01_Handle_Lower",
+    "group": "Handle",
+    "kind": "print",
+    "color": [
+      0.74,
+      0.81,
+      0.8
+    ],
+    "description": "Battery saddles, board supports and six M3 heat-set insert seats. Enlarged USB-C opening for the TP4056 charger in the side pod.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/01_Handle_Lower.stl"
+  },
+  {
+    "name": "02_Handle_Upper",
+    "group": "Handle",
+    "kind": "print",
+    "color": [
+      0.74,
+      0.81,
+      0.8
+    ],
+    "description": "0.96 in display pod with two retainer bosses, button opening, heel USB-C opening for programming the ESP32, six recessed M3 screw channels.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/02_Handle_Upper.stl"
+  },
+  {
+    "name": "REF_Head_Harness_Dupont_1x4",
+    "group": "Handle",
+    "kind": "reference",
+    "color": [
+      0.045,
+      0.065,
+      0.08
+    ],
+    "description": "Mated 1 x 4 Dupont pair through the joint bore: 3V3, GND, HALL_OUT, MOTOR_GATE. Unplug before withdrawing a head; keep a 60 mm service loop behind the wire clamp.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Head_Harness_Dupont_1x4.stl"
+  },
+  {
+    "name": "REF_CoinMotor_10x2_Fafeicy",
     "group": "Vibration_head",
     "kind": "reference",
     "color": [
-      0.72,
-      0.49,
-      0.15
+      0.87,
+      0.61,
+      0.2
     ],
-    "description": "",
+    "description": "Fafeicy flat vibration motor 10 x 2 mm, 3.0 V rated (2.3-4.0 V), 80 mA, 27 mm leads. Adhesive face against the pocket bottom; the space behind is lead clearance.",
     "moving": false,
-    "print_orientation": "axial",
+    "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/REF_CoinMotor_10x2p7.stl"
+    "assembly_mesh": "reference/REF_CoinMotor_10x2_Fafeicy.stl"
   },
   {
     "name": "41_R04_Joint_Adaptor",
@@ -623,7 +608,7 @@
       0.81,
       0.8
     ],
-    "description": "Curved white hood. Four M3 x 35 screws enter from underside; insert their nuts into underside cover pockets first. Service pin is M3 x 30 with its head seating at Z24; remove completely for measurement. Print crown upward with accessible support below.",
+    "description": "Curved white hood. Four M3 x 35 screws enter from underside; insert their nuts into underside cover pockets first. Service pin is M3 x 20 with its head seating at Z24; remove completely for measurement. Print crown upward with accessible support below.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -668,14 +653,14 @@
       0.39,
       0.66
     ],
-    "description": "Two M2 x 10 screws; opening is smaller than magnet diameter. Thin adhesive layer prevents movement within the clearance pocket.",
+    "description": "Magnet holder: glue a stack of 2 \u00d83 x 2 mm discs flush with the nose, all poles the same way. The spigot fills the carriage pocket. Two M2 x 12 screws.",
     "moving": true,
     "print_orientation": "axial",
     "quantity": 1,
     "assembly_mesh": "reference/46_Magnet_Retainer.stl"
   },
   {
-    "name": "REF_Magnet_6x3_Axial",
+    "name": "REF_Magnet_Stack",
     "group": "Hardware",
     "kind": "reference",
     "color": [
@@ -683,11 +668,11 @@
       0.09,
       0.06
     ],
-    "description": "6 mm diameter x 3 mm thick axially magnetized N35\u2013N42 disc; pole faces normal to device axis. Fix orientation before calibration.",
+    "description": "2 x \u00d83 x 2 mm axially magnetized discs (photo estimate (about +/-0.5 mm). MEASURE one disc, then edit and rebuild.); pole faces normal to device axis. Fix orientation before calibration.",
     "moving": true,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/REF_Magnet_6x3_Axial.stl"
+    "assembly_mesh": "reference/REF_Magnet_Stack.stl"
   },
   {
     "name": "47_Adjustable_Hall_Mount",
@@ -698,14 +683,14 @@
       0.32,
       0.34
     ],
-    "description": "DRV5055A3QLPG TO-92 pocket: 4.6 mm width, 3.3 mm depth, open top. Flat sensing face toward magnet. \u00b11 mm axial adjustment gives nominal 7.2\u20139.2 mm package-face gap. Two M3 x 6 screws; strain-relieve stationary wires.",
+    "description": "49E TO-92S pocket: 4.6 mm width, 3.3 mm depth, open top. Branded flat face toward magnet at the pocket mouth. \u00b11 mm axial adjustment gives a 4\u20136 mm face-to-magnet gap. Two M3 x 8 screws; strain-relieve stationary wires.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
     "assembly_mesh": "reference/47_Adjustable_Hall_Mount.stl"
   },
   {
-    "name": "REF_DRV5055A3QLPG_Envelope",
+    "name": "REF_49E_Hall_TO92S",
     "group": "Hardware",
     "kind": "reference",
     "color": [
@@ -713,11 +698,11 @@
       0.065,
       0.08
     ],
-    "description": "TI LPG package maximum-envelope reference, not detailed manufacturer CAD; pin 1 VCC, 2 GND, 3 OUT. Flat face at X171 toward magnet.",
+    "description": "49E linear Hall sensor, TO-92S; pins VCC, GND, OUT. Flat face at X171 toward magnet, nominal 5 mm gap.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/REF_DRV5055A3QLPG_Envelope.stl"
+    "assembly_mesh": "reference/REF_49E_Hall_TO92S.stl"
   },
   {
     "name": "REF_Hall_Lead_1",
@@ -818,7 +803,7 @@
       0.61,
       0.2
     ],
-    "description": "M2 x 10; tighten cap before inserting carriage into chassis.",
+    "description": "M2 x 12; tighten holder before inserting carriage into chassis.",
     "moving": true,
     "print_orientation": "flat",
     "quantity": 1,
@@ -848,7 +833,7 @@
       0.61,
       0.2
     ],
-    "description": "M2 x 10; tighten cap before inserting carriage into chassis.",
+    "description": "M2 x 12; tighten holder before inserting carriage into chassis.",
     "moving": true,
     "print_orientation": "flat",
     "quantity": 1,
@@ -1238,7 +1223,7 @@
       0.61,
       0.2
     ],
-    "description": "M3 x 6 screw envelope.",
+    "description": "M3 x 8 screw envelope.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -1253,7 +1238,7 @@
       0.61,
       0.2
     ],
-    "description": "M3 x 6 screw envelope.",
+    "description": "M3 x 8 screw envelope.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -1275,7 +1260,7 @@
     "assembly_mesh": "reference/REF_Cartridge_Lock_M2x12.stl"
   },
   {
-    "name": "REF_Service_Pin_M3x30",
+    "name": "REF_Service_Pin_M3x20",
     "group": "Service_lock",
     "kind": "reference",
     "color": [
@@ -1283,11 +1268,11 @@
       0.61,
       0.2
     ],
-    "description": "M3 x 30 screw envelope.",
+    "description": "M3 x 20 screw envelope.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/REF_Service_Pin_M3x30.stl"
+    "assembly_mesh": "reference/REF_Service_Pin_M3x20.stl"
   },
   {
     "name": "50_Service_Lock_Knob",
@@ -1298,7 +1283,7 @@
       0.09,
       0.06
     ],
-    "description": "Bond over the M3 x 30 socket head. REMOVE ENTIRE SCREW for measurement. Pin is only for cartridge changes and cassette assembly; not a travel-adjustment screw.",
+    "description": "Bond over the M3 x 20 screw head. REMOVE ENTIRE SCREW for measurement. Pin is only for cartridge changes and cassette assembly; not a travel-adjustment screw.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -1373,7 +1358,7 @@
       0.32,
       0.34
     ],
-    "description": "Left to right holes 2.2 / 2.4 / 3.2 / 3.4 mm; \u00d86.4 x 3.5 magnet pocket; 4.6 x 3.3 TO92 pocket. Hex pockets AF4.5 / AF5.8. Print before full head.",
+    "description": "Left to right holes 2.2 / 2.4 / 3.2 / 3.4 mm; magnet-stack pocket matching part 46; 4.6 x 3.3 TO92 pocket. Hex pockets AF4.5 / AF5.8. Print before full head.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -1403,7 +1388,7 @@
       0.09,
       0.06
     ],
-    "description": "Temporary open assembly fixture: replaces lid using the two front M3 x 35 underside screws and two M3 nuts in its underside pockets, holds the M3 x 30 service pin while leaving both fixed cassette screws accessible. Three extra M3 nuts. Remove bridge before fitting lid; never leave it inside the head.",
+    "description": "Temporary open assembly fixture: replaces lid using the two front M3 x 35 underside screws and two M3 nuts in its underside pockets, holds the M3 x 20 service pin while leaving both fixed cassette screws accessible. Three extra M3 nuts. Remove bridge before fitting lid; never leave it inside the head.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,

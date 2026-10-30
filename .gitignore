@@ -30,4 +30,10 @@ node_modules/
 # Generated build packages; attach these to GitHub releases instead
 dist/
 
+# Guide render and narration caches; the scripts recreate them
+guides/*/assets/motion24/
+guides/*/assets/audio/
+guides/*/assets/narration.wav
+guides/*/previews/
+
 # CAD, print files and explanatory media are intentionally tracked.

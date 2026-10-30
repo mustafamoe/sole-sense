@@ -1,0 +1,31 @@
+{
+  "guide_date": "2026-10-30",
+  "sources": [
+    {
+      "path": "hardware/docs/BUILD_GUIDE.md",
+      "sha256": "006810a0b5c827535422b554f342370ab1f8ad1bb287006a29ebaec5f7b04e95"
+    },
+    {
+      "path": "hardware/docs/SHOPPING_LIST.md",
+      "sha256": "2478c63bae428b90185e92aeb5bf18222d3702aa4a46e9dd93d982826fbd8087"
+    },
+    {
+      "path": "hardware/docs/WIRING_AND_CALIBRATION.md",
+      "sha256": "0482d62f12300ddace11a4b0f1743e024bb9eeba2d16365b04aa3ca827d5c0dd"
+    },
+    {
+      "path": "hardware/source/purchased_parts.json",
+      "sha256": "4a2ef2c6fa0eb5248461529619a4404fec3f47cd9139a2f0ff1c5a8c5fcab30f"
+    },
+    {
+      "path": "hardware/source/assembly_manifest.json",
+      "sha256": "abdb84660b88f40081cc9ba166183e16c18328f53a8bb6f6d66c84abe5a6d57b"
+    },
+    {
+      "path": "hardware/source/build_model.py",
+      "sha256": "e5a69153a50a269ae42929ef6468411255e9f74755ddc2d563364ce15e5e1508"
+    }
+  ],
+  "geometry": "hardware/reference/*.stl, assembly orientation",
+  "limitations": "CAD-derived assembly illustration; physical fit, force calibration and fatigue are not established by this guide."
+}
