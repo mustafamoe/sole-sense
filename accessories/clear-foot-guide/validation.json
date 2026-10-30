@@ -1,6 +1,5 @@
 {
   "status": "PASS: geometry and file integrity only",
-  "revision": "P03",
   "site_source": {
     "file": "accessories/clear-foot-guide/reference/user_four_site_reference.png",
     "description": "User-supplied Figure 2: four marked sites; user instruction supersedes earlier seven-site hardware brief.",
@@ -35,7 +34,7 @@
   ],
   "parts": [
     {
-      "file": "P03_F140_L_blank_FIT_ONLY",
+      "file": "F140_L_blank_FIT_ONLY",
       "nominal_foot_length_mm": 140,
       "nominal_forefoot_width_mm": 65,
       "plate_width_mm": 81.0,
@@ -49,7 +48,7 @@
       "windows": []
     },
     {
-      "file": "P03_F140_L_concept_FIT_ONLY",
+      "file": "F140_L_concept_FIT_ONLY",
       "nominal_foot_length_mm": 140,
       "nominal_forefoot_width_mm": 65,
       "plate_width_mm": 81.0,
@@ -96,7 +95,7 @@
       ]
     },
     {
-      "file": "P03_F140_R_blank_FIT_ONLY",
+      "file": "F140_R_blank_FIT_ONLY",
       "nominal_foot_length_mm": 140,
       "nominal_forefoot_width_mm": 65,
       "plate_width_mm": 81.0,
@@ -110,7 +109,7 @@
       "windows": []
     },
     {
-      "file": "P03_F140_R_concept_FIT_ONLY",
+      "file": "F140_R_concept_FIT_ONLY",
       "nominal_foot_length_mm": 140,
       "nominal_forefoot_width_mm": 65,
       "plate_width_mm": 81.0,
@@ -157,7 +156,7 @@
       ]
     },
     {
-      "file": "P03_F180_L_blank_FIT_ONLY",
+      "file": "F180_L_blank_FIT_ONLY",
       "nominal_foot_length_mm": 180,
       "nominal_forefoot_width_mm": 78,
       "plate_width_mm": 94.0,
@@ -171,7 +170,7 @@
       "windows": []
     },
     {
-      "file": "P03_F180_L_concept_FIT_ONLY",
+      "file": "F180_L_concept_FIT_ONLY",
       "nominal_foot_length_mm": 180,
       "nominal_forefoot_width_mm": 78,
       "plate_width_mm": 94.0,
@@ -218,7 +217,7 @@
       ]
     },
     {
-      "file": "P03_F180_R_blank_FIT_ONLY",
+      "file": "F180_R_blank_FIT_ONLY",
       "nominal_foot_length_mm": 180,
       "nominal_forefoot_width_mm": 78,
       "plate_width_mm": 94.0,
@@ -232,7 +231,7 @@
       "windows": []
     },
     {
-      "file": "P03_F180_R_concept_FIT_ONLY",
+      "file": "F180_R_concept_FIT_ONLY",
       "nominal_foot_length_mm": 180,
       "nominal_forefoot_width_mm": 78,
       "plate_width_mm": 94.0,
@@ -279,7 +278,7 @@
       ]
     },
     {
-      "file": "P03_F220_L_blank_FIT_ONLY",
+      "file": "F220_L_blank_FIT_ONLY",
       "nominal_foot_length_mm": 220,
       "nominal_forefoot_width_mm": 90,
       "plate_width_mm": 106.0,
@@ -293,7 +292,7 @@
       "windows": []
     },
     {
-      "file": "P03_F220_L_concept_FIT_ONLY",
+      "file": "F220_L_concept_FIT_ONLY",
       "nominal_foot_length_mm": 220,
       "nominal_forefoot_width_mm": 90,
       "plate_width_mm": 106.0,
@@ -340,7 +339,7 @@
       ]
     },
     {
-      "file": "P03_F220_R_blank_FIT_ONLY",
+      "file": "F220_R_blank_FIT_ONLY",
       "nominal_foot_length_mm": 220,
       "nominal_forefoot_width_mm": 90,
       "plate_width_mm": 106.0,
@@ -354,7 +353,7 @@
       "windows": []
     },
     {
-      "file": "P03_F220_R_concept_FIT_ONLY",
+      "file": "F220_R_concept_FIT_ONLY",
       "nominal_foot_length_mm": 220,
       "nominal_forefoot_width_mm": 90,
       "plate_width_mm": 106.0,
@@ -401,7 +400,7 @@
       ]
     },
     {
-      "file": "P03_F260_L_blank_FIT_ONLY",
+      "file": "F260_L_blank_FIT_ONLY",
       "nominal_foot_length_mm": 260,
       "nominal_forefoot_width_mm": 104,
       "plate_width_mm": 120.0,
@@ -415,7 +414,7 @@
       "windows": []
     },
     {
-      "file": "P03_F260_L_concept_FIT_ONLY",
+      "file": "F260_L_concept_FIT_ONLY",
       "nominal_foot_length_mm": 260,
       "nominal_forefoot_width_mm": 104,
       "plate_width_mm": 120.0,
@@ -462,7 +461,7 @@
       ]
     },
     {
-      "file": "P03_F260_R_blank_FIT_ONLY",
+      "file": "F260_R_blank_FIT_ONLY",
       "nominal_foot_length_mm": 260,
       "nominal_forefoot_width_mm": 104,
       "plate_width_mm": 120.0,
@@ -476,7 +475,7 @@
       "windows": []
     },
     {
-      "file": "P03_F260_R_concept_FIT_ONLY",
+      "file": "F260_R_concept_FIT_ONLY",
       "nominal_foot_length_mm": 260,
       "nominal_forefoot_width_mm": 104,
       "plate_width_mm": 120.0,
@@ -523,7 +522,7 @@
       ]
     },
     {
-      "file": "P03_F300_L_blank_FIT_ONLY",
+      "file": "F300_L_blank_FIT_ONLY",
       "nominal_foot_length_mm": 300,
       "nominal_forefoot_width_mm": 116,
       "plate_width_mm": 132.0,
@@ -537,7 +536,7 @@
       "windows": []
     },
     {
-      "file": "P03_F300_L_concept_FIT_ONLY",
+      "file": "F300_L_concept_FIT_ONLY",
       "nominal_foot_length_mm": 300,
       "nominal_forefoot_width_mm": 116,
       "plate_width_mm": 132.0,
@@ -584,7 +583,7 @@
       ]
     },
     {
-      "file": "P03_F300_R_blank_FIT_ONLY",
+      "file": "F300_R_blank_FIT_ONLY",
       "nominal_foot_length_mm": 300,
       "nominal_forefoot_width_mm": 116,
       "plate_width_mm": 132.0,
@@ -598,7 +597,7 @@
       "windows": []
     },
     {
-      "file": "P03_F300_R_concept_FIT_ONLY",
+      "file": "F300_R_concept_FIT_ONLY",
       "nominal_foot_length_mm": 300,
       "nominal_forefoot_width_mm": 116,
       "plate_width_mm": 132.0,

@@ -22,11 +22,12 @@ node_modules/
 .pio/
 .pytest_cache/
 
-# CAD autosaves; explicitly archived superseded files remain shared
+# CAD autosaves
 *.FCBak
 *.FCStd1
 *.blend[0-9]
-!revisions/**/validation/superseded/**/*.FCBak
-!revisions/**/validation/superseded/**/*.blend[0-9]
 
-# CAD, print files, release ZIPs and explanatory media are intentionally tracked.
+# Generated build packages; attach these to GitHub releases instead
+dist/
+
+# CAD, print files and explanatory media are intentionally tracked.

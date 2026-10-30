@@ -19,7 +19,7 @@ from matplotlib.textpath import TextPath
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / 'source/parameters.json').read_text())
-REV = CFG['revision']
+DIST = ROOT.parents[1] / 'dist'
 
 
 def outline(length, width, side='R'):
@@ -111,7 +111,7 @@ def geometry(size, side, variant):
         engrave.append((np.array([[0,y],[0,y+3]]),False))
     for label, x, y, height in [
         (f"{size['id']} / {side}",0,l*.80+8,4),
-        (f'{REV} FIT ONLY',0,l*.86+8,2.8),
+        ('FIT ONLY',0,l*.86+8,2.8),
         ('POSITION TBD' if variant=='concept' else 'BLANK',0,l*.91+8,2.5),
         ('HEEL',0,l+5,2.5)]:
         engrave.extend((p,True) for p in text_paths(label,x,y,height))
@@ -174,7 +174,7 @@ def export(size, side, variant):
     shift=np.array([-outer[:,0].min()+4,4])
     width=outer[:,0].max()-outer[:,0].min()+8
     height=outer[:,1].max()+8
-    name=f"{REV}_{size['id']}_{side}_{variant}_FIT_ONLY"
+    name=f"{size['id']}_{side}_{variant}_FIT_ONLY"
     dest=ROOT/'exports'/variant
     dest.mkdir(parents=True,exist_ok=True)
     svg=ET.Element('svg',xmlns='http://www.w3.org/2000/svg',width=f'{width:g}mm',height=f'{height:g}mm',viewBox=f'0 0 {width:g} {height:g}')
@@ -225,9 +225,10 @@ def draw_plate(ax,size,side='R',variant='concept'):
 
 
 def preview():
+    (ROOT/'previews').mkdir(exist_ok=True)
     fig=plt.figure(figsize=(16,11),facecolor='#fbfaf7')
     fig.text(.055,.94,'SOLE SENSE  /  CLEAR FOOT GUIDE',fontsize=24,weight='bold',color='#173e40')
-    fig.text(.055,.906,f'{REV} · Four-site acrylic sole template · Sole view · All dimensions in mm',fontsize=12,color='#5b6f70')
+    fig.text(.055,.906,'Four-site acrylic sole template · Sole view · All dimensions in mm',fontsize=12,color='#5b6f70')
     ax=fig.add_axes([.055,.31,.29,.54]); wins=draw_plate(ax,CFG['sizes'][3])
     for win in wins:
         ax.annotate(win['id'],(win['x_mm'],win['y_mm']),ha='center',va='center',fontsize=13,color='#173e40')
@@ -250,7 +251,7 @@ def preview():
     fig.text(.76,.065,'Blank version included',fontsize=10,color='#455b5c')
     fig.text(.76,.035,'For site planning before\ncutting access windows.',fontsize=9,color='#455b5c',linespacing=1.5)
     fig.text(.055,.012,'FIT PROTOTYPE ONLY  ·  Clinical locations, pediatric suitability, material and device clearance remain unvalidated.',fontsize=10,color='#8c5633')
-    fig.savefig(ROOT/f'previews/{REV}_overview.png',dpi=160,facecolor=fig.get_facecolor())
+    fig.savefig(ROOT/'previews/overview.png',dpi=160,facecolor=fig.get_facecolor())
     plt.close(fig)
     fig, axes=plt.subplots(2,5,figsize=(15,11),facecolor='#fbfaf7')
     for row,side in enumerate(['L','R']):
@@ -258,25 +259,17 @@ def preview():
             ax=axes[row,col];draw_plate(ax,size,side)
             ax.set_ylim(325,-5);ax.set_xlim(-78,78)
             ax.set_title(f"{size['id']} / {side}  |  {size['foot_length_mm']} × {size['forefoot_width_mm']} mm",fontsize=10,color='#173e40')
-    fig.suptitle(f'{REV} · All ten four-window templates · Common scale',fontsize=19,color='#173e40')
+    fig.suptitle('All ten four-window templates · Common scale',fontsize=19,color='#173e40')
     fig.text(.5,.015,'Four sites follow the user-supplied reference. Exact anatomical positions remain provisional. Fit prototypes only.',ha='center',fontsize=10,color='#8c5633')
     fig.tight_layout(rect=[0,.04,1,.95])
-    fig.savefig(ROOT/f'previews/{REV}_all_sizes.png',dpi=150,facecolor=fig.get_facecolor())
+    fig.savefig(ROOT/'previews/all_sizes.png',dpi=150,facecolor=fig.get_facecolor())
     plt.close(fig)
 
 
 def package():
-    """Replace the known superseded prototypes, then package current sources."""
-    for old in ['P01','P02']:
-        for variant in ['blank','concept']:
-            for size in CFG['sizes']:
-                for side in ['L','R']:
-                    for ext in ['svg','dxf']:
-                        (ROOT/f"exports/{variant}/{old}_{size['id']}_{side}_{variant}_FIT_ONLY.{ext}").unlink(missing_ok=True)
-        for suffix in ['overview','all_sizes']:
-            (ROOT/f'previews/{old}_{suffix}.png').unlink(missing_ok=True)
-        (ROOT/f'SoleSense_Clear_Foot_Guide_{old}.zip').unlink(missing_ok=True)
-    dest=ROOT/f'SoleSense_Clear_Foot_Guide_{REV}.zip'
+    """Package current sources and exports into dist/ (not tracked in Git)."""
+    DIST.mkdir(exist_ok=True)
+    dest=DIST/'SoleSense_Clear_Foot_Guide.zip'
     with ZipFile(dest,'w',ZIP_DEFLATED) as archive:
         for p in sorted(ROOT.rglob('*')):
             if p.is_file() and p.suffix!='.zip' and '__pycache__' not in p.parts:
@@ -298,7 +291,7 @@ def main():
         for l,r in zip(lc,rc):
             assert abs(l[:,0].mean()+r[:,0].mean())<1e-8
             assert np.allclose(l[:,1],r[:,1])
-    result={'status':'PASS: geometry and file integrity only','revision':REV,'site_source':CFG['site_source'],
+    result={'status':'PASS: geometry and file integrity only','site_source':CFG['site_source'],
             'units':'mm','physical_tests_performed':False,
             'checks':['Exactly four unique user-reference site IDs per windowed template','Simple cut polygons without crossed edges','Windows inside boundary',
                       'No overlapping apertures','Sampled material webs >= 5 mm','Engravings inside material and clear of apertures',
@@ -308,7 +301,7 @@ def main():
     (ROOT/'validation.json').write_text(json.dumps(result,indent=2)+'\n')
     preview()
     package()
-    print(f'Generated {len(reports)} parts as SVG + DXF, two previews, validation.json and {REV} ZIP')
+    print(f'Generated {len(reports)} parts as SVG + DXF, two previews, validation.json and {DIST.name}/ ZIP')
 
 
 if __name__=='__main__':
