@@ -3,67 +3,67 @@
     "id": "overview",
     "title": "Build the complete SoleSense",
     "kicker": "ASSEMBLY GUIDE",
-    "duration": 16,
+    "duration": 20,
     "view": "hero",
     "points": [
       "Handle with the electronics you bought",
-      "Pressure head and vibration head",
-      "One step per page in the PDF"
+      "Slim pressure head and vibration head",
+      "Push in and twist: the plug connects itself"
     ],
     "hardware": "HANDLE + PRESSURE HEAD + VIBRATION HEAD  /  PAUSE AT EACH STEP",
     "check": "Colours identify parts. Your printed colours may differ.",
     "body": [
-      "This guide builds the whole device: the handle with its ESP32, display, charger, boost module, microSD logger and 18650 cell, then the pressure head and the vibration head.",
-      "Illustrations come from the CAD. Exploded offsets show order only; wires are left out of most views so the parts stay readable. Follow the wiring page for every connection."
+      "This guide builds the whole device: the handle with its ESP32, display, charger, boost module, microSD logger and 18650 cell, then the slim pressure head and the vibration head.",
+      "A head pushes into the handle's nose and twists 35 degrees to lock; a 4-pin plug inside the joint connects as it turns. Illustrations come from the CAD. Exploded offsets show order only and most wires are left out. Follow the wiring page for every connection."
     ],
-    "voice": "This guide builds the complete SoleSense: the handle and its electronics, the pressure head, and the vibration head. Match parts by shape and number; colours are only for identification. Pause after each step.",
+    "voice": "This guide builds the complete SoleSense: the handle and its electronics, the slim pressure head, and the vibration head. A head pushes into the handle and twists to lock, and a plug inside the joint connects as it turns. Colours are only for identification. Pause after each step.",
     "start": 0,
-    "end": 16,
-    "spoken_seconds": 13.65
+    "end": 20,
+    "spoken_seconds": 16.97
   },
   {
     "id": "parts",
     "title": "Lay out the printed parts",
     "kicker": "PREPARE  /  PRINTED PARTS",
-    "duration": 18,
+    "duration": 21,
     "view": "parts",
     "points": [
-      "Handle: 01-05, 12, 14, 20, 29, 30",
-      "Collar 32, 33, 40; vibration head 10, 11",
-      "Pressure head: 41-57, one cassette only"
+      "Handle: 01-05, 12, 14, 20, 29, 30, plug carrier 60",
+      "Pressure head: 61-70, bench tip 71",
+      "Vibration head: 74-77"
     ],
-    "hardware": "28 PRINTED PIECES  /  BRIDGE 55 IS A TOOL",
-    "check": "Bridge 55 stays outside the finished head.",
+    "hardware": "26 PRINTED PIECES  /  PRINT COUPONS 52-54 FIRST",
+    "check": "Both diaphragms are flat, with no cracks or gaps in the arms.",
     "body": [
-      "Clear supports from the display pod, nut slots, cover underside, sensor mount and cartridge tracks.",
-      "Inspect flexure cassette 57 under good light. Reject cracks, split layers, bowed rails or damaged beams. Cassettes 58 and 59 are stiffer alternatives, not extra parts."
+      "Print coupons 52, 53 and 54 first: they check the screw holes, the magnet and sensor pockets, and the twist-lock joint. Then clear supports from the display pod, the handle nose and the plug shroud inside each head.",
+      "Inspect diaphragms 66 and 67 under good light. Reject a crack, a gap, a bowed rim or arms that sag out of plane. Pairs 72 (softer) and 73 (stiffer) are alternatives, not extra parts."
     ],
-    "voice": "Lay out the prints. The two handle halves are zero one and zero two; the trays and shelf carry the boards. The thin rectangular spring is cassette fifty seven. Inspect its beams for cracks or bowing. Bridge fifty five is a temporary tool.",
-    "start": 16,
-    "end": 34,
-    "spoken_seconds": 15.53
+    "voice": "Lay out the prints. The handle halves are zero one and zero two, and the small disc, sixty, carries the handle half of the plug. The pressure head is parts sixty one to seventy, and the vibration head is seventy four to seventy seven. Check both spiral diaphragms for cracks or gaps in their thin arms.",
+    "start": 20,
+    "end": 41,
+    "spoken_seconds": 18.2
   },
   {
     "id": "hardware",
     "title": "Count the screws and electronics",
     "kicker": "PREPARE  /  KIT + PURCHASED PARTS",
-    "duration": 20,
+    "duration": 21,
     "view": "hardware",
     "points": [
       "Most screws come from your M2-M5 kit",
-      "Buy: 4 M3 x 35, 2 M2 x 25, 6 M3 inserts",
-      "Buy: 18650 cell, slide switch, tactile switch"
+      "Buy: 6 M3 inserts, brass M2 x 30 + brass nut",
+      "Buy: 18650 cell, two switches, Dupont jumper"
     ],
     "hardware": "SCREW LENGTHS ARE MEASURED BELOW THE HEAD",
-    "check": "Measure one magnet. If it is not about 3 x 2 mm, rebuild the CAD first.",
+    "check": "Your magnets must drop into the magnet pocket of coupon 52.",
     "body": [
-      "The table lists every screw, where it goes and whether it comes from the kit. The kit screws are steel: calibrate with them fitted and do not swap them later.",
-      "You also need an 18650 cell with solder tabs, an SS12D00 slide switch, a 6 x 6 mm tactile switch, the motor-driver parts and thin silicone wire. See the parts list for details."
+      "The table lists every screw, where it goes and whether it comes from the kit. The kit screws are steel: calibrate with them fitted and do not swap them later. The carriage screw and its nut are brass because they sit close to the magnet.",
+      "You also need an 18650 cell with solder tabs, an SS12D00 slide switch, a 6 x 6 mm tactile switch, a 4-way female-male Dupont jumper, the motor-driver parts and thin silicone wire. See the parts list for details."
     ],
-    "voice": "Most screws come from your M two to M five kit. You still need four M three by thirty five cover screws, two M two by twenty five collar bolts and six M three heat-set inserts, plus an eighteen six fifty cell and two switches. Measure one magnet before printing.",
-    "start": 34,
-    "end": 54,
-    "spoken_seconds": 16.62
+    "voice": "Most screws come from your M two to M five kit. You still need six M three heat-set inserts, a brass M two by thirty screw with a brass nut, an eighteen six fifty cell, two switches and a four way Dupont jumper. Check that your magnets drop into the coupon's magnet pocket before printing more.",
+    "start": 41,
+    "end": 62,
+    "spoken_seconds": 17.79
   },
   {
     "id": "electronics",
@@ -73,7 +73,7 @@
     "view": "electronics",
     "points": [
       "Seven modules you already have",
-      "Battery and two switches to buy",
+      "Battery, switches and plug jumper to buy",
       "Measure the magnets and microSD board"
     ],
     "hardware": "SIZES AND SOURCES: hardware/source/purchased_parts.json",
@@ -83,9 +83,9 @@
       "Leave the ESP32 and display headers unsoldered: wires solder directly to the pin holes, which keeps both boards low enough for their seats."
     ],
     "voice": "Check the modules against this list. Each has a printed seat. The magnets and micro SD board were sized from a photo, so measure them first. Leave the header pins off the ESP thirty two and the display.",
-    "start": 54,
-    "end": 70,
-    "spoken_seconds": 13.12
+    "start": 62,
+    "end": 78,
+    "spoken_seconds": 12.42
   },
   {
     "id": "wiring",
@@ -98,17 +98,17 @@
       "Solder to the ESP32 pin holes from the top",
       "Power up once before fitting anything"
     ],
-    "hardware": "ESP32 PIN MAP  /  4-WAY HEAD HARNESS",
+    "hardware": "ESP32 PIN MAP  /  4-PIN HEAD PLUG",
     "check": "Boost output reads about 5 V before the ESP32 is connected.",
     "body": [
-      "Battery to charger B+ and B-. Charger OUT+ through the slide switch to boost VIN; OUT- to boost GND. Boost VOUT to the ESP32 5V pin. The ESP32 3V3 pin feeds the display, the microSD module and the head harness.",
-      "Display on GPIO21/22, microSD on GPIO5/18/19/23, button on GPIO27. The 4-way harness carries 3V3, GND, the Hall signal (GPIO34) and the motor gate (GPIO25).",
+      "Battery to charger B+ and B-. Charger OUT+ through the slide switch to boost VIN; OUT- to boost GND. Boost VOUT to the ESP32 5V pin. The ESP32 3V3 pin feeds the display, the microSD module and the head plug.",
+      "Display on GPIO21/22, microSD on GPIO5/18/19/23, button on GPIO27. The head plug carries 3V3 (pin 1), GND (pin 2), the Hall signal to GPIO34 (pin 3) and the motor switch from GPIO25 (pin 4).",
       "Bridge the boost module's 5 V jumper, switch on and measure VOUT with a meter before connecting the ESP32."
     ],
-    "voice": "Wire everything on the bench first. Bridge the boost module's five volt jumper and measure its output before connecting the ESP thirty two. Follow the pin map for the display, card, button and head harness, then power up once.",
-    "start": 70,
-    "end": 94,
-    "spoken_seconds": 14.43
+    "voice": "Wire everything on the bench first. Bridge the boost module's five volt jumper and measure its output before connecting the ESP thirty two. Follow the pin map for the display, card, button and the four head plug wires, then power up once.",
+    "start": 78,
+    "end": 102,
+    "spoken_seconds": 14.65
   },
   {
     "id": "inserts",
@@ -118,19 +118,19 @@
     "view": "inserts",
     "points": [
       "Heat-set six M3 inserts",
-      "Press them straight and flush",
-      "Let them cool fully"
+      "Four along the grip, two in the nose",
+      "Press them straight and flush; let them cool"
     ],
     "hardware": "6 x M3 HEAT-SET INSERTS",
-    "check": "Each insert sits flush and square in its boss.",
+    "check": "Each insert sits flush and square in its seat.",
     "body": [
-      "Heat-set six M3 inserts into the lower handle bosses at the heel, the middle and the front. Test one in coupon 52 first.",
-      "Keep the soldering tip square to the boss and stop as soon as the insert is flush. Let the handle cool before going further."
+      "Heat-set six M3 inserts into the lower handle: two at the heel, two in the middle and two in the nose. Test one in the 4.1 mm hole of coupon 52 first.",
+      "Keep the soldering tip square to the seat and stop as soon as the insert is flush. Let the handle cool before going further."
     ],
-    "voice": "Heat-set six M three inserts into the lower handle bosses. Press each one straight and flush, and let the handle cool.",
-    "start": 94,
-    "end": 109,
-    "spoken_seconds": 7.69
+    "voice": "Heat-set six M three inserts into the lower handle: four along the grip and two in the nose. Press each one straight and flush, and let the handle cool.",
+    "start": 102,
+    "end": 117,
+    "spoken_seconds": 8.95
   },
   {
     "id": "power",
@@ -150,9 +150,9 @@
       "Seat the tray in the side pod so the USB-C port sits behind the opening, then lay the cell in its two saddles. The charger's protection circuit replaces a separate protection board."
     ],
     "voice": "Solder the cell tabs to the charger, strap the charger to tray zero four, and seat it in the side pod with its USB C port at the opening. Then lay the cell in its two saddles.",
-    "start": 109,
-    "end": 128,
-    "spoken_seconds": 11.01
+    "start": 117,
+    "end": 136,
+    "spoken_seconds": 10.66
   },
   {
     "id": "storage",
@@ -172,9 +172,9 @@
       "Strap the boost module to shelf 20 with its VIN end toward the heel. Fix the shelf to the four tray columns with M2 x 8 screws; they thread into the printed pilots."
     ],
     "voice": "Strap the micro SD module to tray zero five, card slot forward, and set it on its supports. Strap the boost module to shelf twenty, input end toward the heel, and screw the shelf to the four columns with M two by eight screws.",
-    "start": 128,
-    "end": 149,
-    "spoken_seconds": 14.6
+    "start": 136,
+    "end": 157,
+    "spoken_seconds": 14.25
   },
   {
     "id": "controller",
@@ -194,9 +194,9 @@
       "Set the tray on its supports above the battery. The port now sits behind the opening in the heel, so you can program the board without opening the handle."
     ],
     "voice": "Lay the ESP thirty two on tray zero three with its USB C end against the two heel stops, and strap it down. Set the tray above the battery. Its port lines up with the opening in the heel.",
-    "start": 149,
-    "end": 167,
-    "spoken_seconds": 12.23
+    "start": 157,
+    "end": 175,
+    "spoken_seconds": 11.71
   },
   {
     "id": "display",
@@ -216,319 +216,276 @@
       "Drop button cap 12 into its hole from inside and glue the slide switch under the heel slot, lever through the slot."
     ],
     "voice": "Turn the upper handle over. Lay the display face down in its pod, pins toward the slot, and fit retainer thirty with two M two by eight screws. Drop in the button cap and glue the slide switch under the heel slot.",
-    "start": 167,
-    "end": 188,
-    "spoken_seconds": 13.19
+    "start": 175,
+    "end": 196,
+    "spoken_seconds": 12.67
   },
   {
-    "id": "harness",
-    "title": "Fit the button and head harness",
-    "kicker": "07  /  BUTTON + HARNESS",
-    "duration": 19,
-    "view": "harness",
+    "id": "plug",
+    "title": "Fit the button and the head plug",
+    "kicker": "07  /  BUTTON + HEAD PLUG",
+    "duration": 22,
+    "view": "plug",
     "points": [
       "Button platform 29 with two M2 x 8",
-      "Clamp 14 with two M2 x 8",
-      "Leave 60 mm of slack past the clamp"
+      "Female plug into carrier 60, wire 1 at the bottom",
+      "Clamp 14 with two M2 x 8; 20 mm of slack"
     ],
-    "hardware": "TACTILE SWITCH  /  4-WAY DUPONT  /  4 x M2 x 8",
-    "check": "The connector reaches through the joint with slack to spare.",
+    "hardware": "TACTILE SWITCH  /  4-WAY DUPONT + 100 nF  /  4 x M2 x 8",
+    "check": "The plug face stands 0.8 mm beyond the end of the carrier sleeve.",
     "body": [
       "Solder the tactile switch to its wires, seat it on button platform 29 and screw the platform to its two posts with M2 x 8.",
-      "Run the four head wires (3V3, GND, Hall signal, motor gate) along the lower handle to the front, through wire clamp 14.",
-      "Fix the clamp with two M2 x 8 screws. Leave about 60 mm of slack past it, ending in the male half of the 4-way connector."
+      "Cut a 4-way female-male Dupont jumper about 60 mm behind the female housing. Solder the 100 nF capacitor across wires 1 (3V3) and 2 (GND) just behind the housing and insulate it. Glue the housing into plug carrier 60, wire 1 at the bottom.",
+      "Run the wires back through wire clamp 14 (two M2 x 8) to the ESP32. Leave about 20 mm of slack between the clamp and the carrier so it can turn 35 degrees."
     ],
-    "voice": "Fit the tactile switch on button platform twenty nine and screw it down. Run the four head wires forward through wire clamp fourteen and fix it with two M two by eight screws. Leave about sixty millimetres of slack, ending in the four way connector.",
-    "start": 188,
-    "end": 207,
-    "spoken_seconds": 14.93
+    "voice": "Fit the tactile switch on button platform twenty nine and screw it down. Glue the female end of the four way jumper into plug carrier sixty, with wire one at the bottom and a small capacitor across wires one and two. Run the wires back through clamp fourteen, leaving about twenty millimetres of slack so the carrier can turn.",
+    "start": 196,
+    "end": 218,
+    "spoken_seconds": 18.86
   },
   {
     "id": "close",
     "title": "Close the handle",
     "kicker": "08  /  HANDLE SHELL",
-    "duration": 17,
+    "duration": 20,
     "view": "close",
     "points": [
-      "Check no wire crosses the seam",
+      "Carrier disc in the lower nose groove, tab in its pocket",
       "Six M3 x 16 into the inserts",
       "Tighten evenly, do not crush"
     ],
     "hardware": "6 x M3 x 16",
-    "check": "Both USB-C ports take a cable; the button clicks.",
+    "check": "Both USB-C ports take a cable, the button clicks and the carrier still turns 35 degrees.",
     "body": [
-      "Lower the upper handle onto the lower half, checking that no wire is pinched at the seam.",
-      "Fit six M3 x 16 screws into the inserts and tighten evenly. Check a USB-C cable reaches both the heel port and the charger port."
+      "Lay the plug carrier's disc in the lower half of the nose groove, with its tab in the tab pocket.",
+      "Lower the upper handle onto the lower half, checking that no wire is pinched at the seam. Fit six M3 x 16 screws into the inserts, four along the grip and two in the nose, and tighten evenly.",
+      "Check that the carrier still turns freely through its 35 degrees and that a USB-C cable reaches both the heel port and the charger port."
     ],
-    "voice": "Lower the upper handle into place, making sure no wire is caught at the seam. Fit six M three by sixteen screws into the inserts, and tighten them evenly.",
-    "start": 207,
-    "end": 224,
-    "spoken_seconds": 10.13
-  },
-  {
-    "id": "collar",
-    "title": "Fit the collar and safety slider",
-    "kicker": "09  /  HEAD LOCK",
-    "duration": 19,
-    "view": "collar",
-    "points": [
-      "Collar halves 33 and 40 around the shoulders",
-      "Two M2 x 25 bolts with nuts",
-      "Slider 32: one M2 x 8 and a washer"
-    ],
-    "hardware": "2 x M2 x 25 + NUTS  /  1 x M2 x 8 + WASHER",
-    "check": "The collar turns 30 degrees once the slider is pulled back.",
-    "body": [
-      "Close collar halves 33 and 40 around the handle shoulders and join them with two M2 x 25 bolts and nuts.",
-      "Fit safety slider 32 under its rails with one M2 x 8 and a washer. Tighten only until snug, so the slider still slides."
-    ],
-    "voice": "Close the two collar halves around the handle shoulders and bolt them with two M two by twenty five screws. Fit the safety slider with one M two by eight screw and a washer, snug enough that it still slides.",
-    "start": 224,
-    "end": 243,
-    "spoken_seconds": 12.24
-  },
-  {
-    "id": "chassis",
-    "title": "Prepare the head chassis",
-    "kicker": "10  /  PRESSURE HEAD",
-    "duration": 20,
-    "view": "chassis",
-    "points": [
-      "Fit 4 M3 adaptor nuts",
-      "Fit 2 M3 sensor nuts + 2 M2 rail nuts",
-      "Join adaptor 41 with four M3 x 8"
-    ],
-    "hardware": "4 x M3 x 8  /  6 x M3 NUTS + 2 x M2 NUTS",
-    "check": "Nuts sit fully in their pockets; adaptor faces meet without force.",
-    "body": [
-      "Fit four M3 nuts in the rear adaptor pockets, two M3 nuts in the underside sensor pockets and two M2 nuts in the deep underside cassette pockets.",
-      "A tiny adhesive tack can hold the deep cassette nuts; let it cure. Join adaptor 41 using four M3 x 8 button-head screws."
-    ],
-    "voice": "Turn the head chassis over. Fit four M three adaptor nuts, two M three sensor nuts, and two M two cassette nuts. Join adaptor forty one with four M three by eight screws.",
-    "start": 243,
-    "end": 263,
-    "spoken_seconds": 11.77
+    "voice": "Lay the plug carrier's disc in the lower nose groove, with its tab in the pocket. Lower the upper handle into place, making sure no wire is caught at the seam. Fit six M three by sixteen screws into the inserts and tighten them evenly. The carrier should still turn freely.",
+    "start": 218,
+    "end": 238,
+    "spoken_seconds": 16.0
   },
   {
     "id": "magnet",
-    "title": "Build the carriage and magnet holder",
-    "kicker": "11  /  MAGNET STACK",
-    "duration": 23,
+    "title": "Build the magnet cap",
+    "kicker": "09  /  PRESSURE HEAD",
+    "duration": 19,
     "view": "magnet",
     "points": [
-      "Glue two disc magnets into holder 46",
-      "Holder spigot into the carriage pocket",
-      "Two M2 x 12 screws into two M2 nuts"
+      "Two disc magnets, stacked, into cap 65",
+      "Flush with the rear face; glue and let cure",
+      "Brass M2 nut into the front hex pocket"
     ],
-    "hardware": "2 MAGNETS  /  4 x M2 NUTS  /  2 x M2 x 12",
-    "check": "The magnet stack is flush with the nose and cannot move.",
+    "hardware": "2 MAGNETS  /  BRASS M2 NUT  /  GLUE",
+    "check": "The magnet stack is flush with the rear face and cannot move.",
     "body": [
-      "Slide two M2 nuts into the carriage's downward-post slots and two more into the holder-screw slots.",
-      "Let two disc magnets snap together, glue the stack into the nose of holder 46 flush with its face, and let it cure. Keep the pole orientation fixed from now on.",
-      "Push the holder's spigot into the carriage pocket and fit two M2 x 12 screws."
+      "Let the two disc magnets snap together so their poles match. Glue the stack into the rear pocket of magnet cap 65, flush with its face, and let it cure. Keep the pole orientation fixed from now on.",
+      "Press the brass M2 nut into the hex pocket on the front of the cap. It is brass because it sits right in front of the magnet."
     ],
-    "voice": "Work on carriage forty four outside the housing. Fit four M two nuts. Glue a stack of two disc magnets into the nose of holder forty six and let it cure. Then push the holder into the carriage and fit two M two by twelve screws.",
-    "start": 263,
-    "end": 286,
-    "spoken_seconds": 14.29
+    "voice": "Start the pressure head with magnet cap sixty five. Let the two disc magnets snap together, glue the stack into the rear pocket flush with the face, and let it cure. Then press the brass M two nut into the hex pocket on the front.",
+    "start": 238,
+    "end": 257,
+    "spoken_seconds": 13.63
   },
   {
-    "id": "moving",
-    "title": "Attach the moving rail from below",
-    "kicker": "12  /  THE CRITICAL SCREW DIRECTION",
+    "id": "carriage",
+    "title": "Stack the carriage on the brass screw",
+    "kicker": "10  /  SPRINGS + CARRIAGE",
     "duration": 21,
-    "view": "moving",
+    "view": "carriage",
     "points": [
-      "Wide rail meets the two carriage posts",
-      "Two M2 x 8 screws go UP from below",
-      "Narrow fixed rail stays free"
+      "Brass M2 x 30 in from the tip end of front 69",
+      "Then 67, spacer 68, 66 and the magnet cap",
+      "Snug only; rims square to the screw"
     ],
-    "hardware": "2 x M2 x 8  /  EXISTING POST NUTS",
-    "check": "Do this outside the chassis. The floor blocks later driver access.",
+    "hardware": "BRASS M2 x 30  /  DIAPHRAGMS 66 + 67  /  SPACER 68",
+    "check": "Both rims sit square to the screw and no arm is twisted.",
     "body": [
-      "Put the cassette's wide moving rail against the bottoms of the two carriage posts.",
-      "Drive two M2 x 8 screws upward from beneath the cassette into the post nuts. Keep both beams free of adhesive, and do not bend the cassette to line up holes."
+      "Thread the brass M2 x 30 screw in from the tip end of carriage front 69. Slide on, in order, diaphragm 67, spacer 68, diaphragm 66 and the magnet cap. The spacer's short bosses centre each diaphragm hub.",
+      "Tighten into the brass nut until snug only. Hold the rims while you tighten so the thin arms are not twisted. Never pull on the arms."
     ],
-    "voice": "Place the wide moving rail against the bottoms of the two carriage posts. Drive two M two by eight screws upward from underneath. Do this outside the housing, because the floor blocks access later.",
-    "start": 286,
-    "end": 307,
-    "spoken_seconds": 12.05
-  },
-  {
-    "id": "lower",
-    "title": "Fit the lock and lower the carriage",
-    "kicker": "13  /  CARRIAGE INTO CHASSIS",
-    "duration": 19,
-    "view": "lower",
-    "points": [
-      "Cartridge lock: one M2 nut + M2 x 12",
-      "Hold the carriage, never the beams",
-      "Narrow rail sits on the two chassis pads"
-    ],
-    "hardware": "1 x M2 NUT  /  1 x M2 x 12  /  OPTIONAL KNOB 51",
-    "check": "Both fixed-rail holes align without forcing the flexure.",
-    "body": [
-      "Seat one M2 nut in the receiver side slot and fit the M2 x 12 cartridge lock, left loose. Knob 51 is optional.",
-      "Lower the carriage and cassette together into the chassis. The narrow fixed rail rests on its two pads and the large shoulder sits between the lower stops."
-    ],
-    "voice": "Fit the small cartridge lock and leave it loose. Then lower the carriage and cassette into the chassis, holding the solid parts, never the beams. The narrow rail rests on its two pads.",
-    "start": 307,
-    "end": 326,
-    "spoken_seconds": 11.53
-  },
-  {
-    "id": "bridge",
-    "title": "Locate the carriage with bridge 55",
-    "kicker": "14  /  TEMPORARY FIXTURE",
-    "duration": 19,
-    "view": "bridge",
-    "points": [
-      "Three M3 nuts in bridge 55",
-      "Two M3 x 35 cover screws from below",
-      "M3 x 20 service pin + knob 50"
-    ],
-    "hardware": "3 x M3 NUTS  /  2 x M3 x 35  /  1 x M3 x 20",
-    "check": "The service pin enters the shoulder bore with clearance.",
-    "body": [
-      "Fit three M3 nuts into the bridge and secure it across the chassis with two of the M3 x 35 cover screws from below.",
-      "Fit the M3 x 20 service pin through the bridge into the carriage shoulder. It holds the carriage near neutral; do not use it to force alignment."
-    ],
-    "voice": "Fit three M three nuts in bridge fifty five and secure it with two M three by thirty five screws from below. Add the M three by twenty service pin. It should slide into the shoulder bore easily.",
-    "start": 326,
-    "end": 345,
-    "spoken_seconds": 11.69
-  },
-  {
-    "id": "fixed",
-    "title": "Secure the fixed rail from above",
-    "kicker": "15  /  CLOSE THE FLEXURE MOUNT",
-    "duration": 18,
-    "view": "fixed",
-    "points": [
-      "Two M2 x 8 screws go DOWN from above",
-      "Tighten evenly, cassette flat",
-      "Remove the pin and check return"
-    ],
-    "hardware": "2 x M2 x 8  /  CHASSIS NUTS ALREADY FITTED",
-    "check": "No bowing, rubbing or permanent offset after release.",
-    "body": [
-      "With the bridge locating the carriage, drive two M2 x 8 screws downward through the narrow rail into the chassis nuts. The bridge notch leaves the front screw reachable.",
-      "Remove the service pin and check gentle movement and free return."
-    ],
-    "voice": "Drive the last two M two by eight screws downward through the narrow rail. Tighten evenly with the cassette flat. Remove the service pin and check that the carriage returns freely.",
-    "start": 345,
-    "end": 363,
-    "spoken_seconds": 10.46
+    "voice": "Thread the brass screw in from the tip end of carriage front sixty nine. Slide on diaphragm sixty seven, spacer sixty eight, diaphragm sixty six and the magnet cap. Tighten until snug only, holding the rims so the thin arms are not twisted.",
+    "start": 257,
+    "end": 278,
+    "spoken_seconds": 14.99
   },
   {
     "id": "sensor",
-    "title": "Fit the 49E Hall sensor",
-    "kicker": "16  /  SENSOR + WIRES",
+    "title": "Fit the plug pins and the Hall sensor",
+    "kicker": "11  /  PLUG + SENSOR",
     "duration": 22,
     "view": "sensor",
     "points": [
-      "Solder leads and 100 nF first",
-      "Branded flat face toward the magnet",
-      "Mount 47: two M3 x 8, mid-slot"
+      "Header into holder 63, long pins back, pin 1 down",
+      "49E through puck 64, flat face forward",
+      "Solder VCC, GND, OUT to pins 1, 2, 3"
     ],
-    "hardware": "49E SENSOR  /  100 nF  /  2 x M3 x 8",
-    "check": "No wire or adhesive touches the carriage or the beams.",
+    "hardware": "4-PIN MALE HEADER  /  49E SENSOR  /  SOLDER",
+    "check": "Pin 4 stays empty. Keep glue off the sensor face.",
     "body": [
-      "Solder insulated leads and the 100 nF capacitor before seating the 49E. Its branded flat face sits at the pocket mouth, facing the magnet.",
-      "Fix mount 47 with two M3 x 8 screws at the middle of its slots for the nominal 5 mm gap. Run the wires along fixed structure, out the rear opening, into the female head connector."
+      "Push the 4-pin male header into plug holder 63, long pins pointing back toward the handle, pin 1 (3V3) at the bottom.",
+      "Pass the 49E's three leads through the holes in puck 64, branded flat face forward, until the body sits in its pocket.",
+      "Trim the leads and solder them to the short ends of the header pins: VCC to pin 1, GND to pin 2, OUT to pin 3. Add a small glue fillet at the back of the sensor."
     ],
-    "voice": "Solder the sensor leads and capacitor first. Seat the forty nine E with its flat face toward the magnet. Fix mount forty seven with two M three by eight screws, centred in the slots, and run the wires out the rear opening to the head connector.",
-    "start": 363,
-    "end": 385,
-    "spoken_seconds": 14.94
+    "voice": "Push the male header into plug holder sixty three, long pins pointing back, pin one at the bottom. Pass the forty nine E's leads through puck sixty four, flat face forward. Solder V C C, ground and output to pins one, two and three. Pin four stays empty.",
+    "start": 278,
+    "end": 300,
+    "spoken_seconds": 16.73
   },
   {
-    "id": "cover",
-    "title": "Exchange the bridge for the cover",
-    "kicker": "17  /  CLOSE THE HEAD",
-    "duration": 20,
-    "view": "cover",
+    "id": "layin",
+    "title": "Lay the parts in the lower shell",
+    "kicker": "12  /  PRESSURE HEAD",
+    "duration": 22,
+    "view": "layin",
     "points": [
-      "Remove pin and bridge",
-      "Five M3 nuts into cover 43",
-      "Four M3 x 35 from underneath"
+      "Holder and puck together, behind the lip",
+      "Carriage stack in front, rims in both grooves",
+      "Key on the stop collar points up"
     ],
-    "hardware": "5 x M3 NUTS  /  4 x M3 x 35  /  OPTIONAL INLAY 56",
-    "check": "Set bridge 55 and its nuts aside. Check wire clearance.",
+    "hardware": "LOWER SHELL 62  /  NO SCREWS YET",
+    "check": "Each diaphragm rim sits flat in its groove at its natural angle.",
     "body": [
-      "Remove the service pin and the two bridge screws, and set the bridge aside.",
-      "Fit four M3 cover nuts and one service-pin nut into cover 43. Lower the cover and secure it from below with four M3 x 35 screws. Bond optional inlay 56."
+      "Set plug holder 63 and puck 64 into lower shell 62 together: the holder sits in its groove behind the lip, the puck flange in its recess.",
+      "Lay the carriage stack in front, with the two diaphragm rims in their two grooves and the key on the stop collar pointing up. Let each rim settle at its natural angle; do not turn it to line up."
     ],
-    "voice": "Remove the service pin and the bridge. Fit five M three nuts into cover forty three, lower it, and fasten all four M three by thirty five screws from underneath.",
-    "start": 385,
-    "end": 405,
-    "spoken_seconds": 10.1
+    "voice": "Set the plug holder and the puck into lower shell sixty two together. Lay the carriage stack in front, with both diaphragm rims in their grooves and the key on the collar pointing up. The magnet now faces the sensor, five millimetres away.",
+    "start": 300,
+    "end": 322,
+    "spoken_seconds": 13.9
+  },
+  {
+    "id": "shell",
+    "title": "Close the pressure head",
+    "kicker": "13  /  PRESSURE HEAD",
+    "duration": 19,
+    "view": "shell",
+    "points": [
+      "Upper shell 61 onto the lower shell",
+      "Six screws from below: M2 x 8 rear and front, M2 x 12 middle",
+      "Press the tip: about 2 mm, springs back"
+    ],
+    "hardware": "4 x M2 x 8  /  2 x M2 x 12",
+    "check": "The tip moves about 2 mm and returns without rubbing.",
+    "body": [
+      "Fit upper shell 61 over the lower shell. Screw the halves together from below: M2 x 8 at the rear and front pairs, M2 x 12 at the middle pair. Tighten gently and stop when snug.",
+      "Press the blue tip. It should move about 2 mm, stop firmly and spring back without rubbing."
+    ],
+    "voice": "Fit upper shell sixty one. Screw the halves together from below: M two by eight at the rear and front, M two by twelve in the middle. Press the blue tip. It should move about two millimetres and spring back.",
+    "start": 322,
+    "end": 341,
+    "spoken_seconds": 12.13
+  },
+  {
+    "id": "cartridge",
+    "title": "Fit the filament cartridge",
+    "kicker": "14  /  CONTACT TIP",
+    "duration": 18,
+    "view": "cartridge",
+    "points": [
+      "Glue 0.9 mm filament in cartridge 70, 38 mm free",
+      "Hold the blue tip",
+      "Push in, twist 30 degrees to lock"
+    ],
+    "hardware": "CARTRIDGE 70  /  0.9 mm FILAMENT  /  GLUE",
+    "check": "To change it, hold the blue tip and twist the cartridge back 30 degrees.",
+    "body": [
+      "Glue the 0.9 mm filament into the bore of cartridge 70 with 38 mm left free, and let it cure.",
+      "Holding the blue tip, push the cartridge in and twist it 30 degrees counter-clockwise (looking at the tip) to lock. Holding the tip puts the twist on the shell's key, not on the springs. Zero again after every change."
+    ],
+    "voice": "Glue the filament into cartridge seventy with thirty eight millimetres free. Hold the blue tip, push the cartridge in, and twist it thirty degrees to lock. Holding the tip keeps the twist off the springs.",
+    "start": 341,
+    "end": 359,
+    "spoken_seconds": 11.62
   },
   {
     "id": "vibration",
     "title": "Build the vibration head",
-    "kicker": "18  /  VIBRATION HEAD",
-    "duration": 22,
+    "kicker": "15  /  VIBRATION HEAD",
+    "duration": 21,
     "view": "vibration",
     "points": [
-      "Motor adhesive face to the pocket bottom",
-      "Driver board in the body, ID resistor fitted",
-      "Dome cap: three M3 x 8"
+      "Header into holder 76, pin 1 at the bottom",
+      "Driver on a 20 x 10 mm perfboard, parts up",
+      "Motor stuck inside dome 77"
     ],
-    "hardware": "10 x 2 mm MOTOR  /  DRIVER BOARD  /  3 x M3 x 8",
-    "check": "Leads leave through the slot without pinching.",
+    "hardware": "10 x 2 mm MOTOR  /  DRIVER PARTS  /  4-PIN HEADER",
+    "check": "Board parts stand no taller than 4 mm.",
     "body": [
-      "Stick the motor's adhesive face to the bottom of the pocket in dome cap 11. Its leads leave through the slot behind it.",
-      "Fix the driver perfboard in the body with foam tape, with the 10 kohm ID resistor and the female 4-way connector. Close the cap with three M3 x 8 screws into the 2.5 mm pilots."
+      "Push the second male header into plug holder 76, pin 1 at the bottom. Build the driver on a 20 x 10 mm perfboard, parts on one side, and wire the four header pins to it through the slot behind the holder.",
+      "Stick the motor's adhesive face inside dome 77, against the dome face, and solder its leads to the board. Lay the holder, the board (parts up) and the dome into lower shell 75; the dome's rib sits in the front groove."
     ],
-    "voice": "Stick the motor into the pocket in dome cap eleven. Fix the driver board inside body ten with its connector. Then close the cap with three M three by eight screws.",
-    "start": 405,
-    "end": 427,
-    "spoken_seconds": 10.27
+    "voice": "For the vibration head, push the second header into plug holder seventy six, pin one at the bottom, and wire it to the driver board. Stick the motor inside dome seventy seven. Lay the holder, the board and the dome into lower shell seventy five.",
+    "start": 359,
+    "end": 380,
+    "spoken_seconds": 14.56
+  },
+  {
+    "id": "vibclose",
+    "title": "Close the vibration head",
+    "kicker": "16  /  VIBRATION HEAD",
+    "duration": 18,
+    "view": "vibclose",
+    "points": [
+      "Upper shell 74 over the lower shell",
+      "M2 x 8 at the rear pair, M2 x 12 at the front pair",
+      "All four from below"
+    ],
+    "hardware": "2 x M2 x 8  /  2 x M2 x 12",
+    "check": "No lead is pinched at the seam and the dome is held firmly.",
+    "body": [
+      "Fit upper shell 74. Screw the halves together from below: M2 x 8 at the rear pair, M2 x 12 at the front pair. Tighten gently.",
+      "The rear of this head is the same as on the pressure head: the same lugs, shroud and plug, so it fits the handle the same way."
+    ],
+    "voice": "Fit upper shell seventy four and screw the halves together from below: M two by eight at the rear, M two by twelve at the front. The rear of this head matches the pressure head, so it fits the handle the same way.",
+    "start": 380,
+    "end": 398,
+    "spoken_seconds": 12.18
   },
   {
     "id": "attach",
     "title": "Fit a head to the handle",
-    "kicker": "19  /  CONNECT + LOCK",
-    "duration": 20,
+    "kicker": "17  /  PUSH + TWIST",
+    "duration": 22,
     "view": "attach",
     "points": [
-      "Slider back, collar unlocked",
-      "Plug the 4-way connector, tuck the slack",
-      "Push on, turn 30 degrees, slider forward"
+      "Head seam 35 degrees clockwise from the handle seam",
+      "Push straight in",
+      "Twist 35 degrees counter-clockwise to the stop"
     ],
-    "hardware": "NO TOOLS  /  UNPLUG BEFORE REMOVING A HEAD",
-    "check": "The head cannot pull off with the collar locked.",
+    "hardware": "NO TOOLS  /  THE PLUG CONNECTS AS IT LOCKS",
+    "check": "The seams line up and the head cannot pull off.",
     "body": [
-      "Pull the safety slider back and turn the collar to its unlocked position. Plug the head connector into the handle harness and tuck the slack into the joint.",
-      "Push the head onto the pilot, turn the collar 30 degrees to lock it, and push the slider forward. Reverse the steps to change heads; always unplug before pulling the head fully away."
+      "Looking at the tip, hold the head with its seam turned 35 degrees clockwise from the handle's seam. Push it straight in: it only enters at this one angle. Twist it 35 degrees counter-clockwise until it stops. The plug disc turns with the head, so the pins connect without twisting.",
+      "To remove, twist 35 degrees clockwise and pull straight out. If a head stops about 8 mm short, the plug disc was turned by hand: push it back clockwise to its stop with a pen."
     ],
-    "voice": "Pull the slider back and unlock the collar. Plug in the head connector and tuck the slack into the joint. Push the head on, turn the collar thirty degrees, and push the slider forward.",
-    "start": 427,
-    "end": 447,
-    "spoken_seconds": 11.26
+    "voice": "Looking at the tip, hold the head with its seam turned thirty five degrees clockwise from the handle's seam. Push it straight in, then twist it thirty five degrees counter-clockwise until it stops. The seams line up and the plug is connected. To remove it, twist back and pull straight out.",
+    "start": 398,
+    "end": 420,
+    "spoken_seconds": 16.51
   },
   {
     "id": "check",
-    "title": "Fit the bench cartridge and power up",
-    "kicker": "20  /  READY FOR CALIBRATION",
+    "title": "Fit the bench tip and power up",
+    "kicker": "18  /  READY FOR CALIBRATION",
     "duration": 22,
     "view": "check",
     "points": [
-      "Cartridge 49: insert, turn 30 degrees, lock",
-      "Remove the WHOLE service pin",
-      "Switch on: Hall reads about 1.2-2.2 V"
+      "Bench tip 71 in place of the cartridge",
+      "Charge, then switch on",
+      "Hall reading about 1.2-2.2 V, moving smoothly"
     ],
-    "hardware": "BENCH CARTRIDGE 49  /  SERVICE PIN OUT",
+    "hardware": "BENCH TIP 71  /  SWITCH OFF TO PROGRAM",
     "check": "Program the ESP32 only with the slide switch off.",
     "body": [
-      "With the tip unloaded, back the cartridge lock out, insert bench cartridge 49, turn it 30 degrees and tighten the lock gently.",
-      "Remove the entire service pin. Charge through the side port, then switch on. The Hall reading should sit between about 1.2 and 2.2 V and move smoothly when you press the cartridge.",
+      "Fit bench calibration tip 71 in place of the filament cartridge: hold the blue tip, push in and twist 30 degrees.",
+      "Charge through the side port until the charger LED shows full, then switch on. The display should light. The Hall reading should sit between about 1.2 and 2.2 V and move smoothly when you press the tip.",
       "Then follow the calibration procedure against a checked reference balance."
     ],
-    "voice": "Fit bench cartridge forty nine, turn it thirty degrees, and gently tighten the lock. Remove the whole service pin. Charge, switch on, and check that the Hall reading moves smoothly. Then calibrate against a checked balance.",
-    "start": 447,
-    "end": 469,
-    "spoken_seconds": 14.54
+    "voice": "Fit bench tip seventy one in place of the cartridge. Charge, switch on, and check that the Hall reading sits between about one point two and two point two volts and moves smoothly when you press the tip. Then calibrate against a checked balance.",
+    "start": 420,
+    "end": 442,
+    "spoken_seconds": 13.95
   }
 ]

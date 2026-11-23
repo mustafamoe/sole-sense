@@ -10,8 +10,8 @@ The handle is fitted to the electronics already bought: an ESP32 board (programm
 |---|---|
 | Edit | [FreeCAD model](cad/SoleSense.FCStd) · [CAD-derived Blender review](cad/SoleSense_Review.blend) · [Head and joint geometry script](source/head_geometry.py) |
 | Inspect in another CAD program | [Pressure head STEP](cad/SoleSense_Pressure_Head_Assembly.step) · [Device with pressure head](cad/SoleSense_Pressure_Assembly.step) · [Device with vibration head](cad/SoleSense_Vibration_Assembly.step) |
-| Print | [Individual STLs](stl/) · [Print-first parts](print_first/) · [Geometry-only 3MF plates](print_plates/) |
-| Assemble | [Build guide](docs/BUILD_GUIDE.md) |
+| Print | [Individual STLs](stl/) · [Print-first parts](print_first/) · [Geometry-only 3MF plates](print_plates/) · [Bambu Studio projects](../printing/README.md) |
+| Assemble | [Build guide](docs/BUILD_GUIDE.md) · [Assembly video](../output/video/SoleSense_Assembly_Guide.mp4) · [Illustrated PDF](../output/pdf/SoleSense_Assembly_Guide.pdf) |
 | Order parts | [Parts list](docs/SHOPPING_LIST.md): what is on hand, what to buy, every screw |
 | Wire and test | [Wiring and calibration](docs/WIRING_AND_CALIBRATION.md) · [Engineering notes](docs/ENGINEERING_NOTES.md) |
 | Review checks | [Recorded CAD checks](validation/) · [Compare with an earlier commit](docs/ENGINEERING_NOTES.md#rebuilding-and-checking) |
@@ -24,4 +24,4 @@ Use **one diaphragm pair** in the pressure head: 66 + 67 (1.0 mm arms) to start,
 
 **Status: experimental bench prototype.** Physical fit, plastic spring drift, fatigue and force accuracy have not been tested. **1, 10 and 75 gf are targets, not proven performance.** The baseline springs may reach the travel stop before 75 gf; measure this on the bench and fit the stiffer pair if necessary. The joint has no detent yet (see [open items](docs/ENGINEERING_NOTES.md#open-items)).
 
-Several part sizes are photo estimates, chiefly the magnets and the microSD module: measure them, edit `purchased_parts.json` and rebuild. The [assembly video and PDF](../output/) still show the earlier box head and collar; they have not been remade for the slim heads. The earlier designs are in Git history (tags `design-r07`, `design-r08`).
+Several part sizes are photo estimates, chiefly the magnets and the microSD module: measure them, edit `purchased_parts.json` and rebuild. The earlier designs are in Git history (tags `design-r07`, `design-r08`).

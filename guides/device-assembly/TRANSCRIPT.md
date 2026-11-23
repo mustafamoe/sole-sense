@@ -4,97 +4,89 @@ Narration: synthetic macOS Samantha voice. No music.
 
 ## 00:00 - Build the complete SoleSense
 
-This guide builds the complete SoleSense: the handle and its electronics, the pressure head, and the vibration head. Match parts by shape and number; colours are only for identification. Pause after each step.
+This guide builds the complete SoleSense: the handle and its electronics, the slim pressure head, and the vibration head. A head pushes into the handle and twists to lock, and a plug inside the joint connects as it turns. Colours are only for identification. Pause after each step.
 
-## 00:16 - Lay out the printed parts
+## 00:20 - Lay out the printed parts
 
-Lay out the prints. The two handle halves are zero one and zero two; the trays and shelf carry the boards. The thin rectangular spring is cassette fifty seven. Inspect its beams for cracks or bowing. Bridge fifty five is a temporary tool.
+Lay out the prints. The handle halves are zero one and zero two, and the small disc, sixty, carries the handle half of the plug. The pressure head is parts sixty one to seventy, and the vibration head is seventy four to seventy seven. Check both spiral diaphragms for cracks or gaps in their thin arms.
 
-## 00:34 - Count the screws and electronics
+## 00:41 - Count the screws and electronics
 
-Most screws come from your M two to M five kit. You still need four M three by thirty five cover screws, two M two by twenty five collar bolts and six M three heat-set inserts, plus an eighteen six fifty cell and two switches. Measure one magnet before printing.
+Most screws come from your M two to M five kit. You still need six M three heat-set inserts, a brass M two by thirty screw with a brass nut, an eighteen six fifty cell, two switches and a four way Dupont jumper. Check that your magnets drop into the coupon's magnet pocket before printing more.
 
-## 00:54 - Check the electronic modules
+## 01:02 - Check the electronic modules
 
 Check the modules against this list. Each has a printed seat. The magnets and micro SD board were sized from a photo, so measure them first. Leave the header pins off the ESP thirty two and the display.
 
-## 01:10 - Wire and test on the bench first
+## 01:18 - Wire and test on the bench first
 
-Wire everything on the bench first. Bridge the boost module's five volt jumper and measure its output before connecting the ESP thirty two. Follow the pin map for the display, card, button and head harness, then power up once.
+Wire everything on the bench first. Bridge the boost module's five volt jumper and measure its output before connecting the ESP thirty two. Follow the pin map for the display, card, button and the four head plug wires, then power up once.
 
-## 01:34 - Fit the six handle inserts
+## 01:42 - Fit the six handle inserts
 
-Heat-set six M three inserts into the lower handle bosses. Press each one straight and flush, and let the handle cool.
+Heat-set six M three inserts into the lower handle: four along the grip and two in the nose. Press each one straight and flush, and let the handle cool.
 
-## 01:49 - Fit the battery and charger
+## 01:57 - Fit the battery and charger
 
 Solder the cell tabs to the charger, strap the charger to tray zero four, and seat it in the side pod with its USB C port at the opening. Then lay the cell in its two saddles.
 
-## 02:08 - Fit the microSD tray and boost shelf
+## 02:16 - Fit the microSD tray and boost shelf
 
 Strap the micro SD module to tray zero five, card slot forward, and set it on its supports. Strap the boost module to shelf twenty, input end toward the heel, and screw the shelf to the four columns with M two by eight screws.
 
-## 02:29 - Fit the ESP32 controller
+## 02:37 - Fit the ESP32 controller
 
 Lay the ESP thirty two on tray zero three with its USB C end against the two heel stops, and strap it down. Set the tray above the battery. Its port lines up with the opening in the heel.
 
-## 02:47 - Fit the display and switch
+## 02:55 - Fit the display and switch
 
 Turn the upper handle over. Lay the display face down in its pod, pins toward the slot, and fit retainer thirty with two M two by eight screws. Drop in the button cap and glue the slide switch under the heel slot.
 
-## 03:08 - Fit the button and head harness
+## 03:16 - Fit the button and the head plug
 
-Fit the tactile switch on button platform twenty nine and screw it down. Run the four head wires forward through wire clamp fourteen and fix it with two M two by eight screws. Leave about sixty millimetres of slack, ending in the four way connector.
+Fit the tactile switch on button platform twenty nine and screw it down. Glue the female end of the four way jumper into plug carrier sixty, with wire one at the bottom and a small capacitor across wires one and two. Run the wires back through clamp fourteen, leaving about twenty millimetres of slack so the carrier can turn.
 
-## 03:27 - Close the handle
+## 03:38 - Close the handle
 
-Lower the upper handle into place, making sure no wire is caught at the seam. Fit six M three by sixteen screws into the inserts, and tighten them evenly.
+Lay the plug carrier's disc in the lower nose groove, with its tab in the pocket. Lower the upper handle into place, making sure no wire is caught at the seam. Fit six M three by sixteen screws into the inserts and tighten them evenly. The carrier should still turn freely.
 
-## 03:44 - Fit the collar and safety slider
+## 03:58 - Build the magnet cap
 
-Close the two collar halves around the handle shoulders and bolt them with two M two by twenty five screws. Fit the safety slider with one M two by eight screw and a washer, snug enough that it still slides.
+Start the pressure head with magnet cap sixty five. Let the two disc magnets snap together, glue the stack into the rear pocket flush with the face, and let it cure. Then press the brass M two nut into the hex pocket on the front.
 
-## 04:03 - Prepare the head chassis
+## 04:17 - Stack the carriage on the brass screw
 
-Turn the head chassis over. Fit four M three adaptor nuts, two M three sensor nuts, and two M two cassette nuts. Join adaptor forty one with four M three by eight screws.
+Thread the brass screw in from the tip end of carriage front sixty nine. Slide on diaphragm sixty seven, spacer sixty eight, diaphragm sixty six and the magnet cap. Tighten until snug only, holding the rims so the thin arms are not twisted.
 
-## 04:23 - Build the carriage and magnet holder
+## 04:38 - Fit the plug pins and the Hall sensor
 
-Work on carriage forty four outside the housing. Fit four M two nuts. Glue a stack of two disc magnets into the nose of holder forty six and let it cure. Then push the holder into the carriage and fit two M two by twelve screws.
+Push the male header into plug holder sixty three, long pins pointing back, pin one at the bottom. Pass the forty nine E's leads through puck sixty four, flat face forward. Solder V C C, ground and output to pins one, two and three. Pin four stays empty.
 
-## 04:46 - Attach the moving rail from below
+## 05:00 - Lay the parts in the lower shell
 
-Place the wide moving rail against the bottoms of the two carriage posts. Drive two M two by eight screws upward from underneath. Do this outside the housing, because the floor blocks access later.
+Set the plug holder and the puck into lower shell sixty two together. Lay the carriage stack in front, with both diaphragm rims in their grooves and the key on the collar pointing up. The magnet now faces the sensor, five millimetres away.
 
-## 05:07 - Fit the lock and lower the carriage
+## 05:22 - Close the pressure head
 
-Fit the small cartridge lock and leave it loose. Then lower the carriage and cassette into the chassis, holding the solid parts, never the beams. The narrow rail rests on its two pads.
+Fit upper shell sixty one. Screw the halves together from below: M two by eight at the rear and front, M two by twelve in the middle. Press the blue tip. It should move about two millimetres and spring back.
 
-## 05:26 - Locate the carriage with bridge 55
+## 05:41 - Fit the filament cartridge
 
-Fit three M three nuts in bridge fifty five and secure it with two M three by thirty five screws from below. Add the M three by twenty service pin. It should slide into the shoulder bore easily.
+Glue the filament into cartridge seventy with thirty eight millimetres free. Hold the blue tip, push the cartridge in, and twist it thirty degrees to lock. Holding the tip keeps the twist off the springs.
 
-## 05:45 - Secure the fixed rail from above
+## 05:59 - Build the vibration head
 
-Drive the last two M two by eight screws downward through the narrow rail. Tighten evenly with the cassette flat. Remove the service pin and check that the carriage returns freely.
+For the vibration head, push the second header into plug holder seventy six, pin one at the bottom, and wire it to the driver board. Stick the motor inside dome seventy seven. Lay the holder, the board and the dome into lower shell seventy five.
 
-## 06:03 - Fit the 49E Hall sensor
+## 06:20 - Close the vibration head
 
-Solder the sensor leads and capacitor first. Seat the forty nine E with its flat face toward the magnet. Fix mount forty seven with two M three by eight screws, centred in the slots, and run the wires out the rear opening to the head connector.
+Fit upper shell seventy four and screw the halves together from below: M two by eight at the rear, M two by twelve at the front. The rear of this head matches the pressure head, so it fits the handle the same way.
 
-## 06:25 - Exchange the bridge for the cover
+## 06:38 - Fit a head to the handle
 
-Remove the service pin and the bridge. Fit five M three nuts into cover forty three, lower it, and fasten all four M three by thirty five screws from underneath.
+Looking at the tip, hold the head with its seam turned thirty five degrees clockwise from the handle's seam. Push it straight in, then twist it thirty five degrees counter-clockwise until it stops. The seams line up and the plug is connected. To remove it, twist back and pull straight out.
 
-## 06:45 - Build the vibration head
+## 07:00 - Fit the bench tip and power up
 
-Stick the motor into the pocket in dome cap eleven. Fix the driver board inside body ten with its connector. Then close the cap with three M three by eight screws.
-
-## 07:07 - Fit a head to the handle
-
-Pull the slider back and unlock the collar. Plug in the head connector and tuck the slack into the joint. Push the head on, turn the collar thirty degrees, and push the slider forward.
-
-## 07:27 - Fit the bench cartridge and power up
-
-Fit bench cartridge forty nine, turn it thirty degrees, and gently tighten the lock. Remove the whole service pin. Charge, switch on, and check that the Hall reading moves smoothly. Then calibrate against a checked balance.
+Fit bench tip seventy one in place of the cartridge. Charge, switch on, and check that the Hall reading sits between about one point two and two point two volts and moves smoothly when you press the tip. Then calibrate against a checked balance.
 

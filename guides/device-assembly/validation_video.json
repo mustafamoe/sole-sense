@@ -5,11 +5,11 @@
     1080
   ],
   "fps": 24,
-  "seconds": 469,
-  "frame_count": 11256,
-  "chapters": 24,
+  "seconds": 442,
+  "frame_count": 10608,
+  "chapters": 22,
   "narration": "macOS Samantha, synthetic, 163 words/minute; no music",
   "subtitles": "English mov_text + separate SRT, aligned by narrated sentence",
   "decoded_without_errors": true,
-  "bytes": 15381329
+  "bytes": 14627671
 }

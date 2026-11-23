@@ -1,0 +1,638 @@
+[
+  {
+    "project": "SoleSense_01_Print_First_A1mini_PLA.3mf",
+    "bambu_studio": "02.08.02.61",
+    "result": "Success.",
+    "return_code": 0,
+    "warning_message": "",
+    "estimated_time": "53 min",
+    "estimated_seconds": 3238,
+    "filament_g": 21.77,
+    "support_g": 0.0,
+    "layers": 96,
+    "layer_height_mm": 0.2,
+    "extrusion_xy_bounds_mm": [
+      13.23,
+      57.42,
+      166.78,
+      122.63
+    ],
+    "printer": "Bambu Lab A1 mini 0.4 nozzle",
+    "process": "0.20mm Standard @BBL A1M",
+    "filament": "Bambu PLA Basic @BBL A1M",
+    "bed": "Textured PEI Plate",
+    "objects": {
+      "52_Hardware_Fit_Coupon": {
+        "filament_g": 9.27,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "53_Joint_Socket_Coupon": {
+        "filament_g": 7.41,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "54_Joint_Spigot_Coupon": {
+        "filament_g": 3.25,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "66_Spiral_Diaphragm_A": {
+        "filament_g": 0.29,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "67_Spiral_Diaphragm_B": {
+        "filament_g": 0.29,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "72_Spiral_Diaphragm_080 (1 of 2)": {
+        "filament_g": 0.28,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "72_Spiral_Diaphragm_080 (2 of 2)": {
+        "filament_g": 0.28,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "73_Spiral_Diaphragm_120 (1 of 2)": {
+        "filament_g": 0.31,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "73_Spiral_Diaphragm_120 (2 of 2)": {
+        "filament_g": 0.31,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "(no object: purge, wipe or shared)": {
+        "filament_g": 0.07,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Custom"
+        ]
+      }
+    }
+  },
+  {
+    "project": "SoleSense_02_Pressure_Head_A1mini_PLA.3mf",
+    "bambu_studio": "02.08.02.61",
+    "result": "Success.",
+    "return_code": 0,
+    "warning_message": "It seems object 62_Pressure_Shell_Lower has floating regions. Please re-orient the object or enable support generation.",
+    "estimated_time": "1 h 5 min",
+    "estimated_seconds": 3935,
+    "filament_g": 17.68,
+    "support_g": 0.24,
+    "layers": 100,
+    "layer_height_mm": 0.2,
+    "extrusion_xy_bounds_mm": [
+      18.75,
+      65.32,
+      156.74,
+      114.75
+    ],
+    "printer": "Bambu Lab A1 mini 0.4 nozzle",
+    "process": "0.20mm Standard @BBL A1M",
+    "filament": "Bambu PLA Basic @BBL A1M",
+    "bed": "Textured PEI Plate",
+    "objects": {
+      "61_Pressure_Shell_Upper": {
+        "filament_g": 7.51,
+        "support_g": 0.07,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Support",
+          "Top surface"
+        ]
+      },
+      "62_Pressure_Shell_Lower": {
+        "filament_g": 7.02,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "63_Pressure_Plug_Holder": {
+        "filament_g": 0.68,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "64_Hall_Puck": {
+        "filament_g": 0.29,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "65_Magnet_Cap": {
+        "filament_g": 0.14,
+        "support_g": 0.01,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Outer wall",
+          "Overhang wall",
+          "Support",
+          "Support interface"
+        ]
+      },
+      "68_Carriage_Spacer": {
+        "filament_g": 0.62,
+        "support_g": 0.0,
+        "brim_g": 0.05,
+        "features": [
+          "Brim",
+          "Gap infill",
+          "Inner wall",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "69_Carriage_Front": {
+        "filament_g": 0.63,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Top surface"
+        ]
+      },
+      "70_Filament_Cartridge": {
+        "filament_g": 0.24,
+        "support_g": 0.0,
+        "brim_g": 0.02,
+        "features": [
+          "Brim",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Top surface"
+        ]
+      },
+      "71_Bench_Calibration_Tip": {
+        "filament_g": 0.48,
+        "support_g": 0.16,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Support",
+          "Support interface",
+          "Top surface"
+        ]
+      },
+      "(no object: purge, wipe or shared)": {
+        "filament_g": 0.07,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Custom"
+        ]
+      }
+    }
+  },
+  {
+    "project": "SoleSense_03_Vibration_Head_A1mini_PLA.3mf",
+    "bambu_studio": "02.08.02.61",
+    "result": "Success.",
+    "return_code": 0,
+    "warning_message": "",
+    "estimated_time": "43 min",
+    "estimated_seconds": 2590,
+    "filament_g": 12.51,
+    "support_g": 0.07,
+    "layers": 63,
+    "layer_height_mm": 0.2,
+    "extrusion_xy_bounds_mm": [
+      15.35,
+      77.82,
+      160.14,
+      102.18
+    ],
+    "printer": "Bambu Lab A1 mini 0.4 nozzle",
+    "process": "0.20mm Standard @BBL A1M",
+    "filament": "Bambu PLA Basic @BBL A1M",
+    "bed": "Textured PEI Plate",
+    "objects": {
+      "74_Vibration_Shell_Upper": {
+        "filament_g": 4.4,
+        "support_g": 0.07,
+        "brim_g": 0.0,
+        "features": [
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Support",
+          "Top surface"
+        ]
+      },
+      "75_Vibration_Shell_Lower": {
+        "filament_g": 4.0,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "76_Vibration_Plug_Holder": {
+        "filament_g": 0.68,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "77_Vibration_Dome_Cap": {
+        "filament_g": 3.35,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "(no object: purge, wipe or shared)": {
+        "filament_g": 0.07,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Custom"
+        ]
+      }
+    }
+  },
+  {
+    "project": "SoleSense_04_Handle_Halves_and_Trays_A1mini_PLA.3mf",
+    "bambu_studio": "02.08.02.61",
+    "result": "Success.",
+    "return_code": 0,
+    "warning_message": "",
+    "estimated_time": "4 h 27 min",
+    "estimated_seconds": 16040,
+    "filament_g": 101.85,
+    "support_g": 14.09,
+    "layers": 174,
+    "layer_height_mm": 0.2,
+    "extrusion_xy_bounds_mm": [
+      8.04,
+      13.94,
+      168.68,
+      160.79
+    ],
+    "printer": "Bambu Lab A1 mini 0.4 nozzle",
+    "process": "0.20mm Standard @BBL A1M",
+    "filament": "Bambu PLA Basic @BBL A1M",
+    "bed": "Textured PEI Plate",
+    "objects": {
+      "01_Handle_Lower": {
+        "filament_g": 46.19,
+        "support_g": 4.89,
+        "brim_g": 0.0,
+        "features": [
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Support",
+          "Support interface",
+          "Top surface"
+        ]
+      },
+      "02_Handle_Upper": {
+        "filament_g": 47.91,
+        "support_g": 9.2,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Support",
+          "Support interface",
+          "Top surface"
+        ]
+      },
+      "03_Controller_Tray": {
+        "filament_g": 4.65,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Bridge",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "04_Charger_Tray": {
+        "filament_g": 1.42,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "30_OLED_096in_Retainer": {
+        "filament_g": 1.61,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "(no object: purge, wipe or shared)": {
+        "filament_g": 0.07,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Custom"
+        ]
+      }
+    }
+  },
+  {
+    "project": "SoleSense_05_Handle_Small_Parts_A1mini_PLA.3mf",
+    "bambu_studio": "02.08.02.61",
+    "result": "Success.",
+    "return_code": 0,
+    "warning_message": "",
+    "estimated_time": "26 min",
+    "estimated_seconds": 1580,
+    "filament_g": 7.06,
+    "support_g": 0.0,
+    "layers": 52,
+    "layer_height_mm": 0.2,
+    "extrusion_xy_bounds_mm": [
+      17.86,
+      67.81,
+      162.14,
+      112.19
+    ],
+    "printer": "Bambu Lab A1 mini 0.4 nozzle",
+    "process": "0.20mm Standard @BBL A1M",
+    "filament": "Bambu PLA Basic @BBL A1M",
+    "bed": "Textured PEI Plate",
+    "objects": {
+      "05_SD_Tray": {
+        "filament_g": 1.68,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "12_Button_Cap": {
+        "filament_g": 0.36,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Bridge",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "14_Handle_Wire_Clamp": {
+        "filament_g": 0.37,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bridge",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Top surface"
+        ]
+      },
+      "20_Boost_Shelf": {
+        "filament_g": 1.54,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "29_Button_Platform": {
+        "filament_g": 0.62,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Top surface"
+        ]
+      },
+      "60_Plug_Carrier": {
+        "filament_g": 2.41,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Bottom surface",
+          "Floating vertical shell",
+          "Gap infill",
+          "Inner wall",
+          "Internal solid infill",
+          "Outer wall",
+          "Overhang wall",
+          "Sparse infill",
+          "Top surface"
+        ]
+      },
+      "(no object: purge, wipe or shared)": {
+        "filament_g": 0.07,
+        "support_g": 0.0,
+        "brim_g": 0.0,
+        "features": [
+          "Custom"
+        ]
+      }
+    }
+  }
+]

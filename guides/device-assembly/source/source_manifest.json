@@ -1,17 +1,17 @@
 {
-  "guide_date": "2026-10-30",
+  "guide_date": "2026-11-23",
   "sources": [
     {
       "path": "hardware/docs/BUILD_GUIDE.md",
-      "sha256": "006810a0b5c827535422b554f342370ab1f8ad1bb287006a29ebaec5f7b04e95"
+      "sha256": "e42ce0842de4ec38aa76283e4600bfb443c7e58fc4a7fef7611b79f07d853832"
     },
     {
       "path": "hardware/docs/SHOPPING_LIST.md",
-      "sha256": "2478c63bae428b90185e92aeb5bf18222d3702aa4a46e9dd93d982826fbd8087"
+      "sha256": "e77745a77b5563a6c28136607d2bec8b757757eee68869e71f4a2c3b66733402"
     },
     {
       "path": "hardware/docs/WIRING_AND_CALIBRATION.md",
-      "sha256": "0482d62f12300ddace11a4b0f1743e024bb9eeba2d16365b04aa3ca827d5c0dd"
+      "sha256": "952dc07ce737c2532b5827167ca22b7b6da8e4f4fcbbfe5ffdba26761573a823"
     },
     {
       "path": "hardware/source/purchased_parts.json",
@@ -19,11 +19,15 @@
     },
     {
       "path": "hardware/source/assembly_manifest.json",
-      "sha256": "abdb84660b88f40081cc9ba166183e16c18328f53a8bb6f6d66c84abe5a6d57b"
+      "sha256": "5fd4f334635d5d7372e11b5a621d7a97da721e1709102ef07c0ee87623d0969b"
     },
     {
       "path": "hardware/source/build_model.py",
-      "sha256": "e5a69153a50a269ae42929ef6468411255e9f74755ddc2d563364ce15e5e1508"
+      "sha256": "f6fe6b674cbc8415f570e5aabf27712fb9c9bfbfe7fe64c56bac3c30dda095d5"
+    },
+    {
+      "path": "hardware/source/head_geometry.py",
+      "sha256": "8c09f76d196356db34f0a17551285a885ac96f9b493eb5bce5368b3723e293ed"
     }
   ],
   "geometry": "hardware/reference/*.stl, assembly orientation",

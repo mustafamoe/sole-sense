@@ -10,10 +10,10 @@ The device explores interchangeable slim pressure and vibration heads and a repl
 
 | You want to… | Open |
 | --- | --- |
-| Print parts | [Print-first parts](hardware/print_first/) · [31 individual STLs](hardware/stl/) · [Five 3MF plates](hardware/print_plates/) |
+| Print parts | [Print-first parts](hardware/print_first/) · [31 individual STLs](hardware/stl/) · [Five 3MF plates](hardware/print_plates/) · [Prepared Bambu Studio projects (A1 mini, PLA)](printing/README.md) |
 | Edit the 3D design | [FreeCAD model](hardware/cad/SoleSense.FCStd) · [CAD and STEP files](hardware/cad/) |
 | View in another CAD tool | [Device with pressure head (STEP)](hardware/cad/SoleSense_Pressure_Assembly.step) · [with vibration head](hardware/cad/SoleSense_Vibration_Assembly.step) |
-| Build the device | [Build guide](hardware/docs/BUILD_GUIDE.md) · [Print-shop brief](hardware/docs/PRINT_SHOP_BRIEF.txt) |
+| Build the device | [Assembly video](output/video/SoleSense_Assembly_Guide.mp4) · [Illustrated assembly PDF](output/pdf/SoleSense_Assembly_Guide.pdf) · [Build guide](hardware/docs/BUILD_GUIDE.md) · [Print-shop brief](hardware/docs/PRINT_SHOP_BRIEF.txt) |
 | Understand the mechanism | [Inside the head](hardware/previews/02_Inside_Head.png) · [Joint and plug](hardware/previews/03_Joint_And_Plug.png) · [Spiral spring](hardware/previews/04_Spiral_Diaphragm.png) · [Vibration head](hardware/previews/01_Vibration_Head.png) |
 | Order or check parts | [Parts list](hardware/docs/SHOPPING_LIST.md): on hand, still to buy, every screw · [Part dimensions and sources](hardware/source/purchased_parts.json) |
 | Work on electronics or calibration | [Wiring and ESP32 pin map](hardware/docs/WIRING_AND_CALIBRATION.md) · [Calibration log](hardware/docs/calibration_log_template.csv) |
@@ -35,8 +35,8 @@ See the [engineering notes](hardware/docs/ENGINEERING_NOTES.md).
 
 ## Assembly and printing
 
-- The [build guide](hardware/docs/BUILD_GUIDE.md) covers the slim heads. The [assembly video](output/video/SoleSense_Assembly_Guide.mp4), [illustrated PDF](output/pdf/SoleSense_Assembly_Guide.pdf) and [guide sources](guides/device-assembly/README.md) still show the earlier box head and collar; the handle electronics steps still apply.
-- The [prepared Bambu Studio projects](printing/README.md) are for the earlier box head; slice the new STLs or 3MF plates instead.
+- [Assembly video, 7:22](output/video/SoleSense_Assembly_Guide.mp4) and [illustrated 27-page PDF](output/pdf/SoleSense_Assembly_Guide.pdf): the handle electronics, both slim heads, fitting a head and first power-up, with every screw and the wiring. [Guide sources](guides/device-assembly/README.md): content, render, narration and production scripts.
+- [Prepared Bambu Studio projects](printing/README.md): five A1 mini PLA projects covering all 31 printed parts, starting with the fit coupons and spiral diaphragms.
 
 ## Repository layout
 

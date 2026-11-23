@@ -1,5 +1,5 @@
 """Shared editorial layout for the video frames and PDF illustration plates."""
-from content import ROOT,GUIDE,CHAPTERS,PARTS,HARDWARE,ELECTRONICS
+from content import ROOT,GUIDE,CHAPTERS,PARTS,PART_TAGS,HARDWARE,ELECTRONICS
 from PIL import Image,ImageDraw,ImageFont
 import json,math
 A=GUIDE/'assets';P=GUIDE/'previews';FONTS='/System/Library/Fonts/Supplemental/'
@@ -26,13 +26,16 @@ def arrow(d,a,b,width=5,color=TEAL):
  d.line([tuple(a),tuple(b)],fill=color,width=width);ang=math.atan2(b[1]-a[1],b[0]-a[0]);n=19
  d.polygon([tuple(b),(b[0]-n*math.cos(ang-.5),b[1]-n*math.sin(ang-.5)),(b[0]-n*math.cos(ang+.5),b[1]-n*math.sin(ang+.5))],fill=color)
 
-NOTES={'display':['Upper handle seen from below.','Wires omitted.'],'power':['Wires omitted.'],'storage':['Wires omitted.'],'controller':['Wires omitted.'],'harness':['Head connector shown mated.','Wire runs omitted.'],'sensor':['Adaptor omitted for visibility.','Wire route illustrative.'],'vibration':['Driver wiring omitted.']}
+NOTES={'display':['Upper handle seen from below.','Wires omitted.'],'power':['Wires omitted.'],'storage':['Wires omitted.'],'controller':['Wires omitted.'],'plug':['Plug wires shown as short stubs.','Carrier goes in when closing.'],'close':['Wires omitted.'],
+ 'sensor':['Shown outside the shell.','Solder joints omitted.'],'shell':['Seen from below.'],'vibration':['Driver wiring omitted.'],'vibclose':['Seen from below.'],'attach':['The vibration head fits the same way.']}
+# Label corners per view, in annotation order, chosen so leader lines do not cross the parts.
+TL,TR,BL,BR=(40,38),(800,38),(40,925),(850,925)
+POSITIONS={'display':[BL,TL,BR],'inserts':[TL,TR,BR],'close':[BR,TL,BL],'magnet':[BL,TL,TR],'carriage':[TR,(800,925),BL],'sensor':[TL,TR,BR],'layin':[TL,TR,BR],
+ 'shell':[TL,BL,BR],'cartridge':[TL,TR,BR],'vibration':[TL,TR,BR],'vibclose':[TL,BL,BR],'attach':[TR,BL,TL],'check':[TR,BR,BL]}
 def annotated(view,phase='detail',labels=True):
  im=Image.new('RGB',(1400,1000),BG);raw=Image.open(A/f'{view}_{phase}.png');im.paste(raw,(0,0),raw)
  d=ImageDraw.Draw(im);data=json.loads((A/f'{view}_{phase}.json').read_text());entries=[(k,v) for k,v in data.items() if not k.startswith('__')]
- positions=[(40,38),(800,38),(40,925)]
- if view in ['moving','display']:positions=[(40,925),(40,38),(850,925)]
- if view=='fixed':positions=[(40,38),(790,38),(850,925)]
+ positions=POSITIONS.get(view,[(40,38),(800,38),(40,925)])
  if labels:
   for (name,target),(x,y) in zip(entries,positions):
    f=font(26,True);tw=f.getlength(name);w=tw+26;h=47;x=min(x,1360-w)
@@ -52,7 +55,7 @@ def parts_sheet():
   d.text((x+6,y+2),pid,font=font(32,True),fill=TEAL)
   paste_fit(im,Image.open(A/f'part_{pid}.png'),(x+4,y+40,202,190))
   d.text((x+6,y+236),name,font=font(22,True),fill=INK)
-  if pid=='55':d.text((x+6,y+262),'TOOL, NOT FITTED',font=font(15,True),fill=ORANGE)
+  if pid in PART_TAGS:d.text((x+6,y+262),PART_TAGS[pid],font=font(15,True),fill=ORANGE)
  d.text((10,906),'Each part is scaled separately for identification. Colours are illustrative.',font=font(17),fill=MUTED)
  return im
 
@@ -81,14 +84,14 @@ def wiring_sheet():
   d.rounded_rectangle((x,y,x+300,y+110),12,outline=INK,width=3,fill=WHITE);d.text((x+20,y+38),label,font=font(30,True),fill=INK)
   if i:arrow(d,(x+150,y-58),(x+150,y-4),4,INK)
  for (y,text) in [(196,'B+ / B-'),(366,'OUT+'),(536,'VIN'),(706,'VOUT 5 V')]:d.text((195,y),text,font=font(22),fill=MUTED)
- textblock(d,'Grounds common. 3V3 feeds display, microSD, harness.',30,885,360,21,MUTED)
+ textblock(d,'Grounds common. 3V3 feeds display, microSD, head plug.',30,885,360,21,MUTED)
  textblock(d,'Switch OFF before USB to the ESP32.',30,940,360,21,ORANGE,True)
  d.text((420,22),'ESP32 PIN MAP',font=font(26,True),fill=TEAL)
- pins=[('Display SDA / SCL','GPIO21 / GPIO22'),('microSD CS / SCK','GPIO5 / GPIO18'),('microSD MISO / MOSI','GPIO19 / GPIO23'),('Button to GND','GPIO27, pull-up'),('Battery monitor (opt.)','GPIO35'),('Harness 1  3V3','Hall VCC / motor +'),('Harness 2  GND','Common ground'),('Harness 3  HALL_OUT','GPIO34 (ADC1)'),('Harness 4  MOTOR_GATE','GPIO25 via 100 ohm')]
+ pins=[('Display SDA / SCL','GPIO21 / GPIO22'),('microSD CS / SCK','GPIO5 / GPIO18'),('microSD MISO / MOSI','GPIO19 / GPIO23'),('Button to GND','GPIO27, pull-up'),('Battery monitor (opt.)','GPIO35'),('Plug pin 1  3V3','Hall VCC / motor +'),('Plug pin 2  GND','Common ground'),('Plug pin 3  HALL_OUT','GPIO34 (ADC1)'),('Plug pin 4  MOTOR_GATE','GPIO25, 100 ohm in head')]
  for i,(a,b) in enumerate(pins):
   y=80+i*90;d.line((420,y-14,1370,y-14),fill=LINE,width=1)
   d.text((420,y),a,font=font(29,True),fill=INK);d.text((880,y),b,font=font(29),fill=INK)
- textblock(d,'Vibration head: 10 kohm from harness 3 to GND identifies it. 49E pins VCC, GND, OUT with 100 nF at the sensor.',420,885,950,21,MUTED)
+ textblock(d,'Pin 1 is at the bottom in the handle and both heads. 100 nF across pins 1-2 behind the handle\'s female plug. Vibration head: 10 kohm from pin 3 to pin 2 identifies it.',420,885,950,21,MUTED)
  return im
 
 SHEETS={'parts':parts_sheet,'hardware':hardware_sheet,'electronics':electronics_sheet,'wiring':wiring_sheet}
@@ -120,7 +123,7 @@ def frame(c,raw=None,phase='end',show_labels=True):
  d.text((62,1045),'CAD-based assembly illustration  /  Pause to work  /  PDF: one step per page',font=font(18),fill='#c0d0cc')
  d.text((1710,1041),f"PDF  {CHAPTERS.index(c)+1:02}" if c in CHAPTERS else '',font=font(20,True),fill='#c0d0cc')
  return im
-START_PHASE=['magnet','cover','moving','bridge','fixed','power','storage','close','collar','vibration','attach']
+START_PHASE=['power','storage','close','plug','magnet','carriage','sensor','layin','shell','cartridge','vibration','vibclose','attach','check']
 if __name__=='__main__':
  P.mkdir(exist_ok=True)
  for c in CHAPTERS:frame(c,phase='start' if c['view'] in START_PHASE else 'end').save(P/f"layout_{c['id']}.jpg",quality=90)

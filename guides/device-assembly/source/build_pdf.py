@@ -35,7 +35,7 @@ def page_header(title,kicker,num,stamp=''):
  txt(f'{num:02}',783,566,11,TEAL,True)
  c.bookmarkPage(f'page{num}');c.addOutlineEntry(title,f'page{num}',0)
 def finish():c.showPage()
-NUTS=len(CHAPTERS)+1;PORTS=NUTS+1;WIRING=PORTS+1
+JOINT=len(CHAPTERS)+1;PORTS=JOINT+1;WIRING=PORTS+1
 timeline=json.loads((GUIDE/'assets/timeline.json').read_text()) if (GUIDE/'assets/timeline.json').exists() else None
 for i,ch in enumerate(CHAPTERS):
  time=''
@@ -53,15 +53,15 @@ for i,ch in enumerate(CHAPTERS):
   for j,b in enumerate(ch['body']):
    txt(f'{j+1:02}',535,y+1,9,TEAL,True);y=para(html.escape(b),558,y,252)+12
   if y>470:raise RuntimeError(f"Body overflow {ch['id']}: {y}")
-  if ch['view'] in ['magnet','bridge','cover','chassis']:txt(f'Hidden nut pockets: see page {NUTS}.',35,469,9,MUTED)
-  if ch['view'] in ['sensor','close','controller','power']:txt(f'Ports and sensor gap: see page {PORTS}.',35,469,9,MUTED)
-  if ch['view'] in ['wiring','harness','vibration']:txt(f'Full wiring reference: see page {WIRING}.',35,469,9,MUTED)
+  if ch['view'] in ['close','carriage','layin','attach']:txt(f'Joint, plug and springs up close: see page {JOINT}.',35,469,9,MUTED)
+  if ch['view'] in ['sensor','controller','power']:txt(f'Ports and sensor gap: see page {PORTS}.',35,469,9,MUTED)
+  if ch['view'] in ['wiring','plug','vibration']:txt(f'Full wiring reference: see page {WIRING}.',35,469,9,MUTED)
   rule(481,col=TEAL,width=1.4)
   txt('CHECK',32,493,9,TEAL,True);para(html.escape(ch['check']),96,489,714,'check')
   txt(ch['hardware'],32,533,9,MUTED,True)
  finish()
-page_header('Hidden nut pockets','REFERENCE  /  PRESSURE HEAD',NUTS)
-panels=[('post_nuts','CARRIAGE 44','2 M2 post nuts + 2 M2 holder-screw nuts.'),('cover_nuts','COVER 43','4 M3 cover nuts + 1 M3 service-pin nut.'),('bridge_nuts','BRIDGE 55','2 M3 mounting nuts + 1 M3 service-pin nut.'),('cassette','CASSETTE 57','Wide rail: carriage. Narrow rail: chassis. Protect both thin beams.')]
+page_header('Joint, plug and springs','REFERENCE  /  TWIST-LOCK JOINT + PRESSURE HEAD',JOINT)
+panels=[('carrier_detail','PLUG CARRIER 60 (HANDLE)','Female plug glued in, wire 1 at the bottom. Its two posts ride in the head\'s shroud slots, so the disc turns 35 degrees with the head.'),('spigot_detail','REAR OF EITHER HEAD','Three lugs lock the joint. The male pins sit 1.5 mm inside the shroud, so they are hard to bend. Pin 1 at the bottom.'),('diaphragm_detail','DIAPHRAGM 66 OR 67','Three spiral arms, 0.8 mm thick. The two are identical; fit a matched pair. Never pull on the arms.'),('stack_detail','CARRIAGE STACK','From the rear: cap 65 with the magnets, diaphragm 66, spacer 68, diaphragm 67 and front 69, all on one brass M2 x 30.')]
 for j,(view,title,note) in enumerate(panels):
  x=30+(j%2)*400;y=110+(j//2)*220
  txt(title,x,y,11,TEAL,True);imagefit(Image.open(GUIDE/f'assets/{view}_end.png'),x,y+20,375,157);para(note,x,y+179,375,'small')
@@ -70,35 +70,35 @@ page_header('Ports and sensor gap','REFERENCE  /  HANDLE PORTS + PRESSURE SENSIN
 imagefit(Image.open(GUIDE/'assets/ports_end.png'),22,108,393,240)
 para('<b>Two USB-C ports.</b> The heel opening reaches the ESP32 for programming; the side pod reaches the TP4056 charger. Both take a standard USB-C plug. <b>Switch off before programming</b>: on many boards USB 5 V meets the 5V pin through only a diode.',35,352,365,'body')
 imagefit(Image.open(GUIDE/'assets/sensor_close_end.png'),430,108,380,240)
-para('<b>Gap.</b> The 49E\'s branded flat face sits 5.0 mm from the magnet stack at rest, adjustable 4-6 mm with the mount slots. The stack is two discs of about Ø3 x 2 mm with matching polarity.',445,352,365,'body')
+para('<b>Gap.</b> The 49E\'s branded flat face sits 5.0 mm from the magnet stack at rest. The length of puck 64 sets the gap; a different gap needs a reprinted puck. The stack is two discs of about Ø3 x 2 mm with matching polarity.',445,352,365,'body')
 para('Estimated field: about 17 mT at rest to 50 mT at the 2 mm stop, inside the 49E\'s linear range. At 3.3 V that is roughly 0.3 V of signal over full travel. Measure your magnets; different ones change these numbers.',445,440,365,'small')
 finish()
-page_header('Wiring reference','REFERENCE  /  POWER + ESP32 PIN MAP + HEAD HARNESS',WIRING)
+page_header('Wiring reference','REFERENCE  /  POWER + ESP32 PIN MAP + HEAD PLUG',WIRING)
 imagefit(SHEETS['wiring'](),18,104,500,357)
 y=112
-for title,body in [('Power','Cell to TP4056 B+/B-. OUT+ through the slide switch to boost VIN, OUT- to boost GND. Boost VOUT (5 V jumper) to the ESP32 5V pin. Measure 5 V before connecting the ESP32.'),('Pressure head','49E VCC, GND, OUT to harness 1, 2, 3, with 100 nF across VCC and GND at the sensor. Optional 4.7 kohm + 2.2 uF filter on OUT.'),('Vibration head','Harness 4 through 100 ohm to the MOSFET gate, 100 kohm gate to GND, source to GND, drain to motor -, motor + to 3V3, 1N5819 across the motor. 10 kohm from harness 3 to GND identifies the head.'),('Never','Run the motor from the raw battery (4.2 V full) or feed 5 V into any ESP32 GPIO.')]:
+for title,body in [('Power','Cell to TP4056 B+/B-. OUT+ through the slide switch to boost VIN, OUT- to boost GND. Boost VOUT (5 V jumper) to the ESP32 5V pin. Measure 5 V before connecting the ESP32.'),('Head plug','Female plug in the handle: 100 nF across wires 1 and 2 just behind it. Optional Hall filter in the handle: wire 3, 4.7 kohm, GPIO34, 2.2 uF to GND.'),('Pressure head','49E VCC, GND, OUT soldered straight to plug pins 1, 2, 3 behind the puck. Pin 4 stays empty.'),('Vibration head','Pin 4 through 100 ohm to the MOSFET gate, 100 kohm gate to GND, source to GND, drain to motor -, motor + to 3V3, 1N5819 and 100 nF across the motor. 10 kohm from pin 3 to pin 2 identifies the head.'),('Never','Run the motor from the raw battery (4.2 V full) or feed 5 V into any ESP32 GPIO.')]:
  txt(title,535,y,11,TEAL,True);y=para(body,535,y+17,272,'small')+12
 finish()
 page_header('Before the first power-up','CHECKLIST  /  TROUBLESHOOTING',WIRING+1)
-checks=['Boost output measured at about 5 V before connecting the ESP32.','No wire is pinched at the handle seam or the joint.','Bridge 55 is out of the head; the entire service pin is removed.','Cartridge 49 is seated and its small lock is tightened.','Cassette is flat, with no cracks or permanent bowing.','Carriage moves gently and returns freely.','Slide switch off before plugging USB into the ESP32.']
+checks=['Boost output measured at about 5 V before connecting the ESP32.','No wire is pinched at the handle seam.','Plug carrier 60 turns freely through 35 degrees.','Both diaphragms are flat, with no cracks or permanent set.','The tip moves about 2 mm and springs back without rubbing.','Bench tip 71 is pushed in and twisted to lock.','The head is twisted fully home: seams in line.','Slide switch off before plugging USB into the ESP32.']
 y=118
 for line in checks:
  c.setStrokeColor(HexColor(TEAL));c.setLineWidth(.8);c.rect(34,H-y-11,10,10,fill=0,stroke=1);y=para(line,56,y,345,'body')+13
 y=118
-for title,body in [('Nothing lights up','Check the switch, the charger OUT+/OUT- and the boost jumper. Measure the battery: below about 3 V the charger\'s protection cuts output until it charges.'),('Display stays blank','Check SDA/SCL on GPIO21/22 and 3V3/GND. Most 0.96 in modules answer at I2C address 0x3C.'),('Hall reading flat or at a rail','Check the 49E orientation and pinout, the 5 mm gap and the magnet. A reading pinned near 0 V means the vibration head\'s ID resistor, not a sensor.'),('It sticks or fails to return','Check support residue, pin removal, wire contact, rail flatness and alignment. Loosen and reseat only while unloaded.')]:
+for title,body in [('Nothing lights up','Check the switch, the charger OUT+/OUT- and the boost jumper. Measure the battery: below about 3 V the charger\'s protection cuts output until it charges.'),('Display stays blank','Check SDA/SCL on GPIO21/22 and 3V3/GND. Most 0.96 in modules answer at I2C address 0x3C.'),('Hall reading flat or at a rail','Check the head is twisted fully home, the 49E orientation and pinout, and the magnet polarity. A reading near 0 V means the vibration head\'s ID resistor; a floating one means no head.'),('Head stops about 8 mm short','The plug disc was turned by hand. Push it back clockwise (looking into the socket) to its stop with a pen.'),('It sticks or fails to return','Check support residue in the grooves, rim seating and arm damage. Reassemble only while unloaded.')]:
  txt(title,443,y,11,TEAL,True);y=para(body,443,y+19,362,'body')+14
 finish()
 page_header('Calibration handoff and sources','REFERENCE  /  SCOPE OF THIS GUIDE',WIRING+2)
 y=117
-for title,body in [('1. Establish a baseline','Use bench cartridge 49 and a checked reference balance. Zero in the test orientation. Confirm a smooth, unsaturated reading, averaged over many ESP32 samples.'),('2. Measure before assigning a force','Record loading and unloading at 0, 1, 2, 5, 10, 20, 50 and 75 gf only while below the stops and within sensor range. Skip unreachable points. Repeat at least five cycles.'),('3. Check drift and return','Follow the calibration guide for hold, recovery and repeated-cycle tests. Recalibrate after changing the cassette, magnets, screws or sensor gap.')]:
+for title,body in [('1. Establish a baseline','Use bench tip 71 and a checked reference balance. Zero in the test orientation. Confirm a smooth, unsaturated reading, averaged over many ESP32 samples.'),('2. Measure before assigning a force','Record loading and unloading at 0, 1, 2, 5, 10, 20, 50 and 75 gf only while below the stops and within sensor range. Skip unreachable points. Repeat at least five cycles.'),('3. Check drift and return','Follow the calibration guide for hold, recovery and repeated-cycle tests. Recalibrate after changing the diaphragm pair, magnets, screws or puck.')]:
  txt(title,33,y,12,TEAL,True);y=para(body,33,y+23,373,'body')+18
 para('Experimental bench prototype. Assembly does not establish force accuracy, spring fatigue life or patient-contact suitability.',33,470,373,'small')
 y=118
-for name,note in [('hardware/docs/BUILD_GUIDE.md','Assembly order, screw directions and service sequence.'),('hardware/docs/SHOPPING_LIST.md','Parts on hand, parts to buy, every fastener.'),('hardware/docs/WIRING_AND_CALIBRATION.md','Power, pin map, head harness and calibration.'),('hardware/source/purchased_parts.json','Module sizes and where each number came from.'),('hardware/source/assembly_manifest.json','Part geometry and assembly coordinates.')]:
+for name,note in [('hardware/docs/BUILD_GUIDE.md','Assembly order, screw directions and service sequence.'),('hardware/docs/SHOPPING_LIST.md','Parts on hand, parts to buy, every fastener.'),('hardware/docs/WIRING_AND_CALIBRATION.md','Power, pin map, head plug and calibration.'),('hardware/source/purchased_parts.json','Module sizes and where each number came from.'),('hardware/source/assembly_manifest.json','Part geometry and assembly coordinates.'),('hardware/source/head_geometry.py','Joint, plug and head dimensions.')]:
  txt(name,445,y,10,TEAL,True);y=para(note,445,y+16,357,'small')+12
 para('Colours and exploded offsets aid identification. Screws, inserts and wires are simplified. Animation is not a tool-access, collision or force simulation.',445,440,357,'small')
 finish();c.save()
 print('PDF_CREATED',OUT,len(CHAPTERS)+5,'pages')
-sourcefiles=['hardware/docs/BUILD_GUIDE.md','hardware/docs/SHOPPING_LIST.md','hardware/docs/WIRING_AND_CALIBRATION.md','hardware/source/purchased_parts.json','hardware/source/assembly_manifest.json','hardware/source/build_model.py']
+sourcefiles=['hardware/docs/BUILD_GUIDE.md','hardware/docs/SHOPPING_LIST.md','hardware/docs/WIRING_AND_CALIBRATION.md','hardware/source/purchased_parts.json','hardware/source/assembly_manifest.json','hardware/source/build_model.py','hardware/source/head_geometry.py']
 (GUIDE/'source/source_manifest.json').write_text(json.dumps({'guide_date':DATE,'sources':[{'path':p,'sha256':hashlib.sha256((ROOT/p).read_bytes()).hexdigest()} for p in sourcefiles],'geometry':'hardware/reference/*.stl, assembly orientation','limitations':'CAD-derived assembly illustration; physical fit, force calibration and fatigue are not established by this guide.'},indent=2))
 (GUIDE/'validation_pdf.json').write_text(json.dumps({'file':str(OUT.relative_to(ROOT)),'pages':len(CHAPTERS)+5,'bytes':OUT.stat().st_size},indent=2))

@@ -1,0 +1,133 @@
+{
+  "comment": "Bambu Studio project spec. Same five-plate split as hardware/print_plates/. Each part takes the profile named next to it; quantities come from hardware/source/assembly_manifest.json. Rebuild with: python3 printing/source/make_bambu_projects.py",
+  "settings_template": "A1mini_PLA_020_project_settings.json",
+  "bed_mm": [
+    180,
+    180
+  ],
+  "margin_mm": 12,
+  "gap_mm": 8,
+  "profiles": {
+    "auto_support": {
+      "why": "Shells, coupons and small parts the guides leave to the slicer: global 40% infill and automatic tree supports.",
+      "settings": {}
+    },
+    "no_support": {
+      "why": "The guides say these print as supplied with no support.",
+      "settings": {
+        "enable_support": "0"
+      }
+    },
+    "solid": {
+      "why": "Small head part: solid fill; automatic supports stay on.",
+      "settings": {
+        "sparse_infill_density": "100%"
+      }
+    },
+    "solid_no_support": {
+      "why": "Small part the guides say prints with solid fill and no support.",
+      "settings": {
+        "sparse_infill_density": "100%",
+        "enable_support": "0"
+      }
+    },
+    "head_shell_key_slot": {
+      "why": "Upper head shell, split face down. Bambu's 'critical regions only' support fills just the key slot at the rear of the shroud, where the wall above the slot overhangs about 9 mm and a short piece of the plug-holder lip would otherwise start in mid-air. Grooves and chamber get no support.",
+      "settings": {
+        "enable_support": "1",
+        "support_critical_regions_only": "1"
+      }
+    },
+    "head_shell": {
+      "why": "Lower head shell, split face down. No support: the spring chamber has a pointed roof, and the shroud bore and diaphragm grooves stay bridged arches so no support lands in the grooves.",
+      "settings": {
+        "enable_support": "0"
+      }
+    },
+    "diaphragm": {
+      "why": "Spiral spring: solid, no supports, no brim touching the arms, slow walls, Arachne walls so the narrow arms stay continuous.",
+      "settings": {
+        "sparse_infill_density": "100%",
+        "enable_support": "0",
+        "brim_type": "no_brim",
+        "outer_wall_speed": "30",
+        "inner_wall_speed": "50",
+        "wall_generator": "arachne"
+      }
+    }
+  },
+  "projects": [
+    {
+      "file": "SoleSense_01_Print_First_A1mini_PLA.3mf",
+      "plate": "01_Print_First",
+      "title": "Print first: fit coupons 52-54 and all spiral diaphragms",
+      "parts": {
+        "52_Hardware_Fit_Coupon": "auto_support",
+        "53_Joint_Socket_Coupon": "auto_support",
+        "54_Joint_Spigot_Coupon": "auto_support",
+        "66_Spiral_Diaphragm_A": "diaphragm",
+        "67_Spiral_Diaphragm_B": "diaphragm",
+        "72_Spiral_Diaphragm_080": "diaphragm",
+        "73_Spiral_Diaphragm_120": "diaphragm"
+      }
+    },
+    {
+      "file": "SoleSense_02_Pressure_Head_A1mini_PLA.3mf",
+      "plate": "02_Pressure_Head",
+      "title": "Pressure head 61-65, 68-70 and bench calibration tip 71 (diaphragms are on plate 01)",
+      "parts": {
+        "61_Pressure_Shell_Upper": "head_shell_key_slot",
+        "62_Pressure_Shell_Lower": "head_shell",
+        "63_Pressure_Plug_Holder": "solid",
+        "64_Hall_Puck": "solid_no_support",
+        "65_Magnet_Cap": "solid",
+        "68_Carriage_Spacer": "solid",
+        "69_Carriage_Front": "solid_no_support",
+        "70_Filament_Cartridge": "solid_no_support",
+        "71_Bench_Calibration_Tip": "solid"
+      },
+      "expected_warnings": [
+        {
+          "text": "It seems object 62_Pressure_Shell_Lower has floating regions. Please re-orient the object or enable support generation.",
+          "why": "Two specks of about 0.2 mm2 at Z 7.0, beside the front screw holes next to the second diaphragm groove (x about 50 mm from the rear of the part). Turning support on for 62, even critical regions only, fills the groove and chamber with support, which the build guide rules out."
+        }
+      ]
+    },
+    {
+      "file": "SoleSense_03_Vibration_Head_A1mini_PLA.3mf",
+      "plate": "03_Vibration_Head",
+      "title": "Vibration head 74-77",
+      "parts": {
+        "74_Vibration_Shell_Upper": "head_shell_key_slot",
+        "75_Vibration_Shell_Lower": "head_shell",
+        "76_Vibration_Plug_Holder": "solid",
+        "77_Vibration_Dome_Cap": "solid_no_support"
+      }
+    },
+    {
+      "file": "SoleSense_04_Handle_Halves_and_Trays_A1mini_PLA.3mf",
+      "plate": "04_Handle_Halves_and_Trays",
+      "title": "Handle halves 01/02, trays 03/04 and display retainer 30",
+      "parts": {
+        "01_Handle_Lower": "auto_support",
+        "02_Handle_Upper": "auto_support",
+        "03_Controller_Tray": "no_support",
+        "04_Charger_Tray": "no_support",
+        "30_OLED_096in_Retainer": "no_support"
+      }
+    },
+    {
+      "file": "SoleSense_05_Handle_Small_Parts_A1mini_PLA.3mf",
+      "plate": "05_Handle_Small_Parts",
+      "title": "Handle small parts 05, 12, 14, 20, 29 and plug carrier 60",
+      "parts": {
+        "05_SD_Tray": "no_support",
+        "12_Button_Cap": "auto_support",
+        "14_Handle_Wire_Clamp": "auto_support",
+        "20_Boost_Shelf": "no_support",
+        "29_Button_Platform": "auto_support",
+        "60_Plug_Carrier": "solid_no_support"
+      }
+    }
+  ]
+}

@@ -1,0 +1,718 @@
+[
+  {
+    "file": "SoleSense_01_Print_First_A1mini_PLA.3mf",
+    "plate": "01_Print_First",
+    "title": "Print first: fit coupons 52-54 and all spiral diaphragms",
+    "objects": [
+      {
+        "object": "52_Hardware_Fit_Coupon",
+        "stl": "hardware/stl/52_Hardware_Fit_Coupon.stl",
+        "profile": "auto_support",
+        "overrides": {},
+        "print_orientation": "flat",
+        "size_mm": [
+          72.0,
+          28.0,
+          5.0
+        ],
+        "center_xy_mm": [
+          96.949,
+          76.501
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 2204
+      },
+      {
+        "object": "53_Joint_Socket_Coupon",
+        "stl": "hardware/stl/53_Joint_Socket_Coupon.stl",
+        "profile": "auto_support",
+        "overrides": {},
+        "print_orientation": "axial",
+        "size_mm": [
+          38.692,
+          38.691,
+          16.0
+        ],
+        "center_xy_mm": [
+          33.603,
+          76.501
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 8580
+      },
+      {
+        "object": "54_Joint_Spigot_Coupon",
+        "stl": "hardware/stl/54_Joint_Spigot_Coupon.stl",
+        "profile": "auto_support",
+        "overrides": {},
+        "print_orientation": "axial",
+        "size_mm": [
+          24.794,
+          24.797,
+          19.25
+        ],
+        "center_xy_mm": [
+          153.346,
+          76.501
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 8918
+      },
+      {
+        "object": "66_Spiral_Diaphragm_A",
+        "stl": "hardware/stl/66_Spiral_Diaphragm_A.stl",
+        "profile": "diaphragm",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "outer_wall_speed": "30",
+          "inner_wall_speed": "50",
+          "wall_generator": "arachne"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          18.996,
+          18.998,
+          1.6
+        ],
+        "center_xy_mm": [
+          22.511,
+          113.345
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 5458
+      },
+      {
+        "object": "67_Spiral_Diaphragm_B",
+        "stl": "hardware/stl/67_Spiral_Diaphragm_B.stl",
+        "profile": "diaphragm",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "outer_wall_speed": "30",
+          "inner_wall_speed": "50",
+          "wall_generator": "arachne"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          18.996,
+          18.998,
+          1.6
+        ],
+        "center_xy_mm": [
+          49.506,
+          113.345
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 5456
+      },
+      {
+        "object": "72_Spiral_Diaphragm_080 (1 of 2)",
+        "stl": "hardware/stl/72_Spiral_Diaphragm_080.stl",
+        "profile": "diaphragm",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "outer_wall_speed": "30",
+          "inner_wall_speed": "50",
+          "wall_generator": "arachne"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          18.996,
+          18.998,
+          1.6
+        ],
+        "center_xy_mm": [
+          76.502,
+          113.345
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 5454
+      },
+      {
+        "object": "72_Spiral_Diaphragm_080 (2 of 2)",
+        "stl": "hardware/stl/72_Spiral_Diaphragm_080.stl",
+        "profile": "diaphragm",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "outer_wall_speed": "30",
+          "inner_wall_speed": "50",
+          "wall_generator": "arachne"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          18.996,
+          18.998,
+          1.6
+        ],
+        "center_xy_mm": [
+          103.498,
+          113.345
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 5454
+      },
+      {
+        "object": "73_Spiral_Diaphragm_120 (1 of 2)",
+        "stl": "hardware/stl/73_Spiral_Diaphragm_120.stl",
+        "profile": "diaphragm",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "outer_wall_speed": "30",
+          "inner_wall_speed": "50",
+          "wall_generator": "arachne"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          18.996,
+          18.998,
+          1.6
+        ],
+        "center_xy_mm": [
+          130.494,
+          113.345
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 5452
+      },
+      {
+        "object": "73_Spiral_Diaphragm_120 (2 of 2)",
+        "stl": "hardware/stl/73_Spiral_Diaphragm_120.stl",
+        "profile": "diaphragm",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0",
+          "brim_type": "no_brim",
+          "outer_wall_speed": "30",
+          "inner_wall_speed": "50",
+          "wall_generator": "arachne"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          18.996,
+          18.998,
+          1.6
+        ],
+        "center_xy_mm": [
+          157.489,
+          113.345
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 5452
+      }
+    ]
+  },
+  {
+    "file": "SoleSense_02_Pressure_Head_A1mini_PLA.3mf",
+    "plate": "02_Pressure_Head",
+    "title": "Pressure head 61-65, 68-70 and bench calibration tip 71 (diaphragms are on plate 01)",
+    "objects": [
+      {
+        "object": "61_Pressure_Shell_Upper",
+        "stl": "hardware/stl/61_Pressure_Shell_Upper.stl",
+        "profile": "head_shell_key_slot",
+        "overrides": {
+          "enable_support": "1",
+          "support_critical_regions_only": "1"
+        },
+        "print_orientation": "flat",
+        "size_mm": [
+          62.95,
+          24.8,
+          12.4
+        ],
+        "center_xy_mm": [
+          54.525,
+          77.501
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 12246
+      },
+      {
+        "object": "62_Pressure_Shell_Lower",
+        "stl": "hardware/stl/62_Pressure_Shell_Lower.stl",
+        "profile": "head_shell",
+        "overrides": {
+          "enable_support": "0"
+        },
+        "print_orientation": "flip",
+        "size_mm": [
+          62.95,
+          24.8,
+          12.395
+        ],
+        "center_xy_mm": [
+          125.475,
+          77.501
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 19468
+      },
+      {
+        "object": "63_Pressure_Plug_Holder",
+        "stl": "hardware/stl/63_Pressure_Plug_Holder.stl",
+        "profile": "solid",
+        "overrides": {
+          "sparse_infill_density": "100%"
+        },
+        "print_orientation": "axial",
+        "size_mm": [
+          16.996,
+          16.998,
+          2.8
+        ],
+        "center_xy_mm": [
+          42.055,
+          106.4
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 436
+      },
+      {
+        "object": "64_Hall_Puck",
+        "stl": "hardware/stl/64_Hall_Puck.stl",
+        "profile": "solid_no_support",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          8.998,
+          8.999,
+          4.95
+        ],
+        "center_xy_mm": [
+          83.15,
+          106.4
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 2124
+      },
+      {
+        "object": "65_Magnet_Cap",
+        "stl": "hardware/stl/65_Magnet_Cap.stl",
+        "profile": "solid",
+        "overrides": {
+          "sparse_infill_density": "100%"
+        },
+        "print_orientation": "axial",
+        "size_mm": [
+          5.999,
+          5.999,
+          6.0
+        ],
+        "center_xy_mm": [
+          129.445,
+          106.4
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 1284
+      },
+      {
+        "object": "68_Carriage_Spacer",
+        "stl": "hardware/stl/68_Carriage_Spacer.stl",
+        "profile": "solid",
+        "overrides": {
+          "sparse_infill_density": "100%"
+        },
+        "print_orientation": "axial",
+        "size_mm": [
+          5.999,
+          5.999,
+          20.0
+        ],
+        "center_xy_mm": [
+          143.444,
+          106.4
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 1680
+      },
+      {
+        "object": "69_Carriage_Front",
+        "stl": "hardware/stl/69_Carriage_Front.stl",
+        "profile": "solid_no_support",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0"
+        },
+        "print_orientation": "axial",
+        "size_mm": [
+          12.098,
+          10.999,
+          17.4
+        ],
+        "center_xy_mm": [
+          64.602,
+          106.4
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 2282
+      },
+      {
+        "object": "70_Filament_Cartridge",
+        "stl": "hardware/stl/70_Filament_Cartridge.stl",
+        "profile": "solid_no_support",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          6.798,
+          6.799,
+          11.2
+        ],
+        "center_xy_mm": [
+          115.046,
+          106.4
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 2318
+      },
+      {
+        "object": "71_Bench_Calibration_Tip",
+        "stl": "hardware/stl/71_Bench_Calibration_Tip.stl",
+        "profile": "solid",
+        "overrides": {
+          "sparse_infill_density": "100%"
+        },
+        "print_orientation": "axial",
+        "size_mm": [
+          7.998,
+          7.999,
+          14.0
+        ],
+        "center_xy_mm": [
+          99.648,
+          106.4
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 1788
+      }
+    ]
+  },
+  {
+    "file": "SoleSense_03_Vibration_Head_A1mini_PLA.3mf",
+    "plate": "03_Vibration_Head",
+    "title": "Vibration head 74-77",
+    "objects": [
+      {
+        "object": "74_Vibration_Shell_Upper",
+        "stl": "hardware/stl/74_Vibration_Shell_Upper.stl",
+        "profile": "head_shell_key_slot",
+        "overrides": {
+          "enable_support": "1",
+          "support_critical_regions_only": "1"
+        },
+        "print_orientation": "flat",
+        "size_mm": [
+          38.25,
+          24.8,
+          12.4
+        ],
+        "center_xy_mm": [
+          38.779,
+          90.0
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 8062
+      },
+      {
+        "object": "75_Vibration_Shell_Lower",
+        "stl": "hardware/stl/75_Vibration_Shell_Lower.stl",
+        "profile": "head_shell",
+        "overrides": {
+          "enable_support": "0"
+        },
+        "print_orientation": "flip",
+        "size_mm": [
+          38.25,
+          24.8,
+          12.395
+        ],
+        "center_xy_mm": [
+          85.029,
+          90.0
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 11080
+      },
+      {
+        "object": "76_Vibration_Plug_Holder",
+        "stl": "hardware/stl/76_Vibration_Plug_Holder.stl",
+        "profile": "solid",
+        "overrides": {
+          "sparse_infill_density": "100%"
+        },
+        "print_orientation": "axial",
+        "size_mm": [
+          16.996,
+          16.998,
+          2.8
+        ],
+        "center_xy_mm": [
+          151.847,
+          90.0
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 436
+      },
+      {
+        "object": "77_Vibration_Dome_Cap",
+        "stl": "hardware/stl/77_Vibration_Dome_Cap.stl",
+        "profile": "solid_no_support",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          23.195,
+          23.197,
+          12.6
+        ],
+        "center_xy_mm": [
+          123.752,
+          90.0
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 3500
+      }
+    ]
+  },
+  {
+    "file": "SoleSense_04_Handle_Halves_and_Trays_A1mini_PLA.3mf",
+    "plate": "04_Handle_Halves_and_Trays",
+    "title": "Handle halves 01/02, trays 03/04 and display retainer 30",
+    "objects": [
+      {
+        "object": "01_Handle_Lower",
+        "stl": "hardware/stl/01_Handle_Lower.stl",
+        "profile": "auto_support",
+        "overrides": {},
+        "print_orientation": "flat",
+        "size_mm": [
+          150.0,
+          49.0,
+          34.89
+        ],
+        "center_xy_mm": [
+          90.0,
+          43.5
+        ],
+        "stl_lowest_z_mm": 1.905,
+        "triangles": 39796
+      },
+      {
+        "object": "02_Handle_Upper",
+        "stl": "hardware/stl/02_Handle_Upper.stl",
+        "profile": "auto_support",
+        "overrides": {},
+        "print_orientation": "flat",
+        "size_mm": [
+          150.0,
+          45.999,
+          29.85
+        ],
+        "center_xy_mm": [
+          90.0,
+          99.0
+        ],
+        "stl_lowest_z_mm": 0.061,
+        "triangles": 41578
+      },
+      {
+        "object": "03_Controller_Tray",
+        "stl": "hardware/stl/03_Controller_Tray.stl",
+        "profile": "no_support",
+        "overrides": {
+          "enable_support": "0"
+        },
+        "print_orientation": "flat",
+        "size_mm": [
+          61.2,
+          29.0,
+          5.3
+        ],
+        "center_xy_mm": [
+          82.3,
+          145.499
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 188
+      },
+      {
+        "object": "04_Charger_Tray",
+        "stl": "hardware/stl/04_Charger_Tray.stl",
+        "profile": "no_support",
+        "overrides": {
+          "enable_support": "0"
+        },
+        "print_orientation": "flat",
+        "size_mm": [
+          21.0,
+          31.0,
+          2.0
+        ],
+        "center_xy_mm": [
+          33.2,
+          145.499
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 52
+      },
+      {
+        "object": "30_OLED_096in_Retainer",
+        "stl": "hardware/stl/30_OLED_096in_Retainer.stl",
+        "profile": "no_support",
+        "overrides": {
+          "enable_support": "0"
+        },
+        "print_orientation": "flat",
+        "size_mm": [
+          36.4,
+          28.4,
+          3.2
+        ],
+        "center_xy_mm": [
+          139.1,
+          145.499
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 2572
+      }
+    ]
+  },
+  {
+    "file": "SoleSense_05_Handle_Small_Parts_A1mini_PLA.3mf",
+    "plate": "05_Handle_Small_Parts",
+    "title": "Handle small parts 05, 12, 14, 20, 29 and plug carrier 60",
+    "objects": [
+      {
+        "object": "05_SD_Tray",
+        "stl": "hardware/stl/05_SD_Tray.stl",
+        "profile": "no_support",
+        "overrides": {
+          "enable_support": "0"
+        },
+        "print_orientation": "flat",
+        "size_mm": [
+          30.0,
+          26.0,
+          7.35
+        ],
+        "center_xy_mm": [
+          32.652,
+          80.601
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 3460
+      },
+      {
+        "object": "12_Button_Cap",
+        "stl": "hardware/stl/12_Button_Cap.stl",
+        "profile": "auto_support",
+        "overrides": {},
+        "print_orientation": "flat",
+        "size_mm": [
+          10.798,
+          10.799,
+          5.8
+        ],
+        "center_xy_mm": [
+          90.0,
+          107.0
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 836
+      },
+      {
+        "object": "14_Handle_Wire_Clamp",
+        "stl": "hardware/stl/14_Handle_Wire_Clamp.stl",
+        "profile": "auto_support",
+        "overrides": {},
+        "print_orientation": "flat",
+        "size_mm": [
+          6.0,
+          18.0,
+          3.65
+        ],
+        "center_xy_mm": [
+          159.348,
+          80.601
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 1504
+      },
+      {
+        "object": "20_Boost_Shelf",
+        "stl": "hardware/stl/20_Boost_Shelf.stl",
+        "profile": "no_support",
+        "overrides": {
+          "enable_support": "0"
+        },
+        "print_orientation": "flat",
+        "size_mm": [
+          42.0,
+          24.0,
+          2.8
+        ],
+        "center_xy_mm": [
+          76.652,
+          80.601
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 1636
+      },
+      {
+        "object": "29_Button_Platform",
+        "stl": "hardware/stl/29_Button_Platform.stl",
+        "profile": "auto_support",
+        "overrides": {},
+        "print_orientation": "flat",
+        "size_mm": [
+          13.1,
+          22.0,
+          1.8
+        ],
+        "center_xy_mm": [
+          112.202,
+          80.601
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 860
+      },
+      {
+        "object": "60_Plug_Carrier",
+        "stl": "hardware/stl/60_Plug_Carrier.stl",
+        "profile": "solid_no_support",
+        "overrides": {
+          "sparse_infill_density": "100%",
+          "enable_support": "0"
+        },
+        "print_orientation": "axial_rev",
+        "size_mm": [
+          21.595,
+          21.598,
+          10.35
+        ],
+        "center_xy_mm": [
+          137.55,
+          80.601
+        ],
+        "stl_lowest_z_mm": 0.0,
+        "triangles": 1258
+      }
+    ]
+  }
+]

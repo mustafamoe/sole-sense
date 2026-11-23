@@ -22,8 +22,8 @@ for c in timeline:
   for f in range(motion):
    im=base.copy();raw=Image.open(A/'motion24'/c['view']/f'{f:04}.png');picture=Image.new('RGB',(1400,1000),BG);picture.paste(raw,(0,0),raw);paste_fit(im,picture,(36,206,1168,760));p.stdin.write(im.tobytes())
   final=frame(c,phase='end').tobytes()
-  if c['view']=='sensor':
-   close=base.copy();pic=Image.new('RGB',(1400,1000),BG);raw=Image.open(A/'sensor_close_end.png');pic.paste(raw,(0,0),raw);dd=ImageDraw.Draw(pic);dd.text((45,35),'ORIENTATION DETAIL / HOUSING OMITTED',font=font(27,True),fill=TEAL);dd.text((45,936),'49E flat face toward the magnet stack, 5 mm apart.',font=font(28,True),fill=INK);paste_fit(close,pic,(36,206,1168,760));cb=close.tobytes()
+  if c['view']=='layin':
+   close=base.copy();pic=Image.new('RGB',(1400,1000),BG);raw=Image.open(A/'sensor_close_end.png');pic.paste(raw,(0,0),raw);dd=ImageDraw.Draw(pic);dd.text((45,35),'SENSOR GAP / PRINTED PARTS OMITTED',font=font(27,True),fill=TEAL);dd.text((45,936),'49E flat face toward the magnet stack, 5 mm apart at rest.',font=font(28,True),fill=INK);paste_fit(close,pic,(36,206,1168,760));cb=close.tobytes()
    for _ in range(6*fps):p.stdin.write(cb)
    end-=6*fps
   assert end>0,c['id']

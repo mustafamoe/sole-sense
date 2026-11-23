@@ -1,0 +1,926 @@
+[
+  {
+    "object": "66_Spiral_Diaphragm_A",
+    "arm_layers": [
+      {
+        "layer": 1,
+        "z_mm": 0.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9893,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9904,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9929,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 2,
+        "z_mm": 0.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9912,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9913,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9912,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 3,
+        "z_mm": 0.6,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9918,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9917,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9916,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "z_mm": 0.8,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.993,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9929,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9933,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      }
+    ],
+    "rim_hub_layers": [
+      {
+        "layer": 5,
+        "z_mm": 1.0,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9978,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 6,
+        "z_mm": 1.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.998,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 7,
+        "z_mm": 1.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9979,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 8,
+        "z_mm": 1.6,
+        "features": [
+          "Gap infill",
+          "Outer wall",
+          "Top surface"
+        ],
+        "rim_hub_covered": 0.9947,
+        "extrusion_over_arms_mm2": 0.0
+      }
+    ],
+    "arms_found": 3,
+    "arm_top_mm": 0.8,
+    "top_mm": 1.6,
+    "first_layer_outside_footprint_mm2": 0.0,
+    "brim_or_support_features": [],
+    "pass": true
+  },
+  {
+    "object": "67_Spiral_Diaphragm_B",
+    "arm_layers": [
+      {
+        "layer": 1,
+        "z_mm": 0.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9889,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9905,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9929,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 2,
+        "z_mm": 0.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9911,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9916,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9912,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 3,
+        "z_mm": 0.6,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9916,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9919,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9918,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "z_mm": 0.8,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9929,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.993,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9936,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      }
+    ],
+    "rim_hub_layers": [
+      {
+        "layer": 5,
+        "z_mm": 1.0,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9978,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 6,
+        "z_mm": 1.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.998,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 7,
+        "z_mm": 1.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9979,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 8,
+        "z_mm": 1.6,
+        "features": [
+          "Gap infill",
+          "Outer wall",
+          "Top surface"
+        ],
+        "rim_hub_covered": 0.9947,
+        "extrusion_over_arms_mm2": 0.0
+      }
+    ],
+    "arms_found": 3,
+    "arm_top_mm": 0.8,
+    "top_mm": 1.6,
+    "first_layer_outside_footprint_mm2": 0.0,
+    "brim_or_support_features": [],
+    "pass": true
+  },
+  {
+    "object": "72_Spiral_Diaphragm_080 (1 of 2)",
+    "arm_layers": [
+      {
+        "layer": 1,
+        "z_mm": 0.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9896,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9904,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9893,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 2,
+        "z_mm": 0.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9874,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9883,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9874,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 3,
+        "z_mm": 0.6,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9879,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9872,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9878,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "z_mm": 0.8,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9886,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9906,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9881,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      }
+    ],
+    "rim_hub_layers": [
+      {
+        "layer": 5,
+        "z_mm": 1.0,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9976,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 6,
+        "z_mm": 1.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9963,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 7,
+        "z_mm": 1.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9975,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 8,
+        "z_mm": 1.6,
+        "features": [
+          "Gap infill",
+          "Outer wall",
+          "Top surface"
+        ],
+        "rim_hub_covered": 0.9945,
+        "extrusion_over_arms_mm2": 0.0
+      }
+    ],
+    "arms_found": 3,
+    "arm_top_mm": 0.8,
+    "top_mm": 1.6,
+    "first_layer_outside_footprint_mm2": 0.0,
+    "brim_or_support_features": [],
+    "pass": true
+  },
+  {
+    "object": "72_Spiral_Diaphragm_080 (2 of 2)",
+    "arm_layers": [
+      {
+        "layer": 1,
+        "z_mm": 0.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9898,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9903,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9892,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 2,
+        "z_mm": 0.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9874,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9883,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9874,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 3,
+        "z_mm": 0.6,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.988,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9872,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9877,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "z_mm": 0.8,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9887,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9905,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.988,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      }
+    ],
+    "rim_hub_layers": [
+      {
+        "layer": 5,
+        "z_mm": 1.0,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9977,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 6,
+        "z_mm": 1.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9963,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 7,
+        "z_mm": 1.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9975,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 8,
+        "z_mm": 1.6,
+        "features": [
+          "Gap infill",
+          "Outer wall",
+          "Top surface"
+        ],
+        "rim_hub_covered": 0.9945,
+        "extrusion_over_arms_mm2": 0.0
+      }
+    ],
+    "arms_found": 3,
+    "arm_top_mm": 0.8,
+    "top_mm": 1.6,
+    "first_layer_outside_footprint_mm2": 0.0,
+    "brim_or_support_features": [],
+    "pass": true
+  },
+  {
+    "object": "73_Spiral_Diaphragm_120 (1 of 2)",
+    "arm_layers": [
+      {
+        "layer": 1,
+        "z_mm": 0.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9941,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.995,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9945,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 2,
+        "z_mm": 0.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9944,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9937,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9933,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 3,
+        "z_mm": 0.6,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9929,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9933,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9927,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "z_mm": 0.8,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9944,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9948,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9941,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      }
+    ],
+    "rim_hub_layers": [
+      {
+        "layer": 5,
+        "z_mm": 1.0,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.998,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 6,
+        "z_mm": 1.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9979,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 7,
+        "z_mm": 1.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9978,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 8,
+        "z_mm": 1.6,
+        "features": [
+          "Gap infill",
+          "Outer wall",
+          "Top surface"
+        ],
+        "rim_hub_covered": 0.9944,
+        "extrusion_over_arms_mm2": 0.0
+      }
+    ],
+    "arms_found": 3,
+    "arm_top_mm": 0.8,
+    "top_mm": 1.6,
+    "first_layer_outside_footprint_mm2": 0.0,
+    "brim_or_support_features": [],
+    "pass": true
+  },
+  {
+    "object": "73_Spiral_Diaphragm_120 (2 of 2)",
+    "arm_layers": [
+      {
+        "layer": 1,
+        "z_mm": 0.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9937,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9951,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9944,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 2,
+        "z_mm": 0.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9942,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9938,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9935,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 3,
+        "z_mm": 0.6,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.9929,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9935,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9927,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      },
+      {
+        "layer": 4,
+        "z_mm": 0.8,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "arms": [
+          {
+            "covered": 0.994,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9949,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          },
+          {
+            "covered": 0.9942,
+            "largest_connected_share": 1.0,
+            "hub_to_rim_continuous": true
+          }
+        ]
+      }
+    ],
+    "rim_hub_layers": [
+      {
+        "layer": 5,
+        "z_mm": 1.0,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.998,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 6,
+        "z_mm": 1.2,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.998,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 7,
+        "z_mm": 1.4,
+        "features": [
+          "Inner wall",
+          "Outer wall"
+        ],
+        "rim_hub_covered": 0.9978,
+        "extrusion_over_arms_mm2": 0.0
+      },
+      {
+        "layer": 8,
+        "z_mm": 1.6,
+        "features": [
+          "Gap infill",
+          "Outer wall",
+          "Top surface"
+        ],
+        "rim_hub_covered": 0.9945,
+        "extrusion_over_arms_mm2": 0.0
+      }
+    ],
+    "arms_found": 3,
+    "arm_top_mm": 0.8,
+    "top_mm": 1.6,
+    "first_layer_outside_footprint_mm2": 0.0,
+    "brim_or_support_features": [],
+    "pass": true
+  }
+]
