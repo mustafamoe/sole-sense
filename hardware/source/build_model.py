@@ -1,20 +1,23 @@
-"""SoleSense: magnetic printed-flexure head, first physical prototype.
+"""SoleSense: slim pen-style heads on a push-and-twist joint with a built-in 4-pin plug. First physical prototype.
 Millimetres; FreeCAD 1.1 bundled Python. No physical qualification implied.
+Head, nose and plug geometry lives in head_geometry.py; this script registers, checks and exports every part.
 """
 import sys, json, math
 from pathlib import Path
 sys.path.append('/Applications/FreeCAD.app/Contents/Resources/lib')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import FreeCAD as App, Part, MeshPart
-from flexure_geometry import cassette, FIXED_HOLES, MOVING_HOLES
+import head_geometry as H
+from head_geometry import J, PLUG_Z, X_RIB, X_EXT
 V=App.Vector
 OUT=Path(__file__).resolve().parents[1]; ROOT=OUT.parents[1]
 OLD=OUT/'source/retained'
 for folder in ['cad','stl','reference','previews','validation','docs','print_first']:
     (OUT/folder).mkdir(exist_ok=True)
-doc=App.newDocument('SoleSense_Magnetic_Prototype')
+doc=App.newDocument('SoleSense_Slim_Prototype')
 items={}; groups={}
 WHITE=[.74,.81,.80]; TEAL=[.025,.32,.34]; BLUE=[.055,.39,.66]
-BRONZE=[.64,.38,.12]; GOLD=[.87,.61,.20]; RED=[.75,.09,.06]; DARK=[.045,.065,.08]; GREEN=[.03,.24,.17]
+BRONZE=[.64,.38,.12]; GOLD=[.87,.61,.20]; RED=[.75,.09,.06]; DARK=[.045,.065,.08]; GREEN=[.03,.24,.17]; YELLOW=[.90,.72,.08]
 P=json.loads((OUT/'source/purchased_parts.json').read_text())
 def box(x,y,z,dx,dy,dz):return Part.makeBox(dx,dy,dz,V(x,y,z))
 def cyl(r,l,x,y=0,z=0,axis=V(1,0,0)):return Part.makeCylinder(r,l,V(x,y,z),axis)
@@ -25,44 +28,14 @@ def fuse(*shapes):
 def cut(s,*tools):
     for t in tools:s=s.cut(t)
     return s.removeSplitter()
-def ring(ro,ri,x,l):return cut(cyl(ro,l,x),cyl(ri,l+2,x-1))
-def sector(ri,ro,x,l,a,b):
-    aa=[math.radians(a+(b-a)*i/80) for i in range(81)]
-    pts=[V(x,ro*math.cos(t),ro*math.sin(t)) for t in aa]
-    pts += [V(x,ri*math.cos(t),ri*math.sin(t)) for t in reversed(aa)]
-    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(l,0,0))
-def hexx(x,y,z,af,length):
-    r=af/math.sqrt(3)
-    pts=[V(x,y+r*math.cos(math.radians(30+60*i)),z+r*math.sin(math.radians(30+60*i))) for i in range(6)]
-    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(length,0,0))
 def hexz(x,y,z,af,length):
     r=af/math.sqrt(3)
     pts=[V(x+r*math.cos(math.radians(30+60*i)),y+r*math.sin(math.radians(30+60*i)),z) for i in range(6)]
     return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,0,length))
-def slotz(x1,x2,y,z,r,h):return fuse(cyl(r,h,x1,y,z,V(0,0,1)),cyl(r,h,x2,y,z,V(0,0,1)),box(x1,y-r,z,x2-x1,2*r,h))
-STAGE_OFFSET=7.0
-LID_POSTS=[(178,-21),(180,21),(235.5,-15.8),(235.5,15.8)]
-def stage(s):
-    s=s.copy();s.translate(V(0,STAGE_OFFSET,0));return s
-def bezier(points):
-    c=Part.BezierCurve();c.setPoles(points);return c.toShape()
-def outline(z,h,inner=False):
-    # Tangent curves pull the wide spring enclosure into a narrow centered nose.
-    p=lambda x,y:V(x,y,z)
-    back,half,control1,front,control_y,nose=(169,25,230,238,21,11) if inner else (165,28,231,241,24,14)
-    edges=[Part.makeLine(p(back,-half),p(220,-half)),bezier([p(220,-half),p(control1,-half),p(front,-control_y),p(front,-nose)]),Part.makeLine(p(front,-nose),p(front,nose)),bezier([p(front,nose),p(front,control_y),p(control1,half),p(220,half)]),Part.makeLine(p(220,half),p(back,half)),Part.makeLine(p(back,half),p(back,-half))]
-    return Part.Face(Part.Wire(edges)).extrude(V(0,0,h))
-
-def adaptor_profile(x,half=28,bottom=-19,top=25,r=7):
-    # Matching eight-edge profiles avoid a seam mismatch when lofting.
-    p=lambda y,z:V(x,y,z)
-    k=r/math.sqrt(2);a=half-r;hi=top-r;lo=bottom+r
-    edges=[Part.makeLine(p(-a,top),p(a,top)),Part.Arc(p(a,top),p(a+k,hi+k),p(half,hi)).toShape(),Part.makeLine(p(half,hi),p(half,lo)),Part.Arc(p(half,lo),p(a+k,lo-k),p(a,bottom)).toShape(),Part.makeLine(p(a,bottom),p(-a,bottom)),Part.Arc(p(-a,bottom),p(-a-k,lo-k),p(-half,lo)).toShape(),Part.makeLine(p(-half,lo),p(-half,hi)),Part.Arc(p(-half,hi),p(-a-k,hi+k),p(-a,top)).toShape()]
-    return Part.Wire(edges)
-
-def capsule(x1,x2,y,r,z,h):
-    return fuse(box(x1,y-r,z,x2-x1,2*r,h),cyl(r,h,x1,y,z,V(0,0,1)),cyl(r,h,x2,y,z,V(0,0,1)))
+# Print orientations: flat = as modelled; flip = turned over (split face down); axial = front (+X) end down; axial_rev = rear end down.
+ORIENT={'flat':None,'flip':(V(1,0,0),180),'axial':(V(0,1,0),90),'axial_rev':(V(0,1,0),-90)}
 def add(n,s,g,color=WHITE,kind='print',note='',orient='flat',moving=False,qty=1):
+    assert orient in ORIENT,orient
     if g not in groups:groups[g]=doc.addObject('App::DocumentObjectGroup',g)
     o=doc.addObject('PartDesign::Feature','P_'+n);o.Label=n.replace('_',' ');o.Shape=s
     o.addProperty('App::PropertyString','DesignNotes');o.DesignNotes=note
@@ -71,22 +44,20 @@ def add(n,s,g,color=WHITE,kind='print',note='',orient='flat',moving=False,qty=1)
     groups[g].addObject(o)
     items[n]=dict(shape=s,object=o,group=g,color=color,kind=kind,note=note,orient=orient,moving=moving,qty=qty)
     return s
-def oldstep(n):return Part.read(str(OLD/'cad'/f'{n}.step'))
 oldmanifest=json.loads((OLD/'source/assembly_manifest.json').read_text())
 old=App.openDocument(str(OLD/'cad/Retained_Geometry.FCStd'))
-# Retained solids are reused as-is, except those refitted to the purchased electronics below.
+# Retained handle solids are reused as-is, except those refitted to the purchased electronics below.
+# The collar, its slider, the old joint coupons, the old vibration head and the unfinished spring-contact parts are not carried over.
 REFIT={'01_Handle_Lower','02_Handle_Upper','03_Controller_Tray','05_SD_Tray','20_Boost_Shelf','30_OLED_13in_Retainer','31_Battery_Protection_Tray'}
 REPLACED_REFS={'REF_OLED_Adafruit938_35p6x33x6p2','REF_Controller_52x28x12','REF_TP4056_28x17x5','REF_MicroSD_24x25x5','REF_Pololu_U3V40F5','REF_1S_Protection_16x12x5','REF_CoinMotor_10x2p7'}
+DROPPED={'32_Collar_Safety_Slider','06_Fixed_Contact_Carrier'}
 retained={}
 for d in oldmanifest:
-    if d['group'] not in ['Handle','Interface','Vibration_head','Fit_coupons']:continue
+    if d['group']!='Handle' or d['name'] in DROPPED or d['name'].startswith('REF_Handle_Pad_'):continue
     o=old.getObject('P_'+d['name'])
     if o is None or d['name'] in REPLACED_REFS:continue
     if d['name'] in REFIT:retained[d['name']]=o.Shape.copy();continue
-    g=d['group']
-    # Retained contact hardware is not passed off as selected or finished hardware.
-    if 'Contact_Carrier' in d['name'] or 'Fixed_Contact' in d['name'] or '_Pad_' in d['name'] or '_Spring_Pin_' in d['name']:g='Legacy_contact_concept'
-    add(d['name'],o.Shape.copy(),g,d['color'],'reference' if g=='Legacy_contact_concept' else d['kind'],d['description'],orient='axial' if d['group'] in ['Interface','Vibration_head','Fit_coupons'] else 'flat')
+    add(d['name'],o.Shape.copy(),'Handle',d['color'],d['kind'],d['description'])
 App.closeDocument(old.Name);App.setActiveDocument(doc.Name)
 
 # Handle refitted to the purchased electronics in purchased_parts.json.
@@ -150,193 +121,146 @@ low=cut(low,box(98.1,-28,-11.3,12.8,6,7.0))
 # Kit screws throughout: wire-clamp insert bores become M2 pilots; button and slider pilots run deeper.
 for y in [-16,-4]:low=cut(fuse(low,cyl(1.7,4.2,117,y,-7.35,Z).common(box(110,-30,-12,15,40,8.85))),cyl(.8,5,117,y,-7.6,Z))
 for y in [-6.5,6.5]:low=cut(low,cyl(.85,7.2,81.5,y,5.0,Z))
-up=cut(up,cyl(.85,9,129.5,0,21.0,Z))
 add('REF_TP4056_USB_C_Protected',fuse(box(95.75,-23.5,-11.0,kx,ky,kt),box(96.5,-19.5,-11.0+kt,kx-1.5,ky-4.5,1.5),box(100.0,-24.1,-11.0+kt,9.0,7.4,3.2)),'Handle',GREEN,'reference',chg['part']+'. Its DW01 protection replaces the separate protection board.')
-add('01_Handle_Lower',low,'Handle',WHITE,note='Battery saddles, board supports and six M3 heat-set insert seats. Enlarged USB-C opening for the TP4056 charger in the side pod.')
-add('02_Handle_Upper',up,'Handle',WHITE,note='0.96 in display pod with two retainer bosses, button opening, heel USB-C opening for programming the ESP32, six recessed M3 screw channels.')
-add('REF_Head_Harness_Dupont_1x4',box(127,-5.1,-1.3,28,10.2,2.6),'Handle',DARK,'reference','Mated 1 x 4 Dupont pair through the joint bore: 3V3, GND, HALL_OUT, MOTOR_GATE. Unplug before withdrawing a head; keep a 60 mm service loop behind the wire clamp.')
-mot=P['motor']
-add('REF_CoinMotor_10x2_Fafeicy',cyl(mot['diameter_mm']/2,mot['thickness_mm'],171.35-mot['thickness_mm']),'Vibration_head',GOLD,'reference',mot['part']+'. Adhesive face against the pocket bottom; the space behind is lead clearance.')
 
-# Separate joint adaptor: preserves exact retained pilot/key/lugs, bolts to new chassis.
-rear=oldstep('07_Pressure_Head_Body').common(box(140,-40,-40,20.8,80,80))
-transition=Part.makeLoft([adaptor_profile(160.8,29.5,-29.5,29.5,28),adaptor_profile(165)],True,False)
-adapter=fuse(rear,transition)
-adapter=cut(adapter,cyl(20,6,160),box(164.0,-3.3,-16.3,1.1,20.6,3.6))
-for y in [-22.5,22.5]:
-    for z in [-12,12]:adapter=cut(adapter,cyl(1.7,12,156,y,z),cyl(3.2,2.1,160.7,y,z))
-add('41_R04_Joint_Adaptor',adapter,'Magnetic_head',WHITE,orient='axial',note='Retained mechanical twist-lock interface. Four M3 x 8 button-head bolts join the head chassis. Electrical contacts are a separate unfinished subsystem; use the cable port for initial bench testing.')
+# Slim nose replaces the 62 mm collar, its slider and the joint flare. It is split with the handle (0.15 mm each side of Z0).
+CUT_X=J['handle_cut_x']
+nose_up,nose_lo,nose_screws,nose_inserts=H.handle_nose_halves()
+keep=box(-10,-60,-60,CUT_X+10,120,120)
+low=fuse(low.common(keep),nose_lo)
+up=fuse(up.common(keep),nose_up)
+add('01_Handle_Lower',low,'Handle',WHITE,note='Battery saddles, board supports and six M3 heat-set insert seats (two in the nose). Enlarged USB-C opening for the TP4056 charger in the side pod. The tapered nose ends in the twist-lock socket; its lower half of the groove holds the plug carrier.')
+add('02_Handle_Upper',up,'Handle',WHITE,note='0.96 in display pod with two retainer bosses, button opening, heel USB-C opening for programming the ESP32, six recessed M3 screw channels (two in the nose). Upper half of the nose socket and the carrier groove.')
+for i,(s,ins) in enumerate(zip(nose_screws,nose_inserts),1):
+    add(f'REF_Nose_Screw_M3x16_{i}',s,'Fasteners',GOLD,'reference','M3 x 16 from the top into a heat-set insert; same screw and insert as the other four handle screws.')
+    add(f'REF_Nose_Insert_M3_{i}',ins,'Fasteners',BRONZE,'reference','M3 heat-set insert, 4 mm long, pressed into the lower nose seat.')
 
-# Sculpted 56 mm housing: soft lower edge, fine cover seam, tapered nose.
-outer=outline(-19,35)
-outer=outer.makeFillet(2,[e for e in outer.Edges if abs(e.BoundBox.ZMin+19)<1e-5 and abs(e.BoundBox.ZMax+19)<1e-5])
-outer=outer.makeChamfer(.5,[e for e in outer.Edges if abs(e.BoundBox.ZMin-16)<1e-5 and abs(e.BoundBox.ZMax-16)<1e-5])
-base=cut(outer,outline(-16,33,inner=True))
-base=cut(base,box(164,-5,-16,6,23,30),cyl(11.5,9,234),box(233,-7,7,10,14,20))
-for y in [-22.5,22.5]:
-    for z in [-12,12]:
-        base=cut(base,cyl(1.7,8,164,y,z),hexx(166.5,y,z,5.8,3.0))
-# Concealed cover screws insert from underneath; nuts are captured in the cover.
-for x,y in LID_POSTS:
-    base=fuse(base,cyl(4.4,32,x,y,-16,V(0,0,1)))
-    base=cut(base,cyl(1.7,38,x,y,-20,V(0,0,1)),cyl(3.2,3.1,x,y,-19.1,V(0,0,1)))
-# Two chassis pads support the fixed cassette rail. Nuts enter from below.
-for x,y in FIXED_HOLES:
-    base=fuse(base,box(x-3,y-3,-16,6,6,5))
-    base=cut(base,cyl(1.2,10,x,y,-20,V(0,0,1)),hexz(x,y,-19.1,4.5,4.8))
-# Lower half-ring travel stops permit vertical assembly of the moving carriage.
-backstop=stage(ring(18,13.8,219.5,3).common(box(218,-19,-16,5,38,11)))
-# Shoulder follows the stage; front aperture follows the centered nose.
-frontstop=cut(stage(cyl(18,3,228.1)),cyl(11.5,5,227.5)).common(box(227,-19,-16,6,45,11))
-base=fuse(base,backstop,frontstop)
-# M3 sensor adjustment fasteners, with nuts captured in the underside.
-for y in [0,14]:base=cut(base,cyl(1.7,5,170,y,-20,V(0,0,1)),hexz(170,y,-19.1,5.8,2.6))
-# Bench cable exit plus two tie holes in the stationary positive-Y wall.
-base=cut(base,box(176,24,-12,8,6,5))
-for x in [174.5,185.5]:base=cut(base,cyl(1.2,6,x,24,-9.5,V(0,1,0)))
-add('42_Magnetic_Chassis',base,'Magnetic_head',WHITE,note='Print open side upward. Includes 2.0 mm compression and 0.6 mm extension stops, printed-cassette pads, M3 nut pockets and cable exit. Clear holes and fit coupons first; no sliding bearing touches the carriage during measurement.')
+# Built-in plug, handle side: the female end of a 4-way Dupont jumper glued into a printed disc that turns 35 deg with the head.
+add('60_Plug_Carrier',H.plug_carrier(),'Handle',TEAL,orient='axial_rev',note=f'Glue the female 4-way Dupont housing into the slot, wire 1 (3V3) at the bottom (-Z, the lower handle half), flush with the sleeve end. Lay the disc in the lower nose groove before closing the handle. It turns 35 deg in the groove; a tab stops it at the entry angle ({H.carrier_rest_deg():.2f} deg) and 1.5 deg past the locked angle. Two posts ride in the head shroud slots so the plug turns with the head and the pins never twist in it. Print disc down, no support.')
+fem=H.female_plug(); F0=J['female_face_x']-J['female_len']
+add('REF_Female_Dupont_1x4',fem,'Hardware',DARK,'reference','Female end of a 4-way female-male Dupont jumper (2.54 mm pitch), cut about 60 mm behind the housing. The handle harness ends here. Measure your housing; it must slide into the carrier slot.')
+for i,(z,sig,col) in enumerate(zip(PLUG_Z,J['plug_signals'],[RED,DARK,YELLOW,BLUE]),1):
+    add(f'REF_Handle_Wire_{i}_{sig}',cyl(.45,F0-121.0,121.0,0,z),'Hardware',col,'reference',f'Jumper wire {i} ({sig}) leaving the female housing; route it to the controller with a 35 deg twist allowance. Only the stub inside the nose is modelled.')
 
-# Curved white hood; fasteners stay beneath its surface.
-lid=outline(16,9)
-top_edges=[e for e in lid.Edges if abs(e.BoundBox.ZMin-25)<1e-5 and abs(e.BoundBox.ZMax-25)<1e-5 and e.BoundBox.XMax>165.001]
-lid=lid.makeFillet(7,top_edges)
-lid=lid.makeChamfer(.5,[e for e in lid.Edges if abs(e.BoundBox.ZMin-16)<1e-5 and abs(e.BoundBox.ZMax-16)<1e-5])
-lid=cut(lid,box(232.5,-7,15.5,10,14,12))
-for x,y in LID_POSTS:lid=cut(lid,cyl(1.7,5,x,y,15.5,V(0,0,1)),hexz(x,y,15.9,5.8,2.9))
-lid=cut(lid,cyl(1.7,12,226,7,15.5,V(0,0,1)),hexz(226,7,15.9,5.8,2.6),cyl(6,4,226,7,24,V(0,0,1)))
-lid=cut(lid,capsule(190.5,209.5,0,4.5,23.7,3))
-add('43_Removable_Lid',lid,'Magnetic_head',WHITE,note='Curved white hood. Four M3 x 35 screws enter from underside; insert their nuts into underside cover pockets first. Service pin is M3 x 20 with its head seating at Z24; remove completely for measurement. Print crown upward with accessible support below.')
-accent=capsule(190.5,209.5,0,4.3,23.8,1.1)
-add('56_Teal_Spine_Inlay',accent,'Magnetic_head',TEAL,note='Optional decorative inlay, 1.1 mm thick. Bond into the shallow crown recess with a thin compatible adhesive film. No force-sensing function. Print flat in teal.')
-
-# Carriage: low mounting posts replace the tall metal-leaf clamp seats.
-car=fuse(cyl(2.8,43,189),cyl(15,3,224.5),box(178.8,-8,-5,7.2,16,10),box(185,-3.6,-8.6,6,8,11.6),box(212,-3.6,-8.6,6,8,11.6))
-for x,y in MOVING_HOLES:
-    local_y=y-STAGE_OFFSET
-    car=cut(car,cyl(1.2,14,x,local_y,-10,V(0,0,1)),hexz(x,local_y,-6.4,4.5,1.8),box(x-2.25,local_y,-6.4,4.5,4.1,1.8))
-# 6 x 3 magnet slip pocket, retained by separate screwed cap and a small adhesive bond.
-car=cut(car,cyl(3.2,3.5,178.7))
-for y in [-5.5,5.5]:
-    car=cut(car,cyl(1.2,13,178,y),hexx(184,y,0,4.5,2.1),box(184,min(y,8 if y>0 else -8),-2.25,2.1,2.5,4.5))
-car=fuse(stage(car),cyl(10.3,11.4,231))
-# Receiver uses the exact retained cartridge bore and track profile, translated +59 mm.
-car=cut(car,cyl(5.15,12,232))
-for a in [0,180]:car=cut(car,sector(5.1,7.5,237.6,2.9,a-7,a+37),sector(5.1,7.5,237.6,6,a+23,a+37))
-# Cartridge locking screw, plus separate blind service-pin hole behind the cartridge stem.
-car=fuse(car,box(237.5,-3.5,8,4.9,7,5.2))
-car=cut(car,cyl(1.2,12,240,0,3,V(0,0,1)),hexz(240,0,10.8,4.5,1.8),box(237.4,-2.25,10.8,3,4.5,1.8),cyl(1.8,24,226,7,-7,V(0,0,1)))
-add('44_Moving_Carriage',car,'Magnetic_head',BLUE,orient='axial',moving=True,note='Replaceable planar printed flexure, no rubbing guide. Two M2 x 8 underside screws attach the moving rail to the posts. Insert their nuts through side slots before assembly. Magnet pocket 6.4 x 3.4 mm; M2 retained cap. Retained bayonet plus added M2 lock screw. Large rear shoulder meets chassis overload stops. Service-pin bore is in the large travel-stop shoulder.')
-
-# Small disc magnets stack in a nose that sets the nominal sensor gap; a spigot fills the carriage pocket.
-mag=P['magnet'];MR=mag['diameter_mm']/2;ML=mag['thickness_mm']*mag['stack'];HALL_FACE=171.0;GAP=5.0;MAG_FACE=HALL_FACE+GAP
-magcap=fuse(box(177.4,-8,-5,1.4,16,10),cyl(max(MR+1.2,2.5),177.4-MAG_FACE,MAG_FACE),cyl(3.1,3.2,178.8))
-magcap=cut(magcap,cyl(MR+.15,ML+.25,MAG_FACE-.1))
-for y in [-5.5,5.5]:magcap=cut(magcap,cyl(1.2,3,177,y))
-add('46_Magnet_Retainer',stage(magcap),'Magnetic_head',BLUE,orient='axial',moving=True,note=f'Magnet holder: glue a stack of {mag["stack"]} Ø{mag["diameter_mm"]:g} x {mag["thickness_mm"]:g} mm discs flush with the nose, all poles the same way. The spigot fills the carriage pocket. Two M2 x 12 screws.')
-add('REF_Magnet_Stack',stage(cyl(MR,ML,MAG_FACE)),'Hardware',RED,'reference',f'{mag["stack"]} x Ø{mag["diameter_mm"]:g} x {mag["thickness_mm"]:g} mm axially magnetized discs ({mag["status"]}); pole faces normal to device axis. Fix orientation before calibration.',moving=True)
-
-# TO-92S holder: open top/front; retain package with a small adhesive fillet.
+# Pressure head: Hall sensor fixed in the shell, magnet on a carriage hung on two printed spiral diaphragms.
 hs=P['hall_sensor'];ht,hw,hh=hs['body_mm']
-sensorbase=box(165.2,-10,-16,10,20,3)
-# Raised bosses let M3 x 8 screws end flush with the chassis underside.
-for y in [-7,7]:sensorbase=fuse(sensorbase,slotz(169,171,y,-13,3.0,2))
-for y in [-7,7]:sensorbase=cut(sensorbase,slotz(169,171,y,-17,1.7,8))
-post=box(166.2,-4.1,-13,1.9,8.2,17)
-sides=fuse(box(168.1,-4.1,-4,3.3,1.8,8),box(168.1,2.3,-4,3.3,1.8,8),box(168.1,-4.1,-4.5,3.3,8.2,1.7))
-for y in [-1.27,0,1.27]:sides=cut(sides,cyl(.55,3,HALL_FACE-ht/2,y,-5,V(0,0,1)))
-sensorbase=fuse(sensorbase,post,sides)
-add('47_Adjustable_Hall_Mount',stage(sensorbase),'Magnetic_head',TEAL,note=f'49E TO-92S pocket: 4.6 mm width, 3.3 mm depth, open top. Branded flat face toward magnet at the pocket mouth. ±1 mm axial adjustment gives a {GAP-1:g}–{GAP+1:g} mm face-to-magnet gap. Two M3 x 8 screws; strain-relieve stationary wires.')
-add('REF_49E_Hall_TO92S',stage(box(HALL_FACE-ht,-hw/2,-hh/2,ht,hw,hh)),'Hardware',DARK,'reference',f'{hs["part"]}; pins VCC, GND, OUT. Flat face at X{HALL_FACE:g} toward magnet, nominal {GAP:g} mm gap.')
-for i,y in enumerate([-1.27,0,1.27],1):add(f'REF_Hall_Lead_{i}',stage(box(HALL_FACE-ht/2-.2,y-.2,-10.5,.4,.4,10.5-hh/2)),'Hardware',GOLD,'reference','Solder insulated leads before seating sensor; no wire crosses moving carriage.')
+mag=P['magnet'];MR=mag['diameter_mm']/2;ML=mag['thickness_mm']*mag['stack']
+HALL_FACE=J['hall_face_x'];GAP=J['gap'];X_MAG=HALL_FACE+GAP
+SPEC_NOTE='Experimental PLA bench spring; not calibrated or fatigue-qualified.'
+ph_up,ph_lo,ph_screws,ph_outer=H.ph_shell()
+SHELL_NOTE='Clamshell barrel split at the side seam (Z0). Captures the plug holder, Hall puck and both diaphragm rims in grooves. Screws from below: {}.'
+ph_list=', '.join(f'M2 x {s["length"]} at X{s["x"]:g}' for s in ph_screws[::2])
+add('61_Pressure_Shell_Upper',ph_up,'Pressure_head',WHITE,note=SHELL_NOTE.format(ph_list+' (pairs)')+' Print split face down; the spring chamber has a pointed roof so no support is needed inside.')
+add('62_Pressure_Shell_Lower',ph_lo,'Pressure_head',WHITE,orient='flip',note=SHELL_NOTE.format(ph_list+' (pairs)')+' Six screw pilots and recessed heads. Printed turned over, split face down.')
+add('63_Pressure_Plug_Holder',H.plug_holder(),'Pressure_head',TEAL,orient='axial',note='Holds a 4-pin male header, long pins pointing back into the shroud, pin 1 (3V3) at the bottom (-Z, lower shell side). Captured between the shroud lip and the step in front of it.')
+hb,pins=H.male_header(J['header_tail_ph']);hb=cut(hb,*pins)
+add('REF_PH_Male_Header_1x4',hb,'Hardware',DARK,'reference','2.54 mm 1 x 4 male header: the male end of a female-male Dupont jumper with its housing removed, or 4 pins cut from a header strip. Long side 6 mm toward the handle.')
+for i,(p,sig) in enumerate(zip(pins,J['plug_signals']),1):
+    add(f'REF_PH_Pin_{i}_{sig}',p,'Hardware',GOLD,'reference',f'Pin {i} ({sig}). Short end soldered in the pocket behind the Hall puck.')
+add('64_Hall_Puck',H.hall_puck(hs['body_mm']),'Pressure_head',TEAL,orient='axial_rev',note=f'49E pocket, branded face forward at X{HALL_FACE:g}, {GAP:g} mm from the magnet. Leads pass out the back to the solder pocket: VCC to pin 1, GND to pin 2, OUT to pin 3. Solder on the bench, then drop holder and puck into the lower shell together. A longer or shorter puck changes the gap.')
+add('REF_49E_Hall_TO92S',box(HALL_FACE-ht,-hw/2,-hh/2,ht,hw,hh),'Hardware',DARK,'reference',f'{hs["part"]}; pins VCC, GND, OUT. Flat face at X{HALL_FACE:g} toward the magnet, nominal {GAP:g} mm gap.')
+for i,y in enumerate([-1.27,0,1.27],1):
+    add(f'REF_Hall_Lead_{i}',cyl(.2,HALL_FACE-ht-144.9,144.9,y,0),'Hardware',GOLD,'reference','Sensor lead, trimmed and soldered to a header pin in the pocket behind the puck. No wire reaches the moving carriage.')
+add('65_Magnet_Cap',H.magnet_cap(MR,ML),'Pressure_head',BLUE,orient='axial',moving=True,note=f'Rear of the carriage. Glue {mag["stack"]} discs (Ø{mag["diameter_mm"]:g} x {mag["thickness_mm"]:g} mm, all poles the same way) flush with the rear face. Brass M2 nut pressed into the front hex pocket.')
+add('REF_Magnet_Stack',cyl(MR,ML,X_MAG),'Hardware',RED,'reference',f'{mag["stack"]} x Ø{mag["diameter_mm"]:g} x {mag["thickness_mm"]:g} mm axially magnetized discs ({mag["status"]}); pole faces normal to the device axis. Fix orientation before calibration.',moving=True)
+add('REF_Brass_Nut_M2',cut(H.hexx(4.0,159.95,161.45),H.cylx(.8,159,162)),'Fasteners',GOLD,'reference','Brass M2 hex nut (non-magnetic) in the magnet cap.',moving=True)
+FLEX_NOTE='Spiral diaphragm: three 240 deg arms, {w} mm wide, 0.8 mm thick (four 0.2 mm layers); rim and hub 1.6 mm. Print flat, arms on the bed, no support. '
+for n,tag,x0 in [('66','A',J['flex_x'][0]),('67','B',J['flex_x'][1])]:
+    add(f'{n}_Spiral_Diaphragm_{tag}',H.diaphragm(x0),'Flexures',TEAL,orient='axial_rev',note=FLEX_NOTE.format(w=f'{J["flex_w"]:.1f}')+f'Parts 66 and 67 are identical; either goes in either groove. {SPEC_NOTE}')
+for n,w in [('72',.8),('73',1.2)]:
+    add(f'{n}_Spiral_Diaphragm_{int(w*100):03d}',H.diaphragm(J['flex_x'][0],w=w),'Fit_coupons',TEAL,orient='axial_rev',qty=2,note=FLEX_NOTE.format(w=f'{w:.1f}')+f'Alternative pair: {"softer" if w<1 else "stiffer"} than the 1.0 mm baseline. Fit a matched pair only. Width is not a force rating. {SPEC_NOTE}')
+add('68_Carriage_Spacer',H.carriage_spacer(),'Pressure_head',BLUE,orient='axial',moving=True,note='Sets the 20 mm spacing between the diaphragms; its two 0.8 mm bosses centre both hubs.')
+add('69_Carriage_Front',H.carriage_front(),'Pressure_head',BLUE,orient='axial',moving=True,note=f'Stop collar, anti-rotation key and the moving tip with the cartridge socket. The collar works between a {J["stop_compression"]:g} mm compression stop and a {J["stop_extension"]:g} mm extension stop. The key rides in a slot so twisting the cartridge loads the shell, not the springs. Print tip down; the collar ledge is a 2.1 mm overhang.')
+add('REF_Brass_Screw_M2x30',fuse(cyl(1.0,30,159.7),cyl(1.9,1.3,189.7)),'Fasteners',GOLD,'reference','Brass M2 x 30 cheese/pan head (non-magnetic, it passes close to the magnet). Clamps magnet cap, diaphragm hubs, spacer and front as one stack. Snug only; do not crush the hubs.',moving=True)
+add('70_Filament_Cartridge',H.cartridge(),'Pressure_head',WHITE,orient='axial_rev',moving=True,note=f'Push in and twist 30 deg. Pot the filament in the 1.3 mm bore with {J["filament_free_length"]:g} mm free. Hold the blue tip while twisting.')
+add('REF_Nylon_Filament',cyl(J['filament_d']/2,205.7+J['filament_free_length']-203.0,203.0),'Hardware',GOLD,'reference',f'{J["filament_d"]:g} mm / {J["filament_free_length"]:g} mm free length is an uncalibrated layout reference. A monofilament that buckles below a target cannot apply that target force.',moving=True)
+add('71_Bench_Calibration_Tip',H.cartridge('pad'),'Accessories',BLUE,orient='axial',moving=True,note='Rigid flat pad on the cartridge bayonet, for pressing on a kitchen balance during calibration. NEVER a skin-testing substitute. Swap for the filament cartridge after calibrating.')
+for i,s in enumerate(ph_screws,1):
+    add(f'REF_PH_Shell_Screw_{i}_M2x{s["length"]}',s['shape'],'Fasteners',GOLD,'reference',f'M2 x {s["length"]} thread-forming (or machine screw into the printed pilot), from below. Head recessed 0.4 mm inside the barrel.')
 
-# Replaceable cartridge with blind radial lock pocket. Original flange/lugs retained.
-cart=oldstep('35_Replaceable_Filament_Cartridge');cart.translate(V(59,0,0))
-cart=cut(cart,cyl(1.4,3,240,0,3,V(0,0,1)))
-add('48_Locking_Filament_Cartridge',cart,'Magnetic_head',WHITE,orient='axial',moving=True,note='Retained quarter-turn geometry, plus radial M2 lock pocket; press flange against receiver face while clamping. Unrated nylon references only. Cartridge lock screw must be loosened before turning; install service pin first.')
-add('REF_Nylon_Unrated',cyl(.45,38,245.4),'Hardware',GOLD,'reference','0.9 mm diameter / 38 mm length is an uncalibrated layout reference. A monofilament that buckles below a target cannot apply that target force.',moving=True)
-benchprobe=fuse(cart,cyl(2,10,245.3),cyl(6,2,254.3))
-add('49_Bench_Calibration_Cartridge',benchprobe,'Accessories',BLUE,orient='axial',note='Rigid broad pad for pressing against a reference balance; NEVER a skin-testing substitute. Swap for filament cartridge after mechanical/sensor calibration; recalibrate assembled cartridge as needed.')
+# Vibration head on the same rear: shroud, lugs and plug. Coin motor in the dome; driver board behind it.
+mot=P['motor']
+vh_up,vh_lo,vh_screws,vh_outer=H.vh_shell()
+vh_list=', '.join(f'M2 x {s["length"]} at X{s["x"]:g}' for s in vh_screws[::2])
+add('74_Vibration_Shell_Upper',vh_up,'Vibration_head',WHITE,note=f'Same rear shroud, lugs and plug holder groove as the pressure head. Screws from below: {vh_list} (pairs). Print split face down.')
+add('75_Vibration_Shell_Lower',vh_lo,'Vibration_head',WHITE,orient='flip',note=f'Lower half; screw pilots and recessed heads. Printed turned over, split face down.')
+add('76_Vibration_Plug_Holder',H.plug_holder(),'Vibration_head',TEAL,orient='axial',note='Same part as 63, for the vibration head. Holds its male header.')
+vhb,vpins=H.male_header(J['header_tail_vh']);vhb=cut(vhb,*vpins)
+add('REF_VH_Male_Header_1x4',vhb,'Hardware',DARK,'reference','Second 4-pin male header. Pin 1 3V3 to motor + and driver; pin 2 GND; pin 3 SIG through 10 k to GND (head ID); pin 4 DRV to the MOSFET gate.')
+for i,(p,sig) in enumerate(zip(vpins,J['plug_signals']),1):
+    add(f'REF_VH_Pin_{i}_{sig}',p,'Hardware',GOLD,'reference',f'Pin {i} ({sig}). Short end wired to the driver board.')
+dome,pocket_end=H.vh_dome(mot['diameter_mm'],mot['thickness_mm'])
+add('77_Vibration_Dome_Cap',dome,'Vibration_head',TEAL,orient='axial_rev',note='Dome cap. Its rib sits in the front groove of the shell and is captured when the halves close. Coin motor glued to the inside of the dome face. Print spigot down, no support.')
+add('REF_CoinMotor_10x2_Fafeicy',cyl(mot['diameter_mm']/2,mot['thickness_mm'],pocket_end-mot['thickness_mm']),'Vibration_head',GOLD,'reference',mot['part']+'. Adhesive face against the dome face; leads back to the driver board.')
+bx0,bx1,bw_,bt_=J['driver_board']
+add('REF_Vibration_Driver_20x10',fuse(box(bx0,-bw_/2,-bt_/2,bx1-bx0,bw_,bt_),box(bx0+1.2,-4.5,bt_/2,bx1-bx0-2.4,9,4.0)),'Vibration_head',GREEN,'reference','20 x 10 mm perfboard: AO3400A MOSFET, flyback diode, gate resistor and 100 k pull-down, 10 k ID resistor. Parts on one side, 4 mm max.')
+for i,s in enumerate(vh_screws,1):
+    add(f'REF_VH_Shell_Screw_{i}_M2x{s["length"]}',s['shape'],'Fasteners',GOLD,'reference',f'M2 x {s["length"]} from below; head recessed.')
 
-# Hardware envelopes make screw lengths and assembly access inspectable.
-def screwx(name,xhead,y,z,length,diam=2,moving=False):
-    s=fuse(cyl(diam/2,length,xhead-length,y,z),cyl(1.9 if diam==2 else 2.75,2 if diam==2 else 3,xhead,y,z))
-    return add(name,s,'Fasteners',GOLD,'reference',f'M{diam} x {length} socket cap screw envelope; threads not modeled.',moving=moving)
-def nutx(name,x,y,z,af=4.0,h=1.6,moving=False):
-    return add(name,cut(hexx(x,y,z,af,h),cyl(.85 if af<5 else 1.3,h+2,x-1,y,z)),'Fasteners',GOLD,'reference','Standard hex nut envelope; pocket includes clearance.',moving=moving)
-for i,y in enumerate([1.5,12.5],1):
-    # Heads face the sensor (-X), shafts extend toward the carriage.
-    s=fuse(cyl(1,12,177.4,y),cyl(1.9,2,175.4,y))
-    add(f'REF_Magnet_Screw_{i}',s,'Fasteners',GOLD,'reference','M2 x 12; tighten holder before inserting carriage into chassis.',moving=True)
-    nutx(f'REF_Magnet_Nut_{i}',184.2,y,0,moving=True)
-for i,y in enumerate([-22.5,22.5],1):
-    for j,z in enumerate([-12,12],1):
-        add(f'REF_Adaptor_Screw_{i}_{j}',fuse(cyl(1.5,8,162.8,y,z),cyl(2.85,1.65,161.15,y,z)),'Fasteners',GOLD,'reference','M3 x 8 button head, inserted from rear into 2 mm counterbore; socket-cap heads do not fit.')
-        nutx(f'REF_Adaptor_Nut_{i}_{j}',166.6,y,z,5.5,2.4)
-def screwz(name,x,y,underhead,length,diam=3,group='Fasteners',moving=False):
-    return add(name,fuse(cyl(diam/2,length,x,y,underhead-length,V(0,0,1)),cyl(2.75 if diam==3 else 1.9,3 if diam==3 else 2,x,y,underhead,V(0,0,1))),group,GOLD,'reference',f'M{diam} x {length} screw envelope.',moving=moving)
-for i,(x,y) in enumerate(FIXED_HOLES,1):
-    screwz(f'REF_Flexure_Fixed_Screw_{i}',x,y,-8.6,8,2)
-    add(f'REF_Flexure_Fixed_Nut_{i}',cut(hexz(x,y,-16.1,4.,1.6),cyl(.85,4,x,y,-17,V(0,0,1))),'Fasteners',GOLD,'reference','M2 nut in chassis underside pocket; retain with a small adhesive tack.')
-for i,(x,y) in enumerate(MOVING_HOLES,1):
-    add(f'REF_Flexure_Moving_Screw_{i}',fuse(cyl(1,8,x,y,-11,V(0,0,1)),cyl(1.9,2,x,y,-13,V(0,0,1))),'Fasteners',GOLD,'reference','M2 x 8 inserted upward through cassette before placing carriage in housing.',moving=True)
-    add(f'REF_Flexure_Moving_Nut_{i}',cut(hexz(x,y,-6.2,4.,1.6),cyl(.85,4,x,y,-7,V(0,0,1))),'Fasteners',GOLD,'reference','M2 nut in carriage side-loading pocket.',moving=True)
-for index,(x,y) in enumerate(LID_POSTS):
-    i,j=index//2+1,index%2+1
-    add(f'REF_Lid_Screw_{i}_{j}',fuse(cyl(1.5,35,x,y,-16,V(0,0,1)),cyl(2.75,3,x,y,-19,V(0,0,1))),'Fasteners',GOLD,'reference','M3 x 35 socket cap screw, inserted from underside; head recessed into chassis.')
-    add(f'REF_Lid_Nut_{i}_{j}',cut(hexz(x,y,16.2,5.5,2.4),cyl(1.3,4,x,y,15.5,V(0,0,1))),'Fasteners',GOLD,'reference','M3 nut in cover underside; retain during assembly with a tiny adhesive tack if needed.')
-for i,y in enumerate([0,14],1):screwz(f'REF_Sensor_Adjust_Screw_{i}',170,y,-11,8)
-screwz('REF_Cartridge_Lock_M2x12',240,0,15.0,12,2,moving=True)
-screwz('REF_Service_Pin_M3x20',226,7,24.0,20,3,group='Service_lock')
-knob=cut(cyl(5.5,6,226,7,24.1,V(0,0,1)),cyl(2.9,3.2,226,7,24.0,V(0,0,1)),cyl(1.7,8,226,7,24,V(0,0,1)))
-add('50_Service_Lock_Knob',knob,'Service_lock',RED,note='Bond over the M3 x 20 screw head. REMOVE ENTIRE SCREW for measurement. Pin is only for cartridge changes and cassette assembly; not a travel-adjustment screw.')
-cknob=cut(cyl(4.5,4,240,0,15.1,V(0,0,1)),cyl(2.05,2.2,240,0,15.0,V(0,0,1)),cyl(1.2,6,240,0,14.8,V(0,0,1)))
-add('51_Cartridge_Lock_Knob',cknob,'Magnetic_head',TEAL,moving=True,note='Bond over M2 x 12 head. Back out at least 3 mm before rotating cartridge; use service lock while doing so.')
-
-add('57_Printed_Flexure_080',cassette(.8),'Flexures',TEAL,note='Baseline replaceable cassette: 0.8 mm beams, 24 mm root-line span, 2.4 mm height, 0.6 mm root fillets. Print flat, no support. Four M2 x 8 screws. Experimental PLA bench spring; not calibrated or fatigue-qualified.')
-for number,width in [(58,1.0),(59,1.2)]:
-    add(f'{number}_Flexure_Alternative_{int(width*100):03d}',cassette(width),'Fit_coupons',TEAL,note=f'Alternative complete cassette with {width:.1f} mm beams. Install ONE cassette only. Print and compare stiffness/drift; width is not a force rating. Flat print, no support.')
-
-# Print-first tolerance coupon, matching magnet pocket, TO92 pocket, holes and nuts.
-coupon=box(0,0,0,65,28,5)
-for i,diam in enumerate([2.2,2.4,3.2,3.4]):coupon=cut(coupon,cyl(diam/2,7,6+8*i,7,-1,V(0,0,1)))
-coupon=cut(coupon,cyl(MR+.15,ML+.25,42,8,5-(ML+.25),V(0,0,1)),box(52,4,1.5,4.6,3.3,5),hexz(8,20,2.6,4.5,3),hexz(20,20,2.4,5.8,3))
-add('52_Hardware_Fit_Coupon',coupon,'Fit_coupons',TEAL,note='Left to right holes 2.2 / 2.4 / 3.2 / 3.4 mm; magnet-stack pocket matching part 46; 4.6 x 3.3 TO92 pocket. Hex pockets AF4.5 / AF5.8. Print before full head.')
-# Detached exact receiver coupon and matching cartridge, for low-cost bayonet trials.
-receiver=car.common(box(234.7,-15,-15,8,30,30))
-add('53_Cartridge_Receiver_Coupon',receiver,'Fit_coupons',BLUE,orient='axial',note='Exact front of carriage 44 including lock pocket and retained bayonet track. Test with part 48 before full carriage.')
-bridge=outline(16,3).common(box(222,-21,16,18.8,42,3))
-bridge=fuse(bridge,cyl(6,5,226,7,19,V(0,0,1)))
-for y in [-15.8,15.8]:bridge=cut(bridge,cyl(1.7,5,235.5,y,15.5,V(0,0,1)),hexz(235.5,y,15.9,5.8,2.9))
-bridge=cut(bridge,cyl(1.7,10,226,7,15.5,V(0,0,1)),hexz(226,7,15.9,5.8,2.6))
-bridge=cut(bridge,cyl(3.5,16,222.5,-21.6,15,V(0,0,1)))
-add('55_Spring_Assembly_Bridge',bridge,'Accessories',RED,note='Temporary open assembly fixture: replaces lid using the two front M3 x 35 underside screws and two M3 nuts in its underside pockets, holds the M3 x 20 service pin while leaving both fixed cassette screws accessible. Three extra M3 nuts. Remove bridge before fitting lid; never leave it inside the head.')
+# Print-first coupons: hardware fits, then the joint itself.
+coupon=box(0,0,0,72,28,5)
+for i,(d,depth) in enumerate([(1.6,6),(2.2,6),(3.4,6),(4.1,4.2)]):coupon=cut(coupon,cyl(d/2,depth+1,6+8*i,7,5-depth,V(0,0,1)))
+coupon=cut(coupon,cyl(MR+.075,ML+.2,40,7,5-(ML+.2),V(0,0,1)),box(46,5,5-(ht+.1),hw+.1,hh+.1,ht+.2),hexz(58,7,5-1.7,4.2,1.8),
+           box(64-(2.54+.1)/2,14-(10.16+.1)/2,-1,2.54+.1,10.16+.1,7),box(6-(2.54+.12)/2,21-(10.16+.12)/2,-1,10.16+.12,2.54+.12,7))
+add('52_Hardware_Fit_Coupon',coupon,'Fit_coupons',TEAL,note='Holes left to right: 1.6 mm M2 pilot, 2.2 mm M2 clearance, 3.4 mm M3 clearance, 4.1 mm M3 insert seat. Then the magnet-stack pocket (part 65), the 49E pocket (part 64), the brass-nut hex (part 65), the male-header slot (parts 63/76, upright) and the female-housing slot (part 60, lying). Print before anything else.')
+sock=H.handle_nose().common(H.box(134.0,-30,-30,150.5,30,30))
+add('53_Joint_Socket_Coupon',sock,'Fit_coupons',TEAL,orient='axial',note='Front 16 mm of the handle nose: socket bore and twist-lock channels. Try it with coupon 54 before printing the handle halves. Print joint face down.')
+sp=fuse(H.lathe(H.head_outer_rear()+[(152.5,12.4),(152.5,0)]),*H.lugs())
+sp=cut(sp,H.lathe(H.cavity_rear()+[(143.5,7.4),(153,7.4),(153,0)]),*H.key_slots())
+add('54_Joint_Spigot_Coupon',sp,'Fit_coupons',TEAL,orient='axial',note='Rear of either head: spigot, three lugs, plug shroud and key slots, with a plug-holder seat. Push into coupon 53 at the one entry angle and twist 35 deg. Print shoulder down.')
 
 # Export solids and print-oriented meshes.
-report={'status':'FIRST-BUILD BENCH PROTOTYPE','parts':{},'static_collisions':[],'motion':[],'stops':[]}
+report={'status':'FIRST-BUILD BENCH PROTOTYPE','parts':{}}
 manifest=[]
 for n,d in items.items():
     s=d['shape'];b=s.BoundBox
     report['parts'][n]={'valid':s.isValid(),'closed':s.isClosed(),'solids':len(s.Solids),'volume_mm3':s.Volume,'bbox_mm':[b.XLength,b.YLength,b.ZLength],'kind':d['kind']}
     if d['kind']=='print':
         s.exportStep(str(OUT/'cad'/f'{n}.step'))
-        pr=s.copy()
-        if d['orient']=='axial':pr.rotate(V(),V(0,1,0),90)
-        elif d['orient']=='carriage':pr.rotate(V(),V(1,0,0),90)
+        pr=s.copy();rot=ORIENT[d['orient']]
+        if rot:pr.rotate(V(),rot[0],rot[1])
         b=pr.BoundBox;pr.translate(V(-b.XMin,-b.YMin,-b.ZMin))
         mesh=MeshPart.meshFromShape(Shape=pr,LinearDeflection=.04,AngularDeflection=.12,Relative=False)
         mesh.write(str(OUT/'stl'/f'{n}.stl'))
-        if d['group'] in ['Fit_coupons','Flexures'] or n=='48_Locking_Filament_Cartridge':mesh.write(str(OUT/'print_first'/f'{n}.stl'))
+        if d['group'] in ['Fit_coupons','Flexures']:mesh.write(str(OUT/'print_first'/f'{n}.stl'))
     mesh=MeshPart.meshFromShape(Shape=s,LinearDeflection=.04,AngularDeflection=.12,Relative=False)
     mesh.write(str(OUT/'reference'/f'{n}.stl'))
-    d['object'].Visibility=d['group'] not in ['Vibration_head','Fit_coupons','Accessories','Legacy_contact_concept','Service_lock']
+    d['object'].Visibility=d['group'] not in ['Vibration_head','Fit_coupons','Accessories']
     manifest.append({'name':n,'group':d['group'],'kind':d['kind'],'color':d['color'],'description':d['note'],'moving':d['moving'],'print_orientation':d['orient'],'quantity':d['qty'],'assembly_mesh':f'reference/{n}.stl'})
-doc.recompute();doc.saveAs(str(OUT/'cad/SoleSense.FCStd'))
-head=[d['shape'] for d in items.values() if d['kind']=='print' and d['group'] in ['Magnetic_head','Flexures']]
-Part.makeCompound(head).exportStep(str(OUT/'cad/SoleSense_Magnetic_Head_Assembly.step'))
-full=[d['shape'] for d in items.values() if d['kind']=='print' and d['group'] in ['Magnetic_head','Flexures','Handle','Interface']]
-Part.makeCompound(full).exportStep(str(OUT/'cad/SoleSense_Pressure_Assembly.step'))
+doc.recompute();(OUT/'cad/SoleSense.FCStd').unlink(missing_ok=True);doc.saveAs(str(OUT/'cad/SoleSense.FCStd'))  # unlink first: no .FCBak copies
+printed=lambda gs:[d['shape'] for d in items.values() if d['kind']=='print' and d['group'] in gs]
+Part.makeCompound(printed(['Pressure_head','Flexures'])).exportStep(str(OUT/'cad/SoleSense_Pressure_Head_Assembly.step'))
+Part.makeCompound(printed(['Pressure_head','Flexures','Handle'])).exportStep(str(OUT/'cad/SoleSense_Pressure_Assembly.step'))
+Part.makeCompound(printed(['Vibration_head','Handle'])).exportStep(str(OUT/'cad/SoleSense_Vibration_Assembly.step'))
 (OUT/'source/assembly_manifest.json').write_text(json.dumps(manifest,indent=2))
-dimensions={'flexure_beam_width_mm':.8,'flexure_alternative_widths_mm':[1.0,1.2],'flexure_root_line_span_mm':24,'flexure_height_mm':2.4,'flexure_root_radius_mm':.6,'flexure_beam_count':2,'flexure_material':'PLA assumption; actual filament and process must be tested','compression_stop_mm':2.0,'extension_stop_mm':.6,'magnet_mm':[mag['diameter_mm'],mag['thickness_mm']],'magnet_stack':mag['stack'],'magnet_type':'axially magnetized neodymium discs, grade unknown','hall_part':'49E linear Hall, TO-92S','package_face_gap_nominal_mm':GAP,'gap_adjustment_mm':[GAP-1,GAP+1],'housing_mm':[76,56,44.0],'adaptor_max_width_height_mm':[59,59],'cover_edge_radius_mm':7,'lower_edge_radius_mm':2,'front_face_width_mm':28,'cover_fasteners':'4 x M3 x 35 from underneath','service_pin':'M3 x 20','controller':ctl['part'],'display':dsp['part'],'charger':chg['part'],'boost':bst['part'],'storage':sdd['part'],'front_planform':'tangent Bezier taper','stage_offset_y_mm':7,'filament_axis_y_mm':0,'grip_diameter_mm':46,'collar_diameter_mm':62,'new_head_length_from_joint_mm':140.05,'overall_length_with_reference_filament_mm':283.4,'printer_assumption':'FDM 0.4 mm nozzle, 0.2 mm layer, PLA for bench prototype; coupons required','date':'2026-10-30'}
+# Remove exports of parts that no longer exist, so the folders only hold the current design.
+current={'cad':{n for n,d in items.items() if d['kind']=='print'},'stl':{n for n,d in items.items() if d['kind']=='print'},'reference':set(items),
+         'print_first':{n for n,d in items.items() if d['kind']=='print' and d['group'] in ['Fit_coupons','Flexures']}}
+for folder,keep_names in current.items():
+    for f in list((OUT/folder).glob('*.step'))+list((OUT/folder).glob('*.stl')):
+        if f.stem not in keep_names and not f.stem.startswith('SoleSense'):f.unlink()
+def extent(names,axis):
+    bbs=[items[n]['shape'].optimalBoundingBox() for n in names]
+    return min(getattr(b,axis+'Min') for b in bbs),max(getattr(b,axis+'Max') for b in bbs)
+ph_names=['61_Pressure_Shell_Upper','62_Pressure_Shell_Lower']
+ph_x=extent(ph_names,'X');ph_y=extent(ph_names,'Y');vh_x=extent(['74_Vibration_Shell_Upper','77_Vibration_Dome_Cap'],'X')
+dimensions={'joint':'push in at the one entry angle, twist {} deg; three lugs'.format(J['twist_deg']),'joint_face_x_mm':J['joint_face_x'],
+    'nose_tip_diameter_mm':round(2*H.nose_r(J['joint_face_x']),2),'grip_diameter_mm':2*J['grip_r'],'nose_length_mm':J['joint_face_x']-CUT_X,
+    'pressure_head_max_diameter_mm':round(2*max(H.outer_radius(ph_outer,J['head_shoulder_x']+i*.25) for i in range(184)),2),'pressure_head_shell_x_mm':[round(v,1) for v in ph_x],
+    'pressure_head_length_from_joint_to_cartridge_tip_mm':round(205.7-J['joint_face_x'],2),
+    'vibration_head_x_mm':[round(v,1) for v in vh_x],'overall_length_with_reference_filament_mm':round(205.7+J['filament_free_length'],2),
+    'plug':'built-in 2.54 mm 1 x 4 Dupont pair; carrier turns with the head','plug_signals':J['plug_signals'],
+    'plug_pin_engagement_mm':round(J['female_face_x']-(J['header_body_x'][0]-J['header_mate_len'])-.0,2),
+    'carrier_rest_deg':H.carrier_rest_deg(),'carrier_lock_stop_deg':H.carrier_lock_stop_deg(),
+    'flexure':'two identical printed spiral diaphragms, 20 mm apart','flexure_arm_width_mm':J['flex_w'],'flexure_alternative_widths_mm':J['flex_w_alternatives'],
+    'flexure_thickness_mm':J['flex_t'],'flexure_sweep_deg':J['flex_sweep_deg'],'flexure_arms':3,'flexure_hub_rim_radii_mm':[J['flex_hub_r'][1],J['flex_rim_r'][0]],
+    'flexure_material':'PLA assumption; actual filament and process must be tested','compression_stop_mm':J['stop_compression'],'extension_stop_mm':J['stop_extension'],
+    'magnet_mm':[mag['diameter_mm'],mag['thickness_mm']],'magnet_stack':mag['stack'],'magnet_type':'axially magnetized neodymium discs, grade unknown',
+    'hall_part':'49E linear Hall, TO-92S','package_face_gap_nominal_mm':GAP,'hall_face_x_mm':HALL_FACE,'magnet_face_x_mm':X_MAG,
+    'pressure_shell_screws':[f'M2 x {s["length"]}' for s in ph_screws],'vibration_shell_screws':[f'M2 x {s["length"]}' for s in vh_screws],
+    'carriage_screw':'brass M2 x 30 with brass M2 nut','nose_screws':'2 x M3 x 16 into heat-set inserts',
+    'controller':ctl['part'],'display':dsp['part'],'charger':chg['part'],'boost':bst['part'],'storage':sdd['part'],'filament_axis_y_mm':0,
+    'printer_assumption':'FDM 0.4 mm nozzle, 0.2 mm layer, PLA for bench prototype; coupons required','date':'2026-11-23'}
 (OUT/'source/design_dimensions.json').write_text(json.dumps(dimensions,indent=2))
 (OUT/'validation/geometry_build.json').write_text(json.dumps(report,indent=2))
 bad={n:d for n,d in report['parts'].items() if not(d['valid'] and d['closed'] and d['solids']==1)}

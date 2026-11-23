@@ -5,7 +5,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 OUT=Path(__file__).resolve().parents[1];W,H=1800,1200
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
-s=bpy.context.scene;s.name='SoleSense magnetic prototype';s.unit_settings.system='METRIC';s.unit_settings.scale_length=.001
+s=bpy.context.scene;s.name='SoleSense slim-head prototype';s.unit_settings.system='METRIC';s.unit_settings.scale_length=.001
 s.render.engine='BLENDER_EEVEE';s.eevee.taa_render_samples=48
 s.render.resolution_x=W;s.render.resolution_y=H;s.render.resolution_percentage=100
 s.render.image_settings.file_format='PNG';s.view_settings.view_transform='Standard';s.view_settings.look='None';s.world.color=(.6,.6,.6)
@@ -18,15 +18,16 @@ def mat(key,c,metal=0,emit=False):
  m=bpy.data.materials.new(key);m.use_nodes=True;b=m.node_tree.nodes.get('Principled BSDF');b.inputs['Base Color'].default_value=(*c,1);b.inputs['Metallic'].default_value=metal;b.inputs['Roughness'].default_value=.4
  if emit:b.inputs['Base Color'].default_value=(0,0,0,1);b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=1
  M[key]=m;return m
+HIDDEN=['Vibration_head','Accessories']
 for d in md:
- if d['group'] in ['Fit_coupons','Legacy_contact_concept']:continue
+ if d['group']=='Fit_coupons':continue
  bpy.ops.wm.stl_import(filepath=str(OUT/d['assembly_mesh']));o=bpy.context.object;o.name=d['name'];o['group']=d['group'];o['moving']=d['moving'];o['description']=d['description'];objects[o.name]=o
  smooth(o)
- o.data.materials.append(mat(str(d['color']),d['color'],.5 if d['group'] in ['Fasteners','Springs'] else .05))
- o.hide_render=d['group'] in ['Vibration_head','Service_lock','Accessories']
+ o.data.materials.append(mat(str(d['color']),d['color'],.5 if d['group']=='Fasteners' or d['name'].startswith(('REF_PH_Pin','REF_VH_Pin','REF_Brass','REF_Hall_Lead')) else .05))
+ o.hide_render=d['group'] in HIDDEN
 def cube(name,loc,size,ma):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.dimensions=size;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(ma);return o
-floor=cube('Studio floor',(140,0,-36),(2000,2000,1),mat('Floor',(.83,.87,.86)))
+floor=cube('Studio floor',(140,0,-31),(2000,2000,1),mat('Floor',(.83,.87,.86)))
 for loc,power,size in [((80,-150,230),550000,230),((230,150,160),220000,180),((290,-60,110),180000,120)]:
  bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.data.energy=power;o.data.size=size;o.rotation_euler=(Vector((185,0,0))-o.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add();cam=bpy.context.object;s.camera=cam;cam.data.type='ORTHO';cam.data.clip_end=5000
@@ -55,53 +56,77 @@ def label(title,detail,x,y,target,width=440):
 def setup(loc,target,scale,title,subtitle):
  for o in annotations:bpy.data.objects.remove(o,do_unlink=True)
  annotations.clear()
- for o in objects.values():o.location=(0,0,0);o.hide_render=o['group'] in ['Vibration_head','Service_lock','Accessories']
+ for o in objects.values():o.location=(0,0,0);o.rotation_euler=(0,0,0);o.hide_render=o['group'] in HIDDEN
  cam.location=loc;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=scale;bpy.context.view_layer.update()
- panel(0,0,W,150);text('SOLESENSE  /  PRINTED FLEXURE PROTOTYPE',48,23,22,ACCENT);text(title,48,62,42);text(subtitle,49,114,23,MUTED)
- panel(0,1084,W,116);text('Replaceable printed flexure + real magnet + Hall sensor',48,1107,27,INK)
+ panel(0,0,W,150);text('SOLESENSE  /  SLIM HEAD PROTOTYPE',48,23,22,ACCENT);text(title,48,62,42);text(subtitle,49,114,23,MUTED)
+ panel(0,1084,W,116);text('Swappable slim heads + built-in 4-pin plug + real magnet and Hall sensor',48,1107,27,INK)
  text('Bench prototype. Fit and 1 / 10 / 75 gf performance require physical calibration. Dimensions are millimetres.',48,1153,21,MUTED)
 def render(name):
  s.render.filepath=str(OUT/'previews'/f'{name}.png');bpy.ops.render.render(write_still=True)
-setup((350,-390,310),(140,0,1),350,'SoleSense — printed-flexure head','The curved shell contains a replaceable, flat-printed spring cassette.')
-label('Same curved enclosure','56 mm wide; existing handle and screen',75,880,(202,-22,22),600)
-label('Replaceable filament cartridge','Retained twist-lock and locking screw',1190,230,(244,0,4),550)
+G=json.loads((OUT/'source/design_dimensions.json').read_text())
+PH_NAMES=[n for n,o in objects.items() if o['group'] in ['Pressure_head','Flexures'] or n.startswith(('REF_PH_','REF_49E','REF_Hall_Lead','REF_Magnet','REF_Brass','REF_Nylon'))]
+VH_NAMES=[n for n,o in objects.items() if o['group']=='Vibration_head' or n.startswith('REF_VH_')]
+JOINT_HANDLE=['60_Plug_Carrier','REF_Female_Dupont_1x4']+[n for n in objects if n.startswith('REF_Handle_Wire')]
+def show(names):
+ for n,o in objects.items():o.hide_render=n not in names
+def section(names,cut_y=0.0):
+ """Display-only copies with the near half (y < cut_y) removed; originals are hidden while they render."""
+ cutter=cube('Display-only cutaway',(150,cut_y-60,0),(400,120,200),PAPER);cutter.hide_render=True;dups=[]
+ for n in names:
+  o=objects[n];d=o.copy();d.data=o.data.copy();s.collection.objects.link(d);bpy.context.view_layer.objects.active=d
+  m=d.modifiers.new('cut','BOOLEAN');m.operation='DIFFERENCE';m.solver='EXACT';m.object=cutter
+  bpy.ops.object.modifier_move_to_index(modifier=m.name,index=0);bpy.ops.object.modifier_apply(modifier=m.name);d.hide_render=False;o.hide_render=True;dups.append(d)
+ bpy.data.objects.remove(cutter,do_unlink=True)
+ # Backdrop wall behind a side-on view (the world background is dark).
+ wall=cube('Backdrop',(150,45,0),(800,1,400),mat('Floor',(.83,.87,.86)));dups.append(wall);return dups
+
+setup((330,-370,290),(122,0,0),330,'SoleSense with the slim pressure head',f'Ø{G["pressure_head_max_diameter_mm"]:.1f} mm head on a Ø{G["nose_tip_diameter_mm"]:.1f} mm twist-lock nose. {G["overall_length_with_reference_filament_mm"]:.0f} mm long with the filament.')
+label('Slim pressure head','Sensor, magnet and springs on one axis',1150,880,(178,-11,3),560)
+label('Push in, twist 35°','The 4-pin plug connects as it locks',600,205,(150,-9,8),540)
+label('Swappable filament tip','Push in, twist 30°',1210,230,(204,0,3),480)
+label('Existing handle and screen','Electronics unchanged',55,880,(60,-20,12),470)
 render('00_Design_Hero')
 
-setup((290,-165,230),(203,-2,0),175,'Inside the pressure head','Cover removed; near wall cut away for this view. Printed files retain complete walls.')
-for o in objects.values():
- if o['group'] in ['Handle','Interface'] or o.name.startswith(('41_','43_','56_','REF_Lid_','REF_Nylon','REF_Adaptor_')):o.hide_render=True
-chassis=objects['42_Magnetic_Chassis'];cutter=cube('Display-only cutaway',(204,-27,4),(74,10,36),PAPER)
-bpy.context.view_layer.objects.active=chassis;mod=chassis.modifiers.new('Review cutaway only','BOOLEAN');mod.operation='DIFFERENCE';mod.solver='EXACT';mod.object=cutter
-bpy.ops.object.modifier_apply(modifier=mod.name);bpy.data.objects.remove(cutter,do_unlink=True)
-label('One replaceable printed cassette','Fixed rail + two beams + moving rail',55,205,(190.4,-8,-8.6),575)
-label('Real magnet on moving carriage','6 × 3 mm disc; retained by screwed cap',1175,205,(180,7,0),565)
-label('Stationary Hall sensor','Measures field; calibration converts to force',55,900,(170,7,0),590)
-label('Mechanical travel limits','2.0 mm compression / 0.6 mm extension',1180,900,(226,7,-14),560)
+setup((300,-290,230),(150,0,0),190,'The vibration head on the same joint','Same rear: shroud, lugs and 4-pin plug. Swap heads by twisting one off and the other on.')
+show([n for n in objects if objects[n]['group'] in ['Handle'] or n in VH_NAMES or n in JOINT_HANDLE])
+label('Vibration head','Coin motor in the dome; driver board behind it',1150,880,(176,-6,6),560)
+label('Same twist-lock and plug','Head ID resistor tells the firmware which head is on',55,205,(150,-9,8),620)
+render('01_Vibration_Head')
+
+setup((170,-300,10),(170,0,0),96,'Inside the pressure head','Section through the axis, near half removed for this view. Printed files keep complete walls.')
+show([])
+dups=section(PH_NAMES+['01_Handle_Lower','02_Handle_Upper']+JOINT_HANDLE)
+label('49E Hall sensor, fixed','Leads solder to the plug pins behind it',40,900,(149.6,0,-1.2),520)
+label('Magnet on the moving carriage','2 × Ø3 × 2 mm discs, 5 mm gap',590,900,(157.5,0,-1.4),470)
+label('Two printed spiral diaphragms','Identical parts, 20 mm apart',1150,900,(182.3,0,-8.7),520)
+label('Travel stops','2.0 mm compression / 0.6 mm extension',1170,205,(190,0,5.2),540)
+label('Built-in plug','Male pins in the head, female plug on a turning disc',40,205,(137,0,3.81),600)
 render('02_Inside_Head')
-# Restore the full chassis for the exploded view and saved scene.
-bpy.data.objects.remove(chassis,do_unlink=True);bpy.ops.wm.stl_import(filepath=str(OUT/'reference/42_Magnetic_Chassis.stl'));chassis=bpy.context.object;chassis.name='42_Magnetic_Chassis';chassis['group']='Magnetic_head';chassis['moving']=False;smooth(chassis);chassis.data.materials.append(mat(str([.74,.81,.80]),[.74,.81,.80]));objects[chassis.name]=chassis
+for d in dups:bpy.data.objects.remove(d,do_unlink=True)
 
-setup((320,-210,240),(204,-1,28),220,'How the new cassette attaches','Illustrative exploded offsets. Preassemble the moving rail to the carriage outside the housing.')
-for o in objects.values():
- if o['group'] in ['Handle','Interface'] or o.name.startswith(('41_','43_','56_','REF_Lid_','REF_Nylon','REF_Adaptor_')):o.hide_render=True
- if o['moving']:o.location.z=57
- if o['group']=='Flexures' or o.name.startswith('REF_Flexure_'):o.location.z=29
- if o.name.startswith('REF_Flexure_Moving_Nut'):o.location.z=57
- if o.name.startswith('REF_Flexure_Fixed_Nut'):o.location.z=0
- if o.name.startswith('48_'):o.location.x=24
-label('Blue carriage carries the magnet','Two underside screws attach moving rail',55,188,(201,7,57),580)
-label('Teal cassette prints as one part','Select 0.8, 1.0 or 1.2 mm beams',1155,900,(217.4,-10,19),590)
-label('Fixed rail attaches to chassis','Two screws from above; nuts underneath',55,900,(194,-22,20.4),590)
-label('Cartridge still changes separately','Pin carriage, loosen lock, twist and pull',1155,188,(268,0,57),590)
-render('03_Exploded_Cassette')
+setup((160,-300,40),(160,0,0),120,'Fitting a head: push in, then twist','Head shown 30 mm off at its one entry angle; section, near half removed. The plug disc in the handle turns with the head.')
+show([])
+for n in PH_NAMES:o=objects[n];o.rotation_euler=(math.radians(-35),0,0);o.location.x=30
+for n in JOINT_HANDLE:objects[n].rotation_euler=(math.radians(-35.75),0,0)
+bpy.context.view_layer.update()
+dups=section(PH_NAMES+['01_Handle_Lower','02_Handle_Upper']+JOINT_HANDLE)   # booleans work in world space, so the moved copies cut correctly
+label('Male pins inside the shroud','Tips 1.5 mm inside, so they are hard to bend',1150,205,(164.75,0,2.0),560)
+label('Female plug on a turning disc','Two posts line it up with the head first',40,900,(134,0,-3.2),560)
+label('Twist-lock socket','Three channels; the head goes in one way only',40,205,(147,0,11.5),600)
+label('Three lugs','Push in at the entry angle, twist 35°',660,205,(172.1,2.5,11.0),450)
+render('03_Joint_And_Plug')
+for d in dups:bpy.data.objects.remove(d,do_unlink=True)
 
-setup((203,-6,200),(203,-6,-10),108,'The part you print instead of metal springs','43 × 35.4 × 2.4 mm cassette. Flat orientation; no support beneath the flexing beams.')
-for o in objects.values():o.hide_render=o['group']!='Flexures'
-label('Moving rail','Two holes attach to the blue carriage',65,205,(200,7.4,-8.6),570)
-label('Two flexible beams','0.8 mm baseline; rounded roots',1180,650,(217.4,-8,-8.6),555)
-label('Fixed rail','Two holes attach to the white chassis',65,900,(204,-22,-8.6),570)
-render('04_Printable_Cassette')
-setup((350,-390,310),(140,0,1),350,'SoleSense — printed-flexure head','Actual CAD-derived geometry. Replaceable cassette; force performance requires physical testing.')
+setup((250,-34,30),(162.3,0,0),38,'The printed spring','Spiral diaphragm, Ø19 mm, 1.6 mm thick at rim and hub. Print flat, arms on the bed. Two per head.')
+show(['66_Spiral_Diaphragm_A'])
+label('Three spiral arms','1.0 mm wide (0.8 / 1.2 mm options), 0.8 mm thick, 240° sweep',40,230,(162.3,-2.9,5.0),700)
+label('Rim clamps in the shell','Fixed',1350,230,(163.1,6.2,6.2),380)
+label('Hub clamps on the carriage','Moves with the magnet and tip',40,900,(163.1,1.8,-1.8),530)
+render('04_Spiral_Diaphragm')
+
+setup((330,-370,290),(122,0,0),330,'SoleSense with the slim pressure head','Actual CAD-derived geometry. Force performance requires physical testing.')
 if font:font.pack()
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'cad/SoleSense_Review.blend'))
+for old in (OUT/'previews').glob('*.png'):
+ if old.stem not in ['00_Design_Hero','01_Vibration_Head','02_Inside_Head','03_Joint_And_Plug','04_Spiral_Diaphragm']:old.unlink()
 print('PREVIEWS_COMPLETE')

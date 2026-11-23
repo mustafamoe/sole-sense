@@ -21,15 +21,16 @@ for p in O.rglob('*.md'):
   assert (p.parent/target.split('#')[0]).exists(),(p,target)
 assert len(exports)==len(list((O/'stl').glob('*.stl')))
 assembly=json.loads((O/'validation/assembly_checks.json').read_text())
-assert not assembly['static_collisions'] and all(not r['overlaps'] for r in assembly['travel'])
-assert all(r['max_overlap_mm3']<.01 for r in assembly['flexure_clearance'])
-assert all(r['max_overlap_mm3']<.01 for r in assembly['sensor_adjustment'])
-assert all(r['overlap_mm3']<.01 for r in assembly['cartridge_swap'])
-assert [r['compression_mm'] for r in assembly['stops']]==[2,2.1,-.6,-.7]
-assert all(assembly['stops'][i]['overlap_mm3']<.01 for i in [0,2])
-assert all(assembly['stops'][i]['overlap_mm3']>.01 for i in [1,3])
-assert all(r.get('overlap_head_mm3',r.get('overlap_collar_mm3',0))<.01 for r in assembly['head_exchange'])
-assert all(r['overlap_mm3']<.01 for r in json.loads((O/'validation/service_fixture.json').read_text()))
+assert not assembly['static_pressure']['collisions'] and not assembly['static_vibration']['collisions']
+assert all(not r['overlaps'] for r in assembly['travel']) and all(not r['overlaps'] for r in assembly['flexure_sweep'])
+assert all(r['seat_mm3']>.01 for r in assembly['screws'])
+assert all(r['mm3']<.01 for r in assembly['cartridge_swap'])
+st=assembly['stops'];assert st[0]['collar_overlap_mm3']<.01<st[1]['collar_overlap_mm3'] and st[2]['collar_overlap_mm3']<.01<st[3]['collar_overlap_mm3']
+for tag in ['pressure','vibration']:
+ j=assembly[f'joint_{tag}']
+ assert all(not r['head_vs_nose'] and not r['head_vs_carrier'] for r in j['insert']) and all(not any(r[k] for k in ['head_vs_nose','carrier_vs_nose','head_vs_carrier']) for r in j['twist'])
+ assert j['locked_pull_0p3mm'] and all(r['collides'] for r in j['wrong_angle_6mm_in'])
+assert json.loads((O/'validation/electronics_checks.json').read_text())['plug']['order_matches_handle_wires']
 assert all(r['mesh_closed'] and not r['non_manifold'] and not r['self_intersections'] and r['components']==1 and r['step_valid'] and r['step_solids']==1 and r['volume_relative_error']<.01 for r in exports)
 files=[p for p in sorted(O.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ['.pyc','.zip','.tmp'] and not p.name.startswith('.')]
 records=[{'path':str(p.relative_to(O)),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]

@@ -60,261 +60,6 @@
     "assembly_mesh": "reference/29_Button_Platform.stl"
   },
   {
-    "name": "32_Collar_Safety_Slider",
-    "group": "Handle",
-    "kind": "print",
-    "color": [
-      0.025,
-      0.28,
-      0.29
-    ],
-    "description": "Pull toward heel by 5 mm before turning collar; push forward after locking. Captive under rails with M2 shoulder screw. No spring or automatic relock is claimed.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/32_Collar_Safety_Slider.stl"
-  },
-  {
-    "name": "33_Captive_Collar_Right",
-    "group": "Interface",
-    "kind": "print",
-    "color": [
-      0.025,
-      0.28,
-      0.29
-    ],
-    "description": "One of two collar halves assembled around fixed shoulders using two M2 through bolts and nuts at X151.5/Z+/-29. Rotate -30 degrees after retracting slider. Validate screw bearing, print fit, fatigue and torque.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/33_Captive_Collar_Right.stl"
-  },
-  {
-    "name": "40_Captive_Collar_Left",
-    "group": "Interface",
-    "kind": "print",
-    "color": [
-      0.025,
-      0.28,
-      0.29
-    ],
-    "description": "Matching collar half. Split is away from head lugs. 0.30 mm seam. Fasteners are installed once; head changes require no screw removal.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/40_Captive_Collar_Left.stl"
-  },
-  {
-    "name": "06_Fixed_Contact_Carrier",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.025,
-      0.28,
-      0.29
-    ],
-    "description": "Four embedded pad/tail reserves; M2 attachment uses original panel supports. Supplier contact hardware and PCB design remain to be selected.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/06_Fixed_Contact_Carrier.stl"
-  },
-  {
-    "name": "10_Vibration_Head_Body",
-    "group": "Vibration_head",
-    "kind": "print",
-    "color": [
-      0.77,
-      0.83,
-      0.82
-    ],
-    "description": "Vibration chamber with stationary four-contact connection and common collar lugs.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/10_Vibration_Head_Body.stl"
-  },
-  {
-    "name": "11_Vibration_Dome_Cap",
-    "group": "Vibration_head",
-    "kind": "print",
-    "color": [
-      0.77,
-      0.83,
-      0.82
-    ],
-    "description": "Dome and coin motor pocket. Cleaning/contact-surface validation is unresolved; no disposable barrier has been validated.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/11_Vibration_Dome_Cap.stl"
-  },
-  {
-    "name": "37_Head_Contact_Carrier",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.025,
-      0.28,
-      0.29
-    ],
-    "description": "Removable four-pin spring-contact reserve, two M2 screws. Pins remain aligned while outer collar rotates.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/37_Head_Contact_Carrier.stl"
-  },
-  {
-    "name": "38_Joint_Male_Coupon",
-    "group": "Fit_coupons",
-    "kind": "print",
-    "color": [
-      0.025,
-      0.28,
-      0.29
-    ],
-    "description": "Exact pilot, key and lugs. Use with female coupon and collar before a complete handle print.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/38_Joint_Male_Coupon.stl"
-  },
-  {
-    "name": "39_Joint_Female_Coupon",
-    "group": "Fit_coupons",
-    "kind": "print",
-    "color": [
-      0.77,
-      0.83,
-      0.82
-    ],
-    "description": "Exact socket and collar shoulders. Assemble the two collar halves around this coupon using the same M2 through bolts.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/39_Joint_Female_Coupon.stl"
-  },
-  {
-    "name": "REF_Handle_Pad_1",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.78,
-      0.48,
-      0.14
-    ],
-    "description": "Proposed plated contact land; schematic assignment GND / regulated supply / motor control / head ID. No hot-swap claim.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Handle_Pad_1.stl"
-  },
-  {
-    "name": "REF_Handle_Pad_2",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.78,
-      0.48,
-      0.14
-    ],
-    "description": "Proposed plated contact land; schematic assignment GND / regulated supply / motor control / head ID. No hot-swap claim.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Handle_Pad_2.stl"
-  },
-  {
-    "name": "REF_Handle_Pad_3",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.78,
-      0.48,
-      0.14
-    ],
-    "description": "Proposed plated contact land; schematic assignment GND / regulated supply / motor control / head ID. No hot-swap claim.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Handle_Pad_3.stl"
-  },
-  {
-    "name": "REF_Handle_Pad_4",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.78,
-      0.48,
-      0.14
-    ],
-    "description": "Proposed plated contact land; schematic assignment GND / regulated supply / motor control / head ID. No hot-swap claim.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Handle_Pad_4.stl"
-  },
-  {
-    "name": "REF_Vibration_head_Spring_Pin_1",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.78,
-      0.48,
-      0.14
-    ],
-    "description": "Illustrative compressed spring-contact envelope, not a selected part. Working stroke, force, current rating and sealing unverified.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Vibration_head_Spring_Pin_1.stl"
-  },
-  {
-    "name": "REF_Vibration_head_Spring_Pin_2",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.78,
-      0.48,
-      0.14
-    ],
-    "description": "Illustrative compressed spring-contact envelope, not a selected part. Working stroke, force, current rating and sealing unverified.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Vibration_head_Spring_Pin_2.stl"
-  },
-  {
-    "name": "REF_Vibration_head_Spring_Pin_3",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.78,
-      0.48,
-      0.14
-    ],
-    "description": "Illustrative compressed spring-contact envelope, not a selected part. Working stroke, force, current rating and sealing unverified.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Vibration_head_Spring_Pin_3.stl"
-  },
-  {
-    "name": "REF_Vibration_head_Spring_Pin_4",
-    "group": "Legacy_contact_concept",
-    "kind": "reference",
-    "color": [
-      0.78,
-      0.48,
-      0.14
-    ],
-    "description": "Illustrative compressed spring-contact envelope, not a selected part. Working stroke, force, current rating and sealing unverified.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Vibration_head_Spring_Pin_4.stl"
-  },
-  {
     "name": "REF_18650_67x18p6",
     "group": "Handle",
     "kind": "reference",
@@ -358,21 +103,6 @@
     "print_orientation": "flat",
     "quantity": 1,
     "assembly_mesh": "reference/REF_Power_Slide_Switch.stl"
-  },
-  {
-    "name": "REF_Vibration_Driver_Reserve_6x20x10",
-    "group": "Vibration_head",
-    "kind": "reference",
-    "color": [
-      0.03,
-      0.24,
-      0.17
-    ],
-    "description": "Custom 20 x 10 x 6 max perfboard: AO3400A MOSFET, flyback diode, gate resistor and pull-down. Mount in head with adhesive pad; 5 V supply.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Vibration_Driver_Reserve_6x20x10.stl"
   },
   {
     "name": "03_Controller_Tray",
@@ -518,7 +248,7 @@
       0.81,
       0.8
     ],
-    "description": "Battery saddles, board supports and six M3 heat-set insert seats. Enlarged USB-C opening for the TP4056 charger in the side pod.",
+    "description": "Battery saddles, board supports and six M3 heat-set insert seats (two in the nose). Enlarged USB-C opening for the TP4056 charger in the side pod. The tapered nose ends in the twist-lock socket; its lower half of the groove holds the plug carrier.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -533,134 +263,104 @@
       0.81,
       0.8
     ],
-    "description": "0.96 in display pod with two retainer bosses, button opening, heel USB-C opening for programming the ESP32, six recessed M3 screw channels.",
+    "description": "0.96 in display pod with two retainer bosses, button opening, heel USB-C opening for programming the ESP32, six recessed M3 screw channels (two in the nose). Upper half of the nose socket and the carrier groove.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
     "assembly_mesh": "reference/02_Handle_Upper.stl"
   },
   {
-    "name": "REF_Head_Harness_Dupont_1x4",
-    "group": "Handle",
-    "kind": "reference",
-    "color": [
-      0.045,
-      0.065,
-      0.08
-    ],
-    "description": "Mated 1 x 4 Dupont pair through the joint bore: 3V3, GND, HALL_OUT, MOTOR_GATE. Unplug before withdrawing a head; keep a 60 mm service loop behind the wire clamp.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Head_Harness_Dupont_1x4.stl"
-  },
-  {
-    "name": "REF_CoinMotor_10x2_Fafeicy",
-    "group": "Vibration_head",
+    "name": "REF_Nose_Screw_M3x16_1",
+    "group": "Fasteners",
     "kind": "reference",
     "color": [
       0.87,
       0.61,
       0.2
     ],
-    "description": "Fafeicy flat vibration motor 10 x 2 mm, 3.0 V rated (2.3-4.0 V), 80 mA, 27 mm leads. Adhesive face against the pocket bottom; the space behind is lead clearance.",
+    "description": "M3 x 16 from the top into a heat-set insert; same screw and insert as the other four handle screws.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/REF_CoinMotor_10x2_Fafeicy.stl"
+    "assembly_mesh": "reference/REF_Nose_Screw_M3x16_1.stl"
   },
   {
-    "name": "41_R04_Joint_Adaptor",
-    "group": "Magnetic_head",
-    "kind": "print",
+    "name": "REF_Nose_Insert_M3_1",
+    "group": "Fasteners",
+    "kind": "reference",
     "color": [
-      0.74,
-      0.81,
-      0.8
+      0.64,
+      0.38,
+      0.12
     ],
-    "description": "Retained mechanical twist-lock interface. Four M3 x 8 button-head bolts join the head chassis. Electrical contacts are a separate unfinished subsystem; use the cable port for initial bench testing.",
-    "moving": false,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/41_R04_Joint_Adaptor.stl"
-  },
-  {
-    "name": "42_Magnetic_Chassis",
-    "group": "Magnetic_head",
-    "kind": "print",
-    "color": [
-      0.74,
-      0.81,
-      0.8
-    ],
-    "description": "Print open side upward. Includes 2.0 mm compression and 0.6 mm extension stops, printed-cassette pads, M3 nut pockets and cable exit. Clear holes and fit coupons first; no sliding bearing touches the carriage during measurement.",
+    "description": "M3 heat-set insert, 4 mm long, pressed into the lower nose seat.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/42_Magnetic_Chassis.stl"
+    "assembly_mesh": "reference/REF_Nose_Insert_M3_1.stl"
   },
   {
-    "name": "43_Removable_Lid",
-    "group": "Magnetic_head",
-    "kind": "print",
+    "name": "REF_Nose_Screw_M3x16_2",
+    "group": "Fasteners",
+    "kind": "reference",
     "color": [
-      0.74,
-      0.81,
-      0.8
+      0.87,
+      0.61,
+      0.2
     ],
-    "description": "Curved white hood. Four M3 x 35 screws enter from underside; insert their nuts into underside cover pockets first. Service pin is M3 x 20 with its head seating at Z24; remove completely for measurement. Print crown upward with accessible support below.",
+    "description": "M3 x 16 from the top into a heat-set insert; same screw and insert as the other four handle screws.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/43_Removable_Lid.stl"
+    "assembly_mesh": "reference/REF_Nose_Screw_M3x16_2.stl"
   },
   {
-    "name": "56_Teal_Spine_Inlay",
-    "group": "Magnetic_head",
+    "name": "REF_Nose_Insert_M3_2",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.64,
+      0.38,
+      0.12
+    ],
+    "description": "M3 heat-set insert, 4 mm long, pressed into the lower nose seat.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Nose_Insert_M3_2.stl"
+  },
+  {
+    "name": "60_Plug_Carrier",
+    "group": "Handle",
     "kind": "print",
     "color": [
       0.025,
       0.32,
       0.34
     ],
-    "description": "Optional decorative inlay, 1.1 mm thick. Bond into the shallow crown recess with a thin compatible adhesive film. No force-sensing function. Print flat in teal.",
+    "description": "Glue the female 4-way Dupont housing into the slot, wire 1 (3V3) at the bottom (-Z, the lower handle half), flush with the sleeve end. Lay the disc in the lower nose groove before closing the handle. It turns 35 deg in the groove; a tab stops it at the entry angle (-35.75 deg) and 1.5 deg past the locked angle. Two posts ride in the head shroud slots so the plug turns with the head and the pins never twist in it. Print disc down, no support.",
+    "moving": false,
+    "print_orientation": "axial_rev",
+    "quantity": 1,
+    "assembly_mesh": "reference/60_Plug_Carrier.stl"
+  },
+  {
+    "name": "REF_Female_Dupont_1x4",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.045,
+      0.065,
+      0.08
+    ],
+    "description": "Female end of a 4-way female-male Dupont jumper (2.54 mm pitch), cut about 60 mm behind the housing. The handle harness ends here. Measure your housing; it must slide into the carrier slot.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/56_Teal_Spine_Inlay.stl"
+    "assembly_mesh": "reference/REF_Female_Dupont_1x4.stl"
   },
   {
-    "name": "44_Moving_Carriage",
-    "group": "Magnetic_head",
-    "kind": "print",
-    "color": [
-      0.055,
-      0.39,
-      0.66
-    ],
-    "description": "Replaceable planar printed flexure, no rubbing guide. Two M2 x 8 underside screws attach the moving rail to the posts. Insert their nuts through side slots before assembly. Magnet pocket 6.4 x 3.4 mm; M2 retained cap. Retained bayonet plus added M2 lock screw. Large rear shoulder meets chassis overload stops. Service-pin bore is in the large travel-stop shoulder.",
-    "moving": true,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/44_Moving_Carriage.stl"
-  },
-  {
-    "name": "46_Magnet_Retainer",
-    "group": "Magnetic_head",
-    "kind": "print",
-    "color": [
-      0.055,
-      0.39,
-      0.66
-    ],
-    "description": "Magnet holder: glue a stack of 2 \u00d83 x 2 mm discs flush with the nose, all poles the same way. The spigot fills the carriage pocket. Two M2 x 12 screws.",
-    "moving": true,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/46_Magnet_Retainer.stl"
-  },
-  {
-    "name": "REF_Magnet_Stack",
+    "name": "REF_Handle_Wire_1_3V3",
     "group": "Hardware",
     "kind": "reference",
     "color": [
@@ -668,26 +368,191 @@
       0.09,
       0.06
     ],
-    "description": "2 x \u00d83 x 2 mm axially magnetized discs (photo estimate (about +/-0.5 mm). MEASURE one disc, then edit and rebuild.); pole faces normal to device axis. Fix orientation before calibration.",
-    "moving": true,
+    "description": "Jumper wire 1 (3V3) leaving the female housing; route it to the controller with a 35 deg twist allowance. Only the stub inside the nose is modelled.",
+    "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/REF_Magnet_Stack.stl"
+    "assembly_mesh": "reference/REF_Handle_Wire_1_3V3.stl"
   },
   {
-    "name": "47_Adjustable_Hall_Mount",
-    "group": "Magnetic_head",
+    "name": "REF_Handle_Wire_2_GND",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.045,
+      0.065,
+      0.08
+    ],
+    "description": "Jumper wire 2 (GND) leaving the female housing; route it to the controller with a 35 deg twist allowance. Only the stub inside the nose is modelled.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Handle_Wire_2_GND.stl"
+  },
+  {
+    "name": "REF_Handle_Wire_3_SIG",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.9,
+      0.72,
+      0.08
+    ],
+    "description": "Jumper wire 3 (SIG) leaving the female housing; route it to the controller with a 35 deg twist allowance. Only the stub inside the nose is modelled.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Handle_Wire_3_SIG.stl"
+  },
+  {
+    "name": "REF_Handle_Wire_4_DRV",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.055,
+      0.39,
+      0.66
+    ],
+    "description": "Jumper wire 4 (DRV) leaving the female housing; route it to the controller with a 35 deg twist allowance. Only the stub inside the nose is modelled.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Handle_Wire_4_DRV.stl"
+  },
+  {
+    "name": "61_Pressure_Shell_Upper",
+    "group": "Pressure_head",
+    "kind": "print",
+    "color": [
+      0.74,
+      0.81,
+      0.8
+    ],
+    "description": "Clamshell barrel split at the side seam (Z0). Captures the plug holder, Hall puck and both diaphragm rims in grooves. Screws from below: M2 x 8 at X146.5, M2 x 12 at X172.3, M2 x 8 at X185.6 (pairs). Print split face down; the spring chamber has a pointed roof so no support is needed inside.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/61_Pressure_Shell_Upper.stl"
+  },
+  {
+    "name": "62_Pressure_Shell_Lower",
+    "group": "Pressure_head",
+    "kind": "print",
+    "color": [
+      0.74,
+      0.81,
+      0.8
+    ],
+    "description": "Clamshell barrel split at the side seam (Z0). Captures the plug holder, Hall puck and both diaphragm rims in grooves. Screws from below: M2 x 8 at X146.5, M2 x 12 at X172.3, M2 x 8 at X185.6 (pairs). Six screw pilots and recessed heads. Printed turned over, split face down.",
+    "moving": false,
+    "print_orientation": "flip",
+    "quantity": 1,
+    "assembly_mesh": "reference/62_Pressure_Shell_Lower.stl"
+  },
+  {
+    "name": "63_Pressure_Plug_Holder",
+    "group": "Pressure_head",
     "kind": "print",
     "color": [
       0.025,
       0.32,
       0.34
     ],
-    "description": "49E TO-92S pocket: 4.6 mm width, 3.3 mm depth, open top. Branded flat face toward magnet at the pocket mouth. \u00b11 mm axial adjustment gives a 4\u20136 mm face-to-magnet gap. Two M3 x 8 screws; strain-relieve stationary wires.",
+    "description": "Holds a 4-pin male header, long pins pointing back into the shroud, pin 1 (3V3) at the bottom (-Z, lower shell side). Captured between the shroud lip and the step in front of it.",
+    "moving": false,
+    "print_orientation": "axial",
+    "quantity": 1,
+    "assembly_mesh": "reference/63_Pressure_Plug_Holder.stl"
+  },
+  {
+    "name": "REF_PH_Male_Header_1x4",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.045,
+      0.065,
+      0.08
+    ],
+    "description": "2.54 mm 1 x 4 male header: the male end of a female-male Dupont jumper with its housing removed, or 4 pins cut from a header strip. Long side 6 mm toward the handle.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/47_Adjustable_Hall_Mount.stl"
+    "assembly_mesh": "reference/REF_PH_Male_Header_1x4.stl"
+  },
+  {
+    "name": "REF_PH_Pin_1_3V3",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Pin 1 (3V3). Short end soldered in the pocket behind the Hall puck.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Pin_1_3V3.stl"
+  },
+  {
+    "name": "REF_PH_Pin_2_GND",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Pin 2 (GND). Short end soldered in the pocket behind the Hall puck.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Pin_2_GND.stl"
+  },
+  {
+    "name": "REF_PH_Pin_3_SIG",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Pin 3 (SIG). Short end soldered in the pocket behind the Hall puck.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Pin_3_SIG.stl"
+  },
+  {
+    "name": "REF_PH_Pin_4_DRV",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Pin 4 (DRV). Short end soldered in the pocket behind the Hall puck.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Pin_4_DRV.stl"
+  },
+  {
+    "name": "64_Hall_Puck",
+    "group": "Pressure_head",
+    "kind": "print",
+    "color": [
+      0.025,
+      0.32,
+      0.34
+    ],
+    "description": "49E pocket, branded face forward at X150.5, 5 mm from the magnet. Leads pass out the back to the solder pocket: VCC to pin 1, GND to pin 2, OUT to pin 3. Solder on the bench, then drop holder and puck into the lower shell together. A longer or shorter puck changes the gap.",
+    "moving": false,
+    "print_orientation": "axial_rev",
+    "quantity": 1,
+    "assembly_mesh": "reference/64_Hall_Puck.stl"
   },
   {
     "name": "REF_49E_Hall_TO92S",
@@ -698,7 +563,7 @@
       0.065,
       0.08
     ],
-    "description": "49E linear Hall sensor, TO-92S; pins VCC, GND, OUT. Flat face at X171 toward magnet, nominal 5 mm gap.",
+    "description": "49E linear Hall sensor, TO-92S; pins VCC, GND, OUT. Flat face at X150.5 toward the magnet, nominal 5 mm gap.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -713,7 +578,7 @@
       0.61,
       0.2
     ],
-    "description": "Solder insulated leads before seating sensor; no wire crosses moving carriage.",
+    "description": "Sensor lead, trimmed and soldered to a header pin in the pocket behind the puck. No wire reaches the moving carriage.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -728,7 +593,7 @@
       0.61,
       0.2
     ],
-    "description": "Solder insulated leads before seating sensor; no wire crosses moving carriage.",
+    "description": "Sensor lead, trimmed and soldered to a header pin in the pocket behind the puck. No wire reaches the moving carriage.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
@@ -743,569 +608,59 @@
       0.61,
       0.2
     ],
-    "description": "Solder insulated leads before seating sensor; no wire crosses moving carriage.",
+    "description": "Sensor lead, trimmed and soldered to a header pin in the pocket behind the puck. No wire reaches the moving carriage.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
     "assembly_mesh": "reference/REF_Hall_Lead_3.stl"
   },
   {
-    "name": "48_Locking_Filament_Cartridge",
-    "group": "Magnetic_head",
-    "kind": "print",
-    "color": [
-      0.74,
-      0.81,
-      0.8
-    ],
-    "description": "Retained quarter-turn geometry, plus radial M2 lock pocket; press flange against receiver face while clamping. Unrated nylon references only. Cartridge lock screw must be loosened before turning; install service pin first.",
-    "moving": true,
-    "print_orientation": "axial",
-    "quantity": 1,
-    "assembly_mesh": "reference/48_Locking_Filament_Cartridge.stl"
-  },
-  {
-    "name": "REF_Nylon_Unrated",
-    "group": "Hardware",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "0.9 mm diameter / 38 mm length is an uncalibrated layout reference. A monofilament that buckles below a target cannot apply that target force.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Nylon_Unrated.stl"
-  },
-  {
-    "name": "49_Bench_Calibration_Cartridge",
-    "group": "Accessories",
+    "name": "65_Magnet_Cap",
+    "group": "Pressure_head",
     "kind": "print",
     "color": [
       0.055,
       0.39,
       0.66
     ],
-    "description": "Rigid broad pad for pressing against a reference balance; NEVER a skin-testing substitute. Swap for filament cartridge after mechanical/sensor calibration; recalibrate assembled cartridge as needed.",
-    "moving": false,
+    "description": "Rear of the carriage. Glue 2 discs (\u00d83 x 2 mm, all poles the same way) flush with the rear face. Brass M2 nut pressed into the front hex pocket.",
+    "moving": true,
     "print_orientation": "axial",
     "quantity": 1,
-    "assembly_mesh": "reference/49_Bench_Calibration_Cartridge.stl"
+    "assembly_mesh": "reference/65_Magnet_Cap.stl"
   },
   {
-    "name": "REF_Magnet_Screw_1",
-    "group": "Fasteners",
+    "name": "REF_Magnet_Stack",
+    "group": "Hardware",
     "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 x 12; tighten holder before inserting carriage into chassis.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Magnet_Screw_1.stl"
-  },
-  {
-    "name": "REF_Magnet_Nut_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "Standard hex nut envelope; pocket includes clearance.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Magnet_Nut_1.stl"
-  },
-  {
-    "name": "REF_Magnet_Screw_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 x 12; tighten holder before inserting carriage into chassis.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Magnet_Screw_2.stl"
-  },
-  {
-    "name": "REF_Magnet_Nut_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "Standard hex nut envelope; pocket includes clearance.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Magnet_Nut_2.stl"
-  },
-  {
-    "name": "REF_Adaptor_Screw_1_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 8 button head, inserted from rear into 2 mm counterbore; socket-cap heads do not fit.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Adaptor_Screw_1_1.stl"
-  },
-  {
-    "name": "REF_Adaptor_Nut_1_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "Standard hex nut envelope; pocket includes clearance.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Adaptor_Nut_1_1.stl"
-  },
-  {
-    "name": "REF_Adaptor_Screw_1_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 8 button head, inserted from rear into 2 mm counterbore; socket-cap heads do not fit.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Adaptor_Screw_1_2.stl"
-  },
-  {
-    "name": "REF_Adaptor_Nut_1_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "Standard hex nut envelope; pocket includes clearance.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Adaptor_Nut_1_2.stl"
-  },
-  {
-    "name": "REF_Adaptor_Screw_2_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 8 button head, inserted from rear into 2 mm counterbore; socket-cap heads do not fit.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Adaptor_Screw_2_1.stl"
-  },
-  {
-    "name": "REF_Adaptor_Nut_2_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "Standard hex nut envelope; pocket includes clearance.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Adaptor_Nut_2_1.stl"
-  },
-  {
-    "name": "REF_Adaptor_Screw_2_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 8 button head, inserted from rear into 2 mm counterbore; socket-cap heads do not fit.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Adaptor_Screw_2_2.stl"
-  },
-  {
-    "name": "REF_Adaptor_Nut_2_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "Standard hex nut envelope; pocket includes clearance.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Adaptor_Nut_2_2.stl"
-  },
-  {
-    "name": "REF_Flexure_Fixed_Screw_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 x 8 screw envelope.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Flexure_Fixed_Screw_1.stl"
-  },
-  {
-    "name": "REF_Flexure_Fixed_Nut_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 nut in chassis underside pocket; retain with a small adhesive tack.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Flexure_Fixed_Nut_1.stl"
-  },
-  {
-    "name": "REF_Flexure_Fixed_Screw_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 x 8 screw envelope.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Flexure_Fixed_Screw_2.stl"
-  },
-  {
-    "name": "REF_Flexure_Fixed_Nut_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 nut in chassis underside pocket; retain with a small adhesive tack.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Flexure_Fixed_Nut_2.stl"
-  },
-  {
-    "name": "REF_Flexure_Moving_Screw_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 x 8 inserted upward through cassette before placing carriage in housing.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Flexure_Moving_Screw_1.stl"
-  },
-  {
-    "name": "REF_Flexure_Moving_Nut_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 nut in carriage side-loading pocket.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Flexure_Moving_Nut_1.stl"
-  },
-  {
-    "name": "REF_Flexure_Moving_Screw_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 x 8 inserted upward through cassette before placing carriage in housing.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Flexure_Moving_Screw_2.stl"
-  },
-  {
-    "name": "REF_Flexure_Moving_Nut_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 nut in carriage side-loading pocket.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Flexure_Moving_Nut_2.stl"
-  },
-  {
-    "name": "REF_Lid_Screw_1_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 35 socket cap screw, inserted from underside; head recessed into chassis.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Lid_Screw_1_1.stl"
-  },
-  {
-    "name": "REF_Lid_Nut_1_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 nut in cover underside; retain during assembly with a tiny adhesive tack if needed.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Lid_Nut_1_1.stl"
-  },
-  {
-    "name": "REF_Lid_Screw_1_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 35 socket cap screw, inserted from underside; head recessed into chassis.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Lid_Screw_1_2.stl"
-  },
-  {
-    "name": "REF_Lid_Nut_1_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 nut in cover underside; retain during assembly with a tiny adhesive tack if needed.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Lid_Nut_1_2.stl"
-  },
-  {
-    "name": "REF_Lid_Screw_2_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 35 socket cap screw, inserted from underside; head recessed into chassis.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Lid_Screw_2_1.stl"
-  },
-  {
-    "name": "REF_Lid_Nut_2_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 nut in cover underside; retain during assembly with a tiny adhesive tack if needed.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Lid_Nut_2_1.stl"
-  },
-  {
-    "name": "REF_Lid_Screw_2_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 35 socket cap screw, inserted from underside; head recessed into chassis.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Lid_Screw_2_2.stl"
-  },
-  {
-    "name": "REF_Lid_Nut_2_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 nut in cover underside; retain during assembly with a tiny adhesive tack if needed.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Lid_Nut_2_2.stl"
-  },
-  {
-    "name": "REF_Sensor_Adjust_Screw_1",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 8 screw envelope.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Sensor_Adjust_Screw_1.stl"
-  },
-  {
-    "name": "REF_Sensor_Adjust_Screw_2",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 8 screw envelope.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Sensor_Adjust_Screw_2.stl"
-  },
-  {
-    "name": "REF_Cartridge_Lock_M2x12",
-    "group": "Fasteners",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M2 x 12 screw envelope.",
-    "moving": true,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Cartridge_Lock_M2x12.stl"
-  },
-  {
-    "name": "REF_Service_Pin_M3x20",
-    "group": "Service_lock",
-    "kind": "reference",
-    "color": [
-      0.87,
-      0.61,
-      0.2
-    ],
-    "description": "M3 x 20 screw envelope.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/REF_Service_Pin_M3x20.stl"
-  },
-  {
-    "name": "50_Service_Lock_Knob",
-    "group": "Service_lock",
-    "kind": "print",
     "color": [
       0.75,
       0.09,
       0.06
     ],
-    "description": "Bond over the M3 x 20 screw head. REMOVE ENTIRE SCREW for measurement. Pin is only for cartridge changes and cassette assembly; not a travel-adjustment screw.",
-    "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/50_Service_Lock_Knob.stl"
-  },
-  {
-    "name": "51_Cartridge_Lock_Knob",
-    "group": "Magnetic_head",
-    "kind": "print",
-    "color": [
-      0.025,
-      0.32,
-      0.34
-    ],
-    "description": "Bond over M2 x 12 head. Back out at least 3 mm before rotating cartridge; use service lock while doing so.",
+    "description": "2 x \u00d83 x 2 mm axially magnetized discs (photo estimate (about +/-0.5 mm). MEASURE one disc, then edit and rebuild.); pole faces normal to the device axis. Fix orientation before calibration.",
     "moving": true,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/51_Cartridge_Lock_Knob.stl"
+    "assembly_mesh": "reference/REF_Magnet_Stack.stl"
   },
   {
-    "name": "57_Printed_Flexure_080",
+    "name": "REF_Brass_Nut_M2",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Brass M2 hex nut (non-magnetic) in the magnet cap.",
+    "moving": true,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Brass_Nut_M2.stl"
+  },
+  {
+    "name": "66_Spiral_Diaphragm_A",
     "group": "Flexures",
     "kind": "print",
     "color": [
@@ -1313,14 +668,29 @@
       0.32,
       0.34
     ],
-    "description": "Baseline replaceable cassette: 0.8 mm beams, 24 mm root-line span, 2.4 mm height, 0.6 mm root fillets. Print flat, no support. Four M2 x 8 screws. Experimental PLA bench spring; not calibrated or fatigue-qualified.",
+    "description": "Spiral diaphragm: three 240 deg arms, 1.0 mm wide, 0.8 mm thick (four 0.2 mm layers); rim and hub 1.6 mm. Print flat, arms on the bed, no support. Parts 66 and 67 are identical; either goes in either groove. Experimental PLA bench spring; not calibrated or fatigue-qualified.",
     "moving": false,
-    "print_orientation": "flat",
+    "print_orientation": "axial_rev",
     "quantity": 1,
-    "assembly_mesh": "reference/57_Printed_Flexure_080.stl"
+    "assembly_mesh": "reference/66_Spiral_Diaphragm_A.stl"
   },
   {
-    "name": "58_Flexure_Alternative_100",
+    "name": "67_Spiral_Diaphragm_B",
+    "group": "Flexures",
+    "kind": "print",
+    "color": [
+      0.025,
+      0.32,
+      0.34
+    ],
+    "description": "Spiral diaphragm: three 240 deg arms, 1.0 mm wide, 0.8 mm thick (four 0.2 mm layers); rim and hub 1.6 mm. Print flat, arms on the bed, no support. Parts 66 and 67 are identical; either goes in either groove. Experimental PLA bench spring; not calibrated or fatigue-qualified.",
+    "moving": false,
+    "print_orientation": "axial_rev",
+    "quantity": 1,
+    "assembly_mesh": "reference/67_Spiral_Diaphragm_B.stl"
+  },
+  {
+    "name": "72_Spiral_Diaphragm_080",
     "group": "Fit_coupons",
     "kind": "print",
     "color": [
@@ -1328,14 +698,14 @@
       0.32,
       0.34
     ],
-    "description": "Alternative complete cassette with 1.0 mm beams. Install ONE cassette only. Print and compare stiffness/drift; width is not a force rating. Flat print, no support.",
+    "description": "Spiral diaphragm: three 240 deg arms, 0.8 mm wide, 0.8 mm thick (four 0.2 mm layers); rim and hub 1.6 mm. Print flat, arms on the bed, no support. Alternative pair: softer than the 1.0 mm baseline. Fit a matched pair only. Width is not a force rating. Experimental PLA bench spring; not calibrated or fatigue-qualified.",
     "moving": false,
-    "print_orientation": "flat",
-    "quantity": 1,
-    "assembly_mesh": "reference/58_Flexure_Alternative_100.stl"
+    "print_orientation": "axial_rev",
+    "quantity": 2,
+    "assembly_mesh": "reference/72_Spiral_Diaphragm_080.stl"
   },
   {
-    "name": "59_Flexure_Alternative_120",
+    "name": "73_Spiral_Diaphragm_120",
     "group": "Fit_coupons",
     "kind": "print",
     "color": [
@@ -1343,11 +713,416 @@
       0.32,
       0.34
     ],
-    "description": "Alternative complete cassette with 1.2 mm beams. Install ONE cassette only. Print and compare stiffness/drift; width is not a force rating. Flat print, no support.",
+    "description": "Spiral diaphragm: three 240 deg arms, 1.2 mm wide, 0.8 mm thick (four 0.2 mm layers); rim and hub 1.6 mm. Print flat, arms on the bed, no support. Alternative pair: stiffer than the 1.0 mm baseline. Fit a matched pair only. Width is not a force rating. Experimental PLA bench spring; not calibrated or fatigue-qualified.",
+    "moving": false,
+    "print_orientation": "axial_rev",
+    "quantity": 2,
+    "assembly_mesh": "reference/73_Spiral_Diaphragm_120.stl"
+  },
+  {
+    "name": "68_Carriage_Spacer",
+    "group": "Pressure_head",
+    "kind": "print",
+    "color": [
+      0.055,
+      0.39,
+      0.66
+    ],
+    "description": "Sets the 20 mm spacing between the diaphragms; its two 0.8 mm bosses centre both hubs.",
+    "moving": true,
+    "print_orientation": "axial",
+    "quantity": 1,
+    "assembly_mesh": "reference/68_Carriage_Spacer.stl"
+  },
+  {
+    "name": "69_Carriage_Front",
+    "group": "Pressure_head",
+    "kind": "print",
+    "color": [
+      0.055,
+      0.39,
+      0.66
+    ],
+    "description": "Stop collar, anti-rotation key and the moving tip with the cartridge socket. The collar works between a 2 mm compression stop and a 0.6 mm extension stop. The key rides in a slot so twisting the cartridge loads the shell, not the springs. Print tip down; the collar ledge is a 2.1 mm overhang.",
+    "moving": true,
+    "print_orientation": "axial",
+    "quantity": 1,
+    "assembly_mesh": "reference/69_Carriage_Front.stl"
+  },
+  {
+    "name": "REF_Brass_Screw_M2x30",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Brass M2 x 30 cheese/pan head (non-magnetic, it passes close to the magnet). Clamps magnet cap, diaphragm hubs, spacer and front as one stack. Snug only; do not crush the hubs.",
+    "moving": true,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Brass_Screw_M2x30.stl"
+  },
+  {
+    "name": "70_Filament_Cartridge",
+    "group": "Pressure_head",
+    "kind": "print",
+    "color": [
+      0.74,
+      0.81,
+      0.8
+    ],
+    "description": "Push in and twist 30 deg. Pot the filament in the 1.3 mm bore with 38 mm free. Hold the blue tip while twisting.",
+    "moving": true,
+    "print_orientation": "axial_rev",
+    "quantity": 1,
+    "assembly_mesh": "reference/70_Filament_Cartridge.stl"
+  },
+  {
+    "name": "REF_Nylon_Filament",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "0.9 mm / 38 mm free length is an uncalibrated layout reference. A monofilament that buckles below a target cannot apply that target force.",
+    "moving": true,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Nylon_Filament.stl"
+  },
+  {
+    "name": "71_Bench_Calibration_Tip",
+    "group": "Accessories",
+    "kind": "print",
+    "color": [
+      0.055,
+      0.39,
+      0.66
+    ],
+    "description": "Rigid flat pad on the cartridge bayonet, for pressing on a kitchen balance during calibration. NEVER a skin-testing substitute. Swap for the filament cartridge after calibrating.",
+    "moving": true,
+    "print_orientation": "axial",
+    "quantity": 1,
+    "assembly_mesh": "reference/71_Bench_Calibration_Tip.stl"
+  },
+  {
+    "name": "REF_PH_Shell_Screw_1_M2x8",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 8 thread-forming (or machine screw into the printed pilot), from below. Head recessed 0.4 mm inside the barrel.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
-    "assembly_mesh": "reference/59_Flexure_Alternative_120.stl"
+    "assembly_mesh": "reference/REF_PH_Shell_Screw_1_M2x8.stl"
+  },
+  {
+    "name": "REF_PH_Shell_Screw_2_M2x8",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 8 thread-forming (or machine screw into the printed pilot), from below. Head recessed 0.4 mm inside the barrel.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Shell_Screw_2_M2x8.stl"
+  },
+  {
+    "name": "REF_PH_Shell_Screw_3_M2x12",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 12 thread-forming (or machine screw into the printed pilot), from below. Head recessed 0.4 mm inside the barrel.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Shell_Screw_3_M2x12.stl"
+  },
+  {
+    "name": "REF_PH_Shell_Screw_4_M2x12",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 12 thread-forming (or machine screw into the printed pilot), from below. Head recessed 0.4 mm inside the barrel.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Shell_Screw_4_M2x12.stl"
+  },
+  {
+    "name": "REF_PH_Shell_Screw_5_M2x8",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 8 thread-forming (or machine screw into the printed pilot), from below. Head recessed 0.4 mm inside the barrel.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Shell_Screw_5_M2x8.stl"
+  },
+  {
+    "name": "REF_PH_Shell_Screw_6_M2x8",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 8 thread-forming (or machine screw into the printed pilot), from below. Head recessed 0.4 mm inside the barrel.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_PH_Shell_Screw_6_M2x8.stl"
+  },
+  {
+    "name": "74_Vibration_Shell_Upper",
+    "group": "Vibration_head",
+    "kind": "print",
+    "color": [
+      0.74,
+      0.81,
+      0.8
+    ],
+    "description": "Same rear shroud, lugs and plug holder groove as the pressure head. Screws from below: M2 x 8 at X146.5, M2 x 12 at X166 (pairs). Print split face down.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/74_Vibration_Shell_Upper.stl"
+  },
+  {
+    "name": "75_Vibration_Shell_Lower",
+    "group": "Vibration_head",
+    "kind": "print",
+    "color": [
+      0.74,
+      0.81,
+      0.8
+    ],
+    "description": "Lower half; screw pilots and recessed heads. Printed turned over, split face down.",
+    "moving": false,
+    "print_orientation": "flip",
+    "quantity": 1,
+    "assembly_mesh": "reference/75_Vibration_Shell_Lower.stl"
+  },
+  {
+    "name": "76_Vibration_Plug_Holder",
+    "group": "Vibration_head",
+    "kind": "print",
+    "color": [
+      0.025,
+      0.32,
+      0.34
+    ],
+    "description": "Same part as 63, for the vibration head. Holds its male header.",
+    "moving": false,
+    "print_orientation": "axial",
+    "quantity": 1,
+    "assembly_mesh": "reference/76_Vibration_Plug_Holder.stl"
+  },
+  {
+    "name": "REF_VH_Male_Header_1x4",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.045,
+      0.065,
+      0.08
+    ],
+    "description": "Second 4-pin male header. Pin 1 3V3 to motor + and driver; pin 2 GND; pin 3 SIG through 10 k to GND (head ID); pin 4 DRV to the MOSFET gate.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Male_Header_1x4.stl"
+  },
+  {
+    "name": "REF_VH_Pin_1_3V3",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Pin 1 (3V3). Short end wired to the driver board.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Pin_1_3V3.stl"
+  },
+  {
+    "name": "REF_VH_Pin_2_GND",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Pin 2 (GND). Short end wired to the driver board.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Pin_2_GND.stl"
+  },
+  {
+    "name": "REF_VH_Pin_3_SIG",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Pin 3 (SIG). Short end wired to the driver board.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Pin_3_SIG.stl"
+  },
+  {
+    "name": "REF_VH_Pin_4_DRV",
+    "group": "Hardware",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Pin 4 (DRV). Short end wired to the driver board.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Pin_4_DRV.stl"
+  },
+  {
+    "name": "77_Vibration_Dome_Cap",
+    "group": "Vibration_head",
+    "kind": "print",
+    "color": [
+      0.025,
+      0.32,
+      0.34
+    ],
+    "description": "Dome cap. Its rib sits in the front groove of the shell and is captured when the halves close. Coin motor glued to the inside of the dome face. Print spigot down, no support.",
+    "moving": false,
+    "print_orientation": "axial_rev",
+    "quantity": 1,
+    "assembly_mesh": "reference/77_Vibration_Dome_Cap.stl"
+  },
+  {
+    "name": "REF_CoinMotor_10x2_Fafeicy",
+    "group": "Vibration_head",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "Fafeicy flat vibration motor 10 x 2 mm, 3.0 V rated (2.3-4.0 V), 80 mA, 27 mm leads. Adhesive face against the dome face; leads back to the driver board.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_CoinMotor_10x2_Fafeicy.stl"
+  },
+  {
+    "name": "REF_Vibration_Driver_20x10",
+    "group": "Vibration_head",
+    "kind": "reference",
+    "color": [
+      0.03,
+      0.24,
+      0.17
+    ],
+    "description": "20 x 10 mm perfboard: AO3400A MOSFET, flyback diode, gate resistor and 100 k pull-down, 10 k ID resistor. Parts on one side, 4 mm max.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_Vibration_Driver_20x10.stl"
+  },
+  {
+    "name": "REF_VH_Shell_Screw_1_M2x8",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 8 from below; head recessed.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Shell_Screw_1_M2x8.stl"
+  },
+  {
+    "name": "REF_VH_Shell_Screw_2_M2x8",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 8 from below; head recessed.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Shell_Screw_2_M2x8.stl"
+  },
+  {
+    "name": "REF_VH_Shell_Screw_3_M2x12",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 12 from below; head recessed.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Shell_Screw_3_M2x12.stl"
+  },
+  {
+    "name": "REF_VH_Shell_Screw_4_M2x12",
+    "group": "Fasteners",
+    "kind": "reference",
+    "color": [
+      0.87,
+      0.61,
+      0.2
+    ],
+    "description": "M2 x 12 from below; head recessed.",
+    "moving": false,
+    "print_orientation": "flat",
+    "quantity": 1,
+    "assembly_mesh": "reference/REF_VH_Shell_Screw_4_M2x12.stl"
   },
   {
     "name": "52_Hardware_Fit_Coupon",
@@ -1358,40 +1133,40 @@
       0.32,
       0.34
     ],
-    "description": "Left to right holes 2.2 / 2.4 / 3.2 / 3.4 mm; magnet-stack pocket matching part 46; 4.6 x 3.3 TO92 pocket. Hex pockets AF4.5 / AF5.8. Print before full head.",
+    "description": "Holes left to right: 1.6 mm M2 pilot, 2.2 mm M2 clearance, 3.4 mm M3 clearance, 4.1 mm M3 insert seat. Then the magnet-stack pocket (part 65), the 49E pocket (part 64), the brass-nut hex (part 65), the male-header slot (parts 63/76, upright) and the female-housing slot (part 60, lying). Print before anything else.",
     "moving": false,
     "print_orientation": "flat",
     "quantity": 1,
     "assembly_mesh": "reference/52_Hardware_Fit_Coupon.stl"
   },
   {
-    "name": "53_Cartridge_Receiver_Coupon",
+    "name": "53_Joint_Socket_Coupon",
     "group": "Fit_coupons",
     "kind": "print",
     "color": [
-      0.055,
-      0.39,
-      0.66
+      0.025,
+      0.32,
+      0.34
     ],
-    "description": "Exact front of carriage 44 including lock pocket and retained bayonet track. Test with part 48 before full carriage.",
+    "description": "Front 16 mm of the handle nose: socket bore and twist-lock channels. Try it with coupon 54 before printing the handle halves. Print joint face down.",
     "moving": false,
     "print_orientation": "axial",
     "quantity": 1,
-    "assembly_mesh": "reference/53_Cartridge_Receiver_Coupon.stl"
+    "assembly_mesh": "reference/53_Joint_Socket_Coupon.stl"
   },
   {
-    "name": "55_Spring_Assembly_Bridge",
-    "group": "Accessories",
+    "name": "54_Joint_Spigot_Coupon",
+    "group": "Fit_coupons",
     "kind": "print",
     "color": [
-      0.75,
-      0.09,
-      0.06
+      0.025,
+      0.32,
+      0.34
     ],
-    "description": "Temporary open assembly fixture: replaces lid using the two front M3 x 35 underside screws and two M3 nuts in its underside pockets, holds the M3 x 20 service pin while leaving both fixed cassette screws accessible. Three extra M3 nuts. Remove bridge before fitting lid; never leave it inside the head.",
+    "description": "Rear of either head: spigot, three lugs, plug shroud and key slots, with a plug-holder seat. Push into coupon 53 at the one entry angle and twist 35 deg. Print shoulder down.",
     "moving": false,
-    "print_orientation": "flat",
+    "print_orientation": "axial",
     "quantity": 1,
-    "assembly_mesh": "reference/55_Spring_Assembly_Bridge.stl"
+    "assembly_mesh": "reference/54_Joint_Spigot_Coupon.stl"
   }
 ]

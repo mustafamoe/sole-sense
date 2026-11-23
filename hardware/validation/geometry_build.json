@@ -49,210 +49,6 @@
       ],
       "kind": "print"
     },
-    "32_Collar_Safety_Slider": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 274.19212495687594,
-      "bbox_mm": [
-        19.400000000000006,
-        7.6,
-        7.600000000000001
-      ],
-      "kind": "print"
-    },
-    "33_Captive_Collar_Right": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 4750.64289982306,
-      "bbox_mm": [
-        19.599999999999994,
-        30.850000000000037,
-        61.999274189299996
-      ],
-      "kind": "print"
-    },
-    "40_Captive_Collar_Left": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 4750.6414534088235,
-      "bbox_mm": [
-        19.599999999999994,
-        30.850000000000016,
-        61.999274189299996
-      ],
-      "kind": "print"
-    },
-    "06_Fixed_Contact_Carrier": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 3005.1271953340147,
-      "bbox_mm": [
-        4.699999999999989,
-        30.00000000000057,
-        22.000000000000043
-      ],
-      "kind": "reference"
-    },
-    "10_Vibration_Head_Body": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 15644.68322759993,
-      "bbox_mm": [
-        28.650000000000006,
-        60.5,
-        54.0
-      ],
-      "kind": "print"
-    },
-    "11_Vibration_Dome_Cap": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 10182.485732317386,
-      "bbox_mm": [
-        17.0,
-        54.0,
-        54.0
-      ],
-      "kind": "print"
-    },
-    "37_Head_Contact_Carrier": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 2958.323082857731,
-      "bbox_mm": [
-        3.0,
-        43.6,
-        35.3
-      ],
-      "kind": "reference"
-    },
-    "38_Joint_Male_Coupon": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 17008.231136115275,
-      "bbox_mm": [
-        17.450000000000017,
-        60.5,
-        54.0
-      ],
-      "kind": "print"
-    },
-    "39_Joint_Female_Coupon": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 10131.277122550291,
-      "bbox_mm": [
-        12.0,
-        60.0,
-        60.0
-      ],
-      "kind": "print"
-    },
-    "REF_Handle_Pad_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 4.869468613064129,
-      "bbox_mm": [
-        3.1999999999999886,
-        4.0,
-        4.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Handle_Pad_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 4.869468613064129,
-      "bbox_mm": [
-        3.1999999999999886,
-        4.0,
-        4.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Handle_Pad_3": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 4.869468613064129,
-      "bbox_mm": [
-        3.1999999999999886,
-        4.0,
-        4.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Handle_Pad_4": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 4.869468613064129,
-      "bbox_mm": [
-        3.1999999999999886,
-        4.0,
-        4.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Vibration_head_Spring_Pin_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 17.779843622991425,
-      "bbox_mm": [
-        7.799999999999983,
-        1.8999999999999986,
-        1.9
-      ],
-      "kind": "reference"
-    },
-    "REF_Vibration_head_Spring_Pin_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 17.77984362299143,
-      "bbox_mm": [
-        7.799999999999983,
-        1.9000000000000004,
-        1.9
-      ],
-      "kind": "reference"
-    },
-    "REF_Vibration_head_Spring_Pin_3": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 17.77984362299143,
-      "bbox_mm": [
-        7.799999999999983,
-        1.9000000000000004,
-        1.9
-      ],
-      "kind": "reference"
-    },
-    "REF_Vibration_head_Spring_Pin_4": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 17.779843622991425,
-      "bbox_mm": [
-        7.799999999999983,
-        1.8999999999999986,
-        1.9
-      ],
-      "kind": "reference"
-    },
     "REF_18650_67x18p6": {
       "valid": true,
       "closed": true,
@@ -286,18 +82,6 @@
         8.600000000000001,
         4.2,
         7.399999999999999
-      ],
-      "kind": "reference"
-    },
-    "REF_Vibration_Driver_Reserve_6x20x10": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 1199.9999999999998,
-      "bbox_mm": [
-        6.0,
-        20.0,
-        10.0
       ],
       "kind": "reference"
     },
@@ -413,11 +197,11 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 36960.74084555857,
+      "volume_mm3": 34989.649786032256,
       "bbox_mm": [
         150.0,
-        59.99924999531244,
-        41.9
+        50.8944911701286,
+        36.79502060672506
       ],
       "kind": "print"
     },
@@ -425,131 +209,239 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 34870.495402317945,
+      "volume_mm3": 32759.670925337727,
       "bbox_mm": [
         150.0,
-        59.99924999531245,
-        32.374390243902454
+        49.78898234026049,
+        29.911234989535203
       ],
       "kind": "print"
     },
-    "REF_Head_Harness_Dupont_1x4": {
+    "REF_Nose_Screw_M3x16_1": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 742.56,
+      "volume_mm3": 184.3722188575509,
       "bbox_mm": [
-        28.0,
-        10.2,
-        2.6
+        5.5,
+        5.5,
+        19.0
       ],
       "kind": "reference"
     },
-    "REF_CoinMotor_10x2_Fafeicy": {
+    "REF_Nose_Insert_M3_1": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 157.0796326794897,
-      "bbox_mm": [
-        2.0,
-        10.0,
-        10.0
-      ],
-      "kind": "reference"
-    },
-    "41_R04_Joint_Adaptor": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 15856.760915185403,
-      "bbox_mm": [
-        21.65000000000353,
-        60.5,
-        59.000000000000064
-      ],
-      "kind": "print"
-    },
-    "42_Magnetic_Chassis": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 38734.23170038962,
-      "bbox_mm": [
-        76.0000000000019,
-        56.00000000000085,
-        35.00000060000676
-      ],
-      "kind": "print"
-    },
-    "43_Removable_Lid": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 33449.96687688817,
-      "bbox_mm": [
-        76.00000000000026,
-        56.000000000000036,
-        9.000000000067041
-      ],
-      "kind": "print"
-    },
-    "56_Teal_Spine_Inlay": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 243.63685298136338,
-      "bbox_mm": [
-        27.600000000000023,
-        8.6,
-        1.1000000000000014
-      ],
-      "kind": "print"
-    },
-    "44_Moving_Carriage": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 7346.729899564165,
-      "bbox_mm": [
-        63.599999999999994,
-        32.3,
-        29.966963619920016
-      ],
-      "kind": "print"
-    },
-    "46_Magnet_Retainer": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 304.51155842895497,
-      "bbox_mm": [
-        6.0,
-        16.0,
-        10.0
-      ],
-      "kind": "print"
-    },
-    "REF_Magnet_Stack": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 28.274333882308134,
+      "volume_mm3": 22.540927289506815,
       "bbox_mm": [
         4.0,
-        3.0,
-        3.0
+        4.0,
+        4.1
       ],
       "kind": "reference"
     },
-    "47_Adjustable_Hall_Mount": {
+    "REF_Nose_Screw_M3x16_2": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 989.1046157741641,
+      "volume_mm3": 184.3722188575509,
+      "bbox_mm": [
+        5.5,
+        5.5,
+        19.0
+      ],
+      "kind": "reference"
+    },
+    "REF_Nose_Insert_M3_2": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 22.540927289506815,
+      "bbox_mm": [
+        4.0,
+        4.0,
+        4.1
+      ],
+      "kind": "reference"
+    },
+    "60_Plug_Carrier": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 1965.618849526489,
+      "bbox_mm": [
+        10.349999999999994,
+        21.6,
+        21.6
+      ],
+      "kind": "print"
+    },
+    "REF_Female_Dupont_1x4": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 330.90992000000006,
+      "bbox_mm": [
+        14.0,
+        2.54,
+        10.16
+      ],
+      "kind": "reference"
+    },
+    "REF_Handle_Wire_1_3V3": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 3.3080970642300445,
+      "bbox_mm": [
+        5.199999999999989,
+        0.9,
+        0.8999999999999999
+      ],
+      "kind": "reference"
+    },
+    "REF_Handle_Wire_2_GND": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 3.3080970642300453,
+      "bbox_mm": [
+        5.199999999999989,
+        0.9,
+        0.8999999999999999
+      ],
+      "kind": "reference"
+    },
+    "REF_Handle_Wire_3_SIG": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 3.3080970642300453,
+      "bbox_mm": [
+        5.199999999999989,
+        0.9,
+        0.8999999999999999
+      ],
+      "kind": "reference"
+    },
+    "REF_Handle_Wire_4_DRV": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 3.3080970642300453,
+      "bbox_mm": [
+        5.199999999999989,
+        0.9,
+        0.8999999999999999
+      ],
+      "kind": "reference"
+    },
+    "61_Pressure_Shell_Upper": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 6655.4055023802575,
+      "bbox_mm": [
+        62.95000000000002,
+        26.843326567251353,
+        13.42166328362569
+      ],
+      "kind": "print"
+    },
+    "62_Pressure_Shell_Lower": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 6280.6813068525835,
+      "bbox_mm": [
+        62.95000000000002,
+        26.843326567251353,
+        13.421663283625685
+      ],
+      "kind": "print"
+    },
+    "63_Pressure_Plug_Holder": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 559.7022738212116,
+      "bbox_mm": [
+        2.799999999999983,
+        17.0,
+        17.0
+      ],
+      "kind": "print"
+    },
+    "REF_PH_Male_Header_1x4": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 59.15399999999999,
+      "bbox_mm": [
+        2.5,
+        2.5,
+        10.120000000000001
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Pin_1_3V3": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 4.095999999999997,
       "bbox_mm": [
         10.0,
-        20.0,
-        20.0
+        0.64,
+        0.6399999999999997
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Pin_2_GND": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 4.096000000000001,
+      "bbox_mm": [
+        10.0,
+        0.64,
+        0.6400000000000001
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Pin_3_SIG": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 4.096000000000001,
+      "bbox_mm": [
+        10.0,
+        0.64,
+        0.6400000000000001
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Pin_4_DRV": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 4.095999999999997,
+      "bbox_mm": [
+        10.0,
+        0.64,
+        0.6399999999999997
+      ],
+      "kind": "reference"
+    },
+    "64_Hall_Puck": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 235.77981796195837,
+      "bbox_mm": [
+        4.949999999999989,
+        9.0,
+        9.0
       ],
       "kind": "print"
     },
@@ -569,11 +461,11 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 1.4400000000000202,
+      "volume_mm3": 0.5152211951887253,
       "bbox_mm": [
-        0.4000000000000057,
-        0.40000000000000036,
-        9.0
+        4.099999999999994,
+        0.3999999999999999,
+        0.4
       ],
       "kind": "reference"
     },
@@ -581,11 +473,11 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 1.4400000000000208,
+      "volume_mm3": 0.5152211951887253,
       "bbox_mm": [
-        0.4000000000000057,
-        0.40000000000000036,
-        9.0
+        4.099999999999994,
+        0.4,
+        0.4
       ],
       "kind": "reference"
     },
@@ -593,532 +485,457 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 1.4400000000000213,
+      "volume_mm3": 0.5152211951887253,
       "bbox_mm": [
-        0.4000000000000057,
-        0.40000000000000036,
-        9.0
+        4.099999999999994,
+        0.3999999999999999,
+        0.4
       ],
       "kind": "reference"
     },
-    "48_Locking_Filament_Cartridge": {
+    "65_Magnet_Cap": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 1567.0822720749277,
+      "volume_mm3": 112.11113973130796,
       "bbox_mm": [
-        10.400000000000006,
-        20.89065420560766,
-        21.0
+        6.0,
+        6.0,
+        6.0
       ],
       "kind": "print"
     },
-    "REF_Nylon_Unrated": {
+    "REF_Magnet_Stack": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 24.174555469373455,
+      "volume_mm3": 28.274333882308134,
       "bbox_mm": [
-        37.99999999999997,
+        4.0,
+        3.0,
+        3.0
+      ],
+      "kind": "reference"
+    },
+    "REF_Brass_Nut_M2": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 17.768680743380333,
+      "bbox_mm": [
+        1.5000000000000568,
+        4.618802153517007,
+        4.0
+      ],
+      "kind": "reference"
+    },
+    "66_Spiral_Diaphragm_A": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 243.53571174643898,
+      "bbox_mm": [
+        1.6000000000000512,
+        19.0,
+        19.0
+      ],
+      "kind": "print"
+    },
+    "67_Spiral_Diaphragm_B": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 243.53569168327442,
+      "bbox_mm": [
+        1.6000000000000796,
+        19.0,
+        19.0
+      ],
+      "kind": "print"
+    },
+    "72_Spiral_Diaphragm_080": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 231.67060456694884,
+      "bbox_mm": [
+        1.600000000000108,
+        19.0,
+        19.0
+      ],
+      "kind": "print"
+    },
+    "73_Spiral_Diaphragm_120": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 255.40301890467288,
+      "bbox_mm": [
+        1.6000000000000512,
+        19.0,
+        19.0
+      ],
+      "kind": "print"
+    },
+    "68_Carriage_Spacer": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 456.2974833779961,
+      "bbox_mm": [
+        20.0,
+        6.0,
+        6.0
+      ],
+      "kind": "print"
+    },
+    "69_Carriage_Front": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 523.6916389276328,
+      "bbox_mm": [
+        17.400000000000006,
+        11.0,
+        12.1
+      ],
+      "kind": "print"
+    },
+    "REF_Brass_Screw_M2x30": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 108.9912739309907,
+      "bbox_mm": [
+        31.30000000000001,
+        3.8,
+        3.8
+      ],
+      "kind": "reference"
+    },
+    "70_Filament_Cartridge": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 178.85190647990666,
+      "bbox_mm": [
+        11.199999999999989,
+        6.8,
+        6.8
+      ],
+      "kind": "print"
+    },
+    "REF_Nylon_Filament": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 25.892221252723672,
+      "bbox_mm": [
+        40.69999999999999,
         0.9,
         0.9
       ],
       "kind": "reference"
     },
-    "49_Bench_Calibration_Cartridge": {
+    "71_Bench_Calibration_Tip": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 1905.2503782282356,
+      "volume_mm3": 262.4174088872804,
       "bbox_mm": [
-        21.30000000000001,
-        20.890654205607717,
-        21.0
+        14.0,
+        8.0,
+        8.0
       ],
       "kind": "print"
     },
-    "REF_Magnet_Screw_1": {
+    "REF_PH_Shell_Screw_1_M2x8": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 60.38141080199583,
-      "bbox_mm": [
-        14.0,
-        3.8,
-        3.8
-      ],
-      "kind": "reference"
-    },
-    "REF_Magnet_Nut_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 18.53856922933182,
-      "bbox_mm": [
-        1.6000000000000227,
-        4.000000000000001,
-        4.618802153517007
-      ],
-      "kind": "reference"
-    },
-    "REF_Magnet_Screw_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 60.38141080199583,
-      "bbox_mm": [
-        14.0,
-        3.8000000000000007,
-        3.8
-      ],
-      "kind": "reference"
-    },
-    "REF_Magnet_Nut_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 18.53856922933182,
-      "bbox_mm": [
-        1.6000000000000512,
-        4.0,
-        4.618802153517007
-      ],
-      "kind": "reference"
-    },
-    "REF_Adaptor_Screw_1_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 98.65268520710845,
-      "bbox_mm": [
-        9.650000000000006,
-        5.700000000000003,
-        5.699999999999999
-      ],
-      "kind": "reference"
-    },
-    "REF_Adaptor_Nut_1_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 50.13114451179008,
-      "bbox_mm": [
-        2.400000000000034,
-        5.5,
-        6.350852961085884
-      ],
-      "kind": "reference"
-    },
-    "REF_Adaptor_Screw_1_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 98.65268520710845,
-      "bbox_mm": [
-        9.650000000000006,
-        5.700000000000003,
-        5.699999999999999
-      ],
-      "kind": "reference"
-    },
-    "REF_Adaptor_Nut_1_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 50.13114451179008,
-      "bbox_mm": [
-        2.400000000000034,
-        5.5,
-        6.350852961085884
-      ],
-      "kind": "reference"
-    },
-    "REF_Adaptor_Screw_2_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 98.65268520710845,
-      "bbox_mm": [
-        9.650000000000006,
-        5.700000000000003,
-        5.699999999999999
-      ],
-      "kind": "reference"
-    },
-    "REF_Adaptor_Nut_2_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 50.13114451179008,
-      "bbox_mm": [
-        2.400000000000034,
-        5.5,
-        6.350852961085884
-      ],
-      "kind": "reference"
-    },
-    "REF_Adaptor_Screw_2_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 98.65268520710845,
-      "bbox_mm": [
-        9.650000000000006,
-        5.700000000000003,
-        5.699999999999999
-      ],
-      "kind": "reference"
-    },
-    "REF_Adaptor_Nut_2_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 50.13114451179008,
-      "bbox_mm": [
-        2.400000000000034,
-        5.5,
-        6.350852961085884
-      ],
-      "kind": "reference"
-    },
-    "REF_Flexure_Fixed_Screw_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 47.81504018763674,
-      "bbox_mm": [
-        3.8000000000000114,
-        3.799999999999997,
-        10.000000000000002
-      ],
-      "kind": "reference"
-    },
-    "REF_Flexure_Fixed_Nut_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 18.53856922933185,
-      "bbox_mm": [
-        4.0,
-        4.618802153517009,
-        1.5999999999999996
-      ],
-      "kind": "reference"
-    },
-    "REF_Flexure_Fixed_Screw_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 47.81504018763673,
-      "bbox_mm": [
-        3.8000000000000114,
-        3.799999999999997,
-        10.000000000000002
-      ],
-      "kind": "reference"
-    },
-    "REF_Flexure_Fixed_Nut_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 18.538569229331852,
-      "bbox_mm": [
-        4.0,
-        4.618802153517009,
-        1.5999999999999996
-      ],
-      "kind": "reference"
-    },
-    "REF_Flexure_Moving_Screw_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 47.81504018763673,
+      "volume_mm3": 39.8762355520153,
       "bbox_mm": [
         3.8000000000000114,
         3.8000000000000007,
+        9.3
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Shell_Screw_2_M2x8": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 39.8762355520153,
+      "bbox_mm": [
+        3.8000000000000114,
+        3.8000000000000007,
+        9.3
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Shell_Screw_3_M2x12": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 52.442606166374496,
+      "bbox_mm": [
+        3.8000000000000114,
+        3.8000000000000007,
+        13.3
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Shell_Screw_4_M2x12": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 52.44260616637448,
+      "bbox_mm": [
+        3.8000000000000114,
+        3.8000000000000007,
+        13.3
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Shell_Screw_5_M2x8": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 39.8762355520153,
+      "bbox_mm": [
+        3.8000000000000114,
+        3.799999999999999,
+        9.3
+      ],
+      "kind": "reference"
+    },
+    "REF_PH_Shell_Screw_6_M2x8": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 39.8762355520153,
+      "bbox_mm": [
+        3.8000000000000114,
+        3.799999999999999,
+        9.3
+      ],
+      "kind": "reference"
+    },
+    "74_Vibration_Shell_Upper": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 3629.9704819932626,
+      "bbox_mm": [
+        38.25,
+        26.843326567251353,
+        13.42166328362568
+      ],
+      "kind": "print"
+    },
+    "75_Vibration_Shell_Lower": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 3370.320995240028,
+      "bbox_mm": [
+        38.25,
+        26.843326567251353,
+        13.421663283625684
+      ],
+      "kind": "print"
+    },
+    "76_Vibration_Plug_Holder": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 559.7022738212116,
+      "bbox_mm": [
+        2.799999999999983,
+        17.0,
+        17.0
+      ],
+      "kind": "print"
+    },
+    "REF_VH_Male_Header_1x4": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 59.15399999999999,
+      "bbox_mm": [
+        2.5,
+        2.5,
+        10.120000000000001
+      ],
+      "kind": "reference"
+    },
+    "REF_VH_Pin_1_3V3": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 4.710399999999998,
+      "bbox_mm": [
+        11.5,
+        0.64,
+        0.6399999999999997
+      ],
+      "kind": "reference"
+    },
+    "REF_VH_Pin_2_GND": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 4.710400000000001,
+      "bbox_mm": [
+        11.5,
+        0.64,
+        0.6400000000000001
+      ],
+      "kind": "reference"
+    },
+    "REF_VH_Pin_3_SIG": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 4.710400000000001,
+      "bbox_mm": [
+        11.5,
+        0.64,
+        0.6400000000000001
+      ],
+      "kind": "reference"
+    },
+    "REF_VH_Pin_4_DRV": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 4.710399999999998,
+      "bbox_mm": [
+        11.5,
+        0.64,
+        0.6399999999999997
+      ],
+      "kind": "reference"
+    },
+    "77_Vibration_Dome_Cap": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 2772.3307357247854,
+      "bbox_mm": [
+        12.599999999999994,
+        23.2,
+        23.2
+      ],
+      "kind": "print"
+    },
+    "REF_CoinMotor_10x2_Fafeicy": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 157.07963267948966,
+      "bbox_mm": [
+        2.0,
+        10.0,
         10.0
       ],
       "kind": "reference"
     },
-    "REF_Flexure_Moving_Nut_1": {
+    "REF_Vibration_Driver_20x10": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 18.538569229331838,
+      "volume_mm3": 943.1999999999988,
       "bbox_mm": [
-        4.0,
-        4.618802153517006,
-        1.6000000000000014
+        19.799999999999983,
+        10.0,
+        5.6
       ],
       "kind": "reference"
     },
-    "REF_Flexure_Moving_Screw_2": {
+    "REF_VH_Shell_Screw_1_M2x8": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 47.81504018763673,
+      "volume_mm3": 39.8762355520153,
       "bbox_mm": [
         3.8000000000000114,
         3.8000000000000007,
-        10.0
+        9.3
       ],
       "kind": "reference"
     },
-    "REF_Flexure_Moving_Nut_2": {
+    "REF_VH_Shell_Screw_2_M2x8": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 18.538569229331834,
-      "bbox_mm": [
-        4.0,
-        4.618802153517006,
-        1.6000000000000014
-      ],
-      "kind": "reference"
-    },
-    "REF_Lid_Screw_1_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 318.6753047985145,
-      "bbox_mm": [
-        5.5,
-        5.5,
-        38.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Lid_Nut_1_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 50.131144511790055,
-      "bbox_mm": [
-        5.5,
-        6.350852961085884,
-        2.400000000000002
-      ],
-      "kind": "reference"
-    },
-    "REF_Lid_Screw_1_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 318.6753047985145,
-      "bbox_mm": [
-        5.5,
-        5.5,
-        38.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Lid_Nut_1_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 50.131144511790055,
-      "bbox_mm": [
-        5.5,
-        6.350852961085884,
-        2.400000000000002
-      ],
-      "kind": "reference"
-    },
-    "REF_Lid_Screw_2_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 318.6753047985145,
-      "bbox_mm": [
-        5.5,
-        5.5,
-        38.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Lid_Nut_2_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 50.13114451179006,
-      "bbox_mm": [
-        5.5,
-        6.350852961085884,
-        2.400000000000002
-      ],
-      "kind": "reference"
-    },
-    "REF_Lid_Screw_2_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 318.6753047985145,
-      "bbox_mm": [
-        5.5,
-        5.5,
-        38.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Lid_Nut_2_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 50.13114451179005,
-      "bbox_mm": [
-        5.5,
-        6.350852961085884,
-        2.400000000000002
-      ],
-      "kind": "reference"
-    },
-    "REF_Sensor_Adjust_Screw_1": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 127.82355109293471,
-      "bbox_mm": [
-        5.5,
-        5.5,
-        11.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Sensor_Adjust_Screw_2": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 127.8235510929347,
-      "bbox_mm": [
-        5.5,
-        5.5,
-        11.0
-      ],
-      "kind": "reference"
-    },
-    "REF_Cartridge_Lock_M2x12": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 60.38141080199591,
+      "volume_mm3": 39.8762355520153,
       "bbox_mm": [
         3.8000000000000114,
-        3.8,
-        14.0
+        3.8000000000000007,
+        9.3
       ],
       "kind": "reference"
     },
-    "REF_Service_Pin_M3x20": {
+    "REF_VH_Shell_Screw_3_M2x12": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 212.64655273985903,
+      "volume_mm3": 52.442606166374496,
       "bbox_mm": [
-        5.5,
-        5.5,
-        23.0
+        3.8000000000000114,
+        3.8000000000000007,
+        13.3
       ],
       "kind": "reference"
     },
-    "50_Service_Lock_Knob": {
+    "REF_VH_Shell_Screw_4_M2x12": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 461.96491652507206,
+      "volume_mm3": 52.442606166374496,
       "bbox_mm": [
-        11.0,
-        11.0,
-        6.0
+        3.8000000000000114,
+        3.8000000000000007,
+        13.3
       ],
-      "kind": "print"
-    },
-    "51_Cartridge_Lock_Knob": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 218.1482668744581,
-      "bbox_mm": [
-        9.0,
-        9.0,
-        4.000000000000002
-      ],
-      "kind": "print"
-    },
-    "57_Printed_Flexure_080": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 1149.893951051373,
-      "bbox_mm": [
-        43.0,
-        35.4,
-        2.400000000000004
-      ],
-      "kind": "print"
-    },
-    "58_Flexure_Alternative_100": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 1172.933951051371,
-      "bbox_mm": [
-        43.0,
-        35.4,
-        2.400000000000002
-      ],
-      "kind": "print"
-    },
-    "59_Flexure_Alternative_120": {
-      "valid": true,
-      "closed": true,
-      "solids": 1,
-      "volume_mm3": 1195.97395105137,
-      "bbox_mm": [
-        43.0,
-        35.4,
-        2.4000000000000057
-      ],
-      "kind": "print"
+      "kind": "reference"
     },
     "52_Hardware_Fit_Coupon": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 8765.450426491647,
+      "volume_mm3": 9598.900127408542,
       "bbox_mm": [
-        65.0,
+        72.0,
         28.0,
         5.0
       ],
       "kind": "print"
     },
-    "53_Cartridge_Receiver_Coupon": {
+    "53_Joint_Socket_Coupon": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 1886.302991908266,
+      "volume_mm3": 6884.779246570369,
       "bbox_mm": [
-        7.700000000000017,
-        20.6,
-        23.5
+        16.0,
+        38.70289658335908,
+        38.74404042630658
       ],
       "kind": "print"
     },
-    "55_Spring_Assembly_Bridge": {
+    "54_Joint_Spigot_Coupon": {
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 2596.648488629636,
+      "volume_mm3": 2692.072511957048,
       "bbox_mm": [
-        20.851035351392,
-        42.10207070278496,
-        8.0
+        19.25,
+        26.843326567251353,
+        26.843326567251353
       ],
       "kind": "print"
     }
-  },
-  "static_collisions": [],
-  "motion": [],
-  "stops": []
+  }
 }

@@ -25,9 +25,13 @@ report['charger_usb_plug']={'receptacle_face_y_mm':port.YMin,'collisions':worst(
 d=P['display'];aw,ad=d['active_area_mm'];oled=shape('REF_OLED_096in_SSD1306').BoundBox
 sight=box(40-aw/2,-d['glass_center_offset_from_pin_edge_mm']-ad/2,oled.ZMax,aw,ad,20)
 report['display_view']={'collisions':worst(sight,handle)}
-# Vibration configuration: motor, driver reserve and harness against the vibration head.
-vib=['10_Vibration_Head_Body','11_Vibration_Dome_Cap']
-report['vibration_head']={n:worst(shape(n),vib) for n in ['REF_CoinMotor_10x2_Fafeicy','REF_Vibration_Driver_Reserve_6x20x10','REF_Head_Harness_Dupont_1x4']}
+# Vibration configuration: motor and driver board against the vibration head's printed parts and its plug.
+vib=[d['name'] for d in md if d['group']=='Vibration_head' and d['kind']=='print']+[d['name'] for d in md if d['name'].startswith('REF_VH_')]
+report['vibration_head']={n:worst(shape(n),vib) for n in ['REF_CoinMotor_10x2_Fafeicy','REF_Vibration_Driver_20x10']}
+# Plug: the four pins line up with the four female holes, in the same order, when the head is home.
+pins=sorted([d['name'] for d in md if d['name'].startswith('REF_PH_Pin_')]);fem=shape('REF_Female_Dupont_1x4').BoundBox
+report['plug']={'pins':[{'pin':n,'z_mm':round(shape(n).BoundBox.Center.z,3),'reach_into_female_mm':round(fem.XMax-shape(n).BoundBox.XMin,2),'touches_female':shape(n).common(shape('REF_Female_Dupont_1x4')).Volume>1e-4} for n in pins],
+ 'order_matches_handle_wires':[n.split('_')[-1] for n in pins]==[d['name'].split('_')[-1] for d in md if d['name'].startswith('REF_Handle_Wire_')]}
 # On-axis field of a cylindrical magnet stack; remanence assumed 1.2 T (N35) because the grade is unknown.
 m=P['magnet'];R=m['diameter_mm']/2;L=m['thickness_mm']*m['stack'];BR=1.2
 def field_mT(z):return 1000*BR/2*((z+L)/math.hypot(R,z+L)-z/math.hypot(R,z))
@@ -39,5 +43,6 @@ print(json.dumps(report,indent=2),flush=True)
 assert not report['esp32_usb_plug']['collisions'] and not report['charger_usb_plug']['collisions'],'USB plug blocked'
 assert not report['display_view']['collisions'],'Display active area covered'
 assert not any(report['vibration_head'].values()),'Vibration head collision'
+assert report['plug']['order_matches_handle_wires'] and all(not p['touches_female'] and p['reach_into_female_mm']>5 for p in report['plug']['pins']),'Plug alignment'
 assert rows[-1]['field_mT']<65,'Magnet field exceeds typical 49E linear range at full compression'
 print('ELECTRONICS_CHECKS_PASSED')

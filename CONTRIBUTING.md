@@ -15,7 +15,7 @@ Coordinate before editing the same FreeCAD or Blender file: binary design files 
 
 - Change the design in place. Do not add revision folders, version suffixes in file names (`_R09`, `_v2`, `_final`) or copies of superseded files; commits, branches and tags are the version history. Tag a milestone (`design-r09`) when a design is ready to build.
 - Do not commit generated packages such as ZIPs. Build them into `dist/` and attach them to a GitHub release.
-- Keep `hardware/source/retained/`: the build script reads its CAD to reproduce the joint, cartridge, handle and vibration-head parts.
+- Keep `hardware/source/retained/`: the build script reads its CAD to reproduce the handle and its trays. The heads, nose and plug are built from `hardware/source/head_geometry.py`.
 - Keep dimensions in millimetres and force measurements explicitly in gf or N.
 - Include native CAD, editable construction scripts/parameters, exported parts, and relevant validation results in the same change.
 - Keep matching interfaces and fasteners together. Describe interface changes that make earlier prints incompatible in the commit message and pull request; run `hardware/source/check_changes.py` to list the parts a CAD change affects.

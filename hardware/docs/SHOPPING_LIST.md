@@ -12,7 +12,7 @@ The design is fitted to the electronics already bought. Their dimensions, and wh
 | 1 | TPS61088 boost module (EC Buying) | Battery to 5 V for the ESP32 board. Set the 5 V jumper and measure the output before connecting anything. |
 | 1 | Mini microSD SPI module, 3.3 V, plus SanDisk 32 GB card | Measurement logging |
 | 1 fitted, spares | 49E linear Hall sensor, TO-92S | Pressure-head displacement sensor |
-| 2 per head | Small neodymium disc magnets, about Ø3 × 2 mm (**measure**) | Stacked in magnet holder 46 |
+| 2 | Small neodymium disc magnets, about Ø3 × 2 mm (**measure**) | Stacked in magnet cap 65 of the pressure head |
 | 1 | Fafeicy 10 × 2 mm vibration motor, 3 V | Vibration head |
 | — | M2–M5 button-head screw kit with nuts and washers | Almost every fastener; see below |
 
@@ -24,11 +24,11 @@ The design is fitted to the electronics already bought. Their dimensions, and wh
 | 1 | Slide switch, SS12D00G3 style, 0.5 A | Heel power switch between charger output and boost input |
 | 1 | 6 × 6 × 5 mm through-hole tactile switch | Top button |
 | 6 | **M3 heat-set inserts**, ≤4 mm long, for a 4.1 mm bore | Lower handle screw seats. Test one in coupon 52's 4.1 mm hole first. |
-| 4 | **M3 × 35 socket-cap screws** | Head cover, from underneath. Two also hold the assembly bridge. |
-| 2 | **M2 × 25 screws** | Collar half through-bolts; nuts come from the kit |
+| 1 + 1 | **Brass M2 × 30 screw (cheese or pan head, head no wider than Ø4 mm) and a brass M2 nut** | Clamps the pressure head's moving carriage. Brass because it passes close to the magnet. |
 | 1 each | AO3400A N-MOSFET (SOT-23 on a small adapter) or 2N7000, 1N5819 Schottky diode, 100 Ω, 100 kΩ and 10 kΩ resistors, small perfboard ≤ 20 × 10 mm | Vibration-head motor driver and head ID |
 | 2 | 100 nF ceramic capacitors | Hall sensor and motor decoupling |
-| — | 26–28 AWG silicone wire, a 4-way female–male Dupont jumper (≥ 20 cm), heat-shrink, 2.5 mm cable ties, thin double-sided foam tape | Harness, board straps, display face |
+| 1 pack | **4-way female–male Dupont jumpers** (≥ 20 cm), or one jumper plus a 2.54 mm male pin-header strip | The built-in head plug: the female end goes in the handle, one male end (or 4 header pins) in each head |
+| — | 26–28 AWG silicone wire, heat-shrink, 2.5 mm cable ties, thin double-sided foam tape | Handle wiring, board straps, display face |
 
 Optional: an **ADS1115** ADC breakout for finer force resolution than the ESP32's own ADC (no internal mount yet), and two 100 kΩ resistors for a battery-voltage divider.
 
@@ -38,24 +38,17 @@ All screws are from the kit (button head, 10.9 alloy steel) unless marked **buy*
 
 | Qty | Fastener | Where |
 |---|---|---|
-| 4 | M2 × 8 | Flexure cassette: 2 fixed-rail screws from above, 2 moving-rail screws from below |
-| 2 | M2 × 12 | Magnet holder 46 |
-| 1 | M2 × 12 | Cartridge lock |
-| 7 | M2 nuts | 2 + 2 cassette, 2 magnet holder, 1 cartridge lock |
-| 4 | M3 × 8 | Joint adaptor 41 (button heads are required in its counterbores) |
-| 2 | M3 × 8 | Sensor mount 47; the tips finish flush with the chassis underside |
-| 1 | M3 × 20 | Service lock pin; knob 50 bonds over its head |
-| 4 | **M3 × 35 socket cap (buy)** | Head cover |
-| 14 | M3 nuts | 4 adaptor, 4 cover, 2 sensor mount, 1 service lock in the cover, 3 spare for the bridge |
-| 6 | M3 × 16 | Handle halves into the heat-set inserts |
+| 4 | M2 × 8 | Pressure head shells, rear and front pairs, from below |
+| 2 | M2 × 12 | Pressure head shells, middle pair, from below |
+| 1 + 1 | **Brass M2 × 30 + brass M2 nut (buy)** | Pressure head carriage stack |
+| 2 | M2 × 8 | Vibration head shells, rear pair |
+| 2 | M2 × 12 | Vibration head shells, front pair |
+| 6 | M3 × 16 | Handle halves into the heat-set inserts: four along the grip, two in the nose |
 | 2 | M2 × 8 | Display retainer 30, threading into printed bosses |
 | 4 | M2 × 8 | Boost shelf 20 into the microSD tray columns |
 | 2 | M2 × 8 | Button platform 29 |
 | 2 | M2 × 8 | Wire clamp 14 |
-| 1 | M2 × 8 + M2 washer | Collar safety slider 32; snug only, so the slider still slides |
-| 2 | **M2 × 25 (buy)** + 2 M2 nuts | Collar halves 33/40 |
-| 3 | M3 × 8 | Vibration dome cap 11 into the body's 2.5 mm pilots (thread-forming; check grip on a test print) |
 
-M2 holes in printed parts marked as pilots (1.6–1.7 mm) are for screws threading directly into PLA. Drive them gently and stop when snug.
+The head shell screws thread straight into 1.6 mm printed pilots in the upper shell; their heads sit recessed in the lower shell. Drive them gently and stop when snug. The joint itself needs no fasteners.
 
 The kit screws are steel. Near the magnet they slightly shape its field and attract it, so calibrate with the final screws installed and do not swap them for a different material afterwards.

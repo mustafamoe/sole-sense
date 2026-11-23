@@ -32,8 +32,8 @@ for d in md:
 names={d['name'] for d in md}
 report['removed_parts']=[d['name'] for d in oldmd if d['name'] not in names]
 def shape(n):return current.getObject('P_'+n).Shape
-b=shape('42_Magnetic_Chassis').BoundBox;l=shape('43_Removable_Lid').BoundBox
+u=shape('61_Pressure_Shell_Upper').optimalBoundingBox();l=shape('62_Pressure_Shell_Lower').optimalBoundingBox()
 gap=shape('REF_Magnet_Stack').BoundBox.XMin-shape('REF_49E_Hall_TO92S').BoundBox.XMax
-report['dimensions']={'housing_width_mm':b.YLength,'housing_length_mm':b.XLength,'housing_height_mm':l.ZMax-b.ZMin,'hall_package_gap_mm':gap,'overall_tip_x_mm':shape('REF_Nylon_Unrated').BoundBox.XMax}
+report['dimensions']={'pressure_head_diameter_mm':max(u.YLength,l.YLength),'pressure_head_shell_length_mm':max(u.XMax,l.XMax)-min(u.XMin,l.XMin),'pressure_head_height_mm':u.ZMax-l.ZMin,'hall_package_gap_mm':gap,'overall_tip_x_mm':shape('REF_Nylon_Filament').BoundBox.XMax}
 print(json.dumps(report,indent=2))
 print('CHANGES_CHECKED',{k:len(report[k]) for k in ['unchanged_parts','changed_parts','new_parts','removed_parts']})

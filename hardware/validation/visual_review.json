@@ -1,19 +1,21 @@
 {
-  "revision": "R08",
+  "revision": "Slim head",
   "cad_previews_reviewed": [
     "00_Design_Hero.png",
+    "01_Vibration_Head.png",
     "02_Inside_Head.png",
-    "03_Exploded_Cassette.png",
-    "04_Printable_Cassette.png"
+    "03_Joint_And_Plug.png",
+    "04_Spiral_Diaphragm.png"
   ],
   "observations": [
-    "Retained outer cover and full device fit within hero view.",
-    "Cutaway shows two continuous printed beams and separate sensor/carriage.",
-    "Exploded view separates cassette from carriage and shows cartridge independently.",
-    "Labels and leader endpoints adjusted after visual inspection."
+    "Whole device with the slim pressure head fits the hero view; labels clear of the geometry.",
+    "Vibration head shown on the same nose; only head parts change.",
+    "Axial section shows the 49E, magnet stack, both diaphragms, brass screw, stop collar and the plug pins in the female housing.",
+    "Joint view sections the nose and a head held 30 mm off at its entry angle; the male pins sit inside the shroud and the female plug sits on its turning disc.",
+    "Diaphragm view shows rim, three arms and hub; leaders checked against each feature after rendering."
   ],
   "limitations": [
     "No physical print or slicer toolpaths inspected.",
-    "Exploded offsets and display cutaway are presentation only."
+    "Sections, the 30 mm pull-off and the hidden near halves are presentation only."
   ]
 }

@@ -12,8 +12,36 @@
   },
   "vibration_head": {
     "REF_CoinMotor_10x2_Fafeicy": [],
-    "REF_Vibration_Driver_Reserve_6x20x10": [],
-    "REF_Head_Harness_Dupont_1x4": []
+    "REF_Vibration_Driver_20x10": []
+  },
+  "plug": {
+    "pins": [
+      {
+        "pin": "REF_PH_Pin_1_3V3",
+        "z_mm": -3.81,
+        "reach_into_female_mm": 5.45,
+        "touches_female": false
+      },
+      {
+        "pin": "REF_PH_Pin_2_GND",
+        "z_mm": -1.27,
+        "reach_into_female_mm": 5.45,
+        "touches_female": false
+      },
+      {
+        "pin": "REF_PH_Pin_3_SIG",
+        "z_mm": 1.27,
+        "reach_into_female_mm": 5.45,
+        "touches_female": false
+      },
+      {
+        "pin": "REF_PH_Pin_4_DRV",
+        "z_mm": 3.81,
+        "reach_into_female_mm": 5.45,
+        "touches_female": false
+      }
+    ],
+    "order_matches_handle_wires": true
   },
   "magnet_field_estimate": {
     "assumption": "on-axis ideal cylinder, Br 1.2 T, package face gap (sensing element sits about 0.5 mm deeper)",

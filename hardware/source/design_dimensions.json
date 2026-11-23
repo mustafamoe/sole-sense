@@ -1,13 +1,43 @@
 {
-  "flexure_beam_width_mm": 0.8,
+  "joint": "push in at the one entry angle, twist 35 deg; three lugs",
+  "joint_face_x_mm": 150.0,
+  "nose_tip_diameter_mm": 27.2,
+  "grip_diameter_mm": 46.0,
+  "nose_length_mm": 28.0,
+  "pressure_head_max_diameter_mm": 24.8,
+  "pressure_head_shell_x_mm": [
+    133.2,
+    196.2
+  ],
+  "pressure_head_length_from_joint_to_cartridge_tip_mm": 55.7,
+  "vibration_head_x_mm": [
+    133.2,
+    181.6
+  ],
+  "overall_length_with_reference_filament_mm": 243.7,
+  "plug": "built-in 2.54 mm 1 x 4 Dupont pair; carrier turns with the head",
+  "plug_signals": [
+    "3V3",
+    "GND",
+    "SIG",
+    "DRV"
+  ],
+  "plug_pin_engagement_mm": 5.45,
+  "carrier_rest_deg": -35.75,
+  "carrier_lock_stop_deg": 1.5,
+  "flexure": "two identical printed spiral diaphragms, 20 mm apart",
+  "flexure_arm_width_mm": 1.0,
   "flexure_alternative_widths_mm": [
-    1.0,
+    0.8,
     1.2
   ],
-  "flexure_root_line_span_mm": 24,
-  "flexure_height_mm": 2.4,
-  "flexure_root_radius_mm": 0.6,
-  "flexure_beam_count": 2,
+  "flexure_thickness_mm": 0.8,
+  "flexure_sweep_deg": 240,
+  "flexure_arms": 3,
+  "flexure_hub_rim_radii_mm": [
+    3.6,
+    8.0
+  ],
   "flexure_material": "PLA assumption; actual filament and process must be tested",
   "compression_stop_mm": 2.0,
   "extension_stop_mm": 0.6,
@@ -19,36 +49,30 @@
   "magnet_type": "axially magnetized neodymium discs, grade unknown",
   "hall_part": "49E linear Hall, TO-92S",
   "package_face_gap_nominal_mm": 5.0,
-  "gap_adjustment_mm": [
-    4.0,
-    6.0
+  "hall_face_x_mm": 150.5,
+  "magnet_face_x_mm": 155.5,
+  "pressure_shell_screws": [
+    "M2 x 8",
+    "M2 x 8",
+    "M2 x 12",
+    "M2 x 12",
+    "M2 x 8",
+    "M2 x 8"
   ],
-  "housing_mm": [
-    76,
-    56,
-    44.0
+  "vibration_shell_screws": [
+    "M2 x 8",
+    "M2 x 8",
+    "M2 x 12",
+    "M2 x 12"
   ],
-  "adaptor_max_width_height_mm": [
-    59,
-    59
-  ],
-  "cover_edge_radius_mm": 7,
-  "lower_edge_radius_mm": 2,
-  "front_face_width_mm": 28,
-  "cover_fasteners": "4 x M3 x 35 from underneath",
-  "service_pin": "M3 x 20",
+  "carriage_screw": "brass M2 x 30 with brass M2 nut",
+  "nose_screws": "2 x M3 x 16 into heat-set inserts",
   "controller": "ESP32-WROOM-32 development board, 38 pins, USB-C, CP2102",
   "display": "0.96 in SSD1306 I2C OLED, GME12864-13, 4 pins (GND VCC SCL SDA), two-colour",
   "charger": "TP4056 USB-C charger with DW01 protection (HiLetgo, HW-373 V1.2.1)",
   "boost": "EC Buying TPS61088 boost module, set to 5 V",
   "storage": "Mini microSD SPI module, 3.3 V, 6 pins (WWZMDiB)",
-  "front_planform": "tangent Bezier taper",
-  "stage_offset_y_mm": 7,
   "filament_axis_y_mm": 0,
-  "grip_diameter_mm": 46,
-  "collar_diameter_mm": 62,
-  "new_head_length_from_joint_mm": 140.05,
-  "overall_length_with_reference_filament_mm": 283.4,
   "printer_assumption": "FDM 0.4 mm nozzle, 0.2 mm layer, PLA for bench prototype; coupons required",
-  "date": "2026-10-30"
+  "date": "2026-11-23"
 }

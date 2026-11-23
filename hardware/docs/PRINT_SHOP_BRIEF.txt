@@ -5,33 +5,39 @@ Starting assumption: FDM, 0.4 mm nozzle, 0.20 mm layer, PLA.
 Confirm actual printer, material, build volume and toolpaths before printing.
 
 PRINT FIRST:
-52 hardware coupon; 53 receiver coupon; 48 cartridge.
-57 baseline printed flexure (0.8 mm beams).
-58 and 59 are optional complete replacement cassettes, NOT additional installed parts.
+52 hardware coupon; 53 joint socket coupon; 54 joint spigot coupon.
+66 and 67 spiral diaphragms (identical, 1.0 mm arms) — the baseline pair.
+72 (0.8 mm arms) and 73 (1.2 mm arms) are alternative PAIRS (print 2 of each),
+NOT additional installed parts. One pair is fitted at a time.
 
-CASSETTES:
-43 x 35.4 x 2.4 mm, supplied flat. No supports. Solid fill.
-Inspect continuous beam paths, roots and holes in every layer.
+DIAPHRAGMS:
+Ø19 mm, 1.6 mm thick at rim and hub, arms 0.8 mm (four 0.2 mm layers).
+Supplied flat, arms on the bed. No supports. Solid fill.
+Inspect continuous arm paths along the whole spiral in every layer.
 Do not allow the slicer to omit thin walls or leave unbonded lines.
-Do not attach a brim to the narrow beams or remove material from them.
-Inspect for cracks, gaps, warped rails and damaged roots.
+Do not attach a brim to the arms or remove material from them.
+Inspect for cracks, gaps, bowed rims and arms sagging out of plane.
 
 HANDLE:
 Lower half 01 prints open side up. Upper half 02 is exported dome-up:
 it needs support inside, including under the display pod roof.
-Trays 03/04/05, shelf 20 and display retainer 30 print flat, no support.
+Both halves include the tapered nose with the twist-lock socket.
+Trays 03/04/05, shelf 20, display retainer 30 and plug carrier 60 print as supplied, no support.
 
-MAIN HEAD:
-Use chassis 42 and carriage 44 with one printed cassette (57/58/59) and bridge 55.
-Keep support residue off mounting faces and tracks.
-Chassis prints open upward.
-Lid crown upward; support underneath.
-Carriage supplied nose-down; review shoulders/pockets and accessible support.
-White shell and teal cassette/inlay are visual preferences only.
+PRESSURE HEAD (61-70, plus bench tip 71):
+Shell halves 61/62 print split face down (62 is supplied turned over).
+Spring chamber has a pointed roof: no support needed there.
+The Ø17.2 mm shroud bore at the rear is a round arch: add support inside it only if it droops.
+Keep the diaphragm grooves clean so the rims seat flat.
+Carriage front 69 prints tip down; 2.1 mm overhang under its collar.
+Puck 64, magnet cap 65, spacer 68, cartridge 70 and tip 71 are small: solid fill.
+
+VIBRATION HEAD (74-77):
+Shell halves as above; dome cap 77 prints spigot down, no support.
 
 3MF plates are neutral geometry on a 180 x 180 mm virtual bed.
 They contain no printer/material/support settings. Rearrange if needed.
 Do not print the assembled STEP or reference meshes as one object.
-Real magnet, Hall sensor, electronics and fasteners are still required.
+Real magnets, Hall sensor, electronics, Dupont jumpers and fasteners are still required.
 No measured force accuracy or printed-spring service life is established.
 Read BUILD_GUIDE.md and SHOPPING_LIST.md before assembly.

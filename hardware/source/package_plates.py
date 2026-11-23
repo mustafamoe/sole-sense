@@ -9,10 +9,13 @@ items=[]
 for d in manifest:
  if d['kind']!='print':continue
  m=Mesh.Mesh(str(O/'stl'/f'{d["name"]}.stl'));b=m.BoundBox
- items.append(dict(name=d['name'],group=d['group'],mesh=m,w=b.XLength,h=b.YLength,height=b.ZLength))
+ for copy in range(d['quantity']):
+  items.append(dict(name=d['name']+(f'_copy{copy+1}' if d['quantity']>1 else ''),group=d['group'],mesh=m,w=b.XLength,h=b.YLength,height=b.ZLength))
 plates=[]
-main_head={'41_R04_Joint_Adaptor','42_Magnetic_Chassis','43_Removable_Lid','44_Moving_Carriage','47_Adjustable_Hall_Mount','49_Bench_Calibration_Cartridge'}
-for family,pool in [('Print_First',[d for d in items if d['group'] in ['Fit_coupons','Flexures'] or d['name']=='48_Locking_Filament_Cartridge']),('Magnetic_Head',[d for d in items if d['name'] in main_head]),('Magnetic_Head',[d for d in items if d['group'] in ['Magnetic_head','Service_lock','Accessories'] and d['name']!='48_Locking_Filament_Cartridge' and d['name'] not in main_head]),('Retained_Handle',[d for d in items if d['group'] in ['Handle','Interface','Vibration_head']])]:
+families=[('Print_First',['Fit_coupons','Flexures']),('Pressure_Head',['Pressure_head','Accessories']),('Vibration_Head',['Vibration_head']),('Handle',['Handle'])]
+assert {d['group'] for d in items}<={g for _,gs in families for g in gs},'Printed group without a plate family'
+for family,gs in families:
+ pool=[d for d in items if d['group'] in gs]
  pool.sort(key=lambda d:-d['h']);plate=[];x=10;y=10;row=0
  for d in pool:
   if x+d['w']>170:x=10;y+=row+8;row=0
@@ -21,6 +24,7 @@ for family,pool in [('Print_First',[d for d in items if d['group'] in ['Fit_coup
   assert max(d['w'],d['h'],d['height'])<=160.01
   plate.append((d,x,y));x+=d['w']+8;row=max(row,d['h'])
  if plate:plates.append((family,plate))
+for old in (O/'print_plates').glob('*.3mf'):old.unlink()
 ns='http://schemas.microsoft.com/3dmanufacturing/core/2015/02';E.register_namespace('',ns)
 def tag(n):return '{'+ns+'}'+n
 report=[]
