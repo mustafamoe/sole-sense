@@ -1,46 +1,46 @@
 [
   {
-    "project": "SoleSense_01_Print_First_A1mini_PLA.3mf",
-    "estimated_time": "53 min",
-    "filament_g": 21.77,
+    "project": "SoleSense_01_Print_First_X1E_PETG.3mf",
+    "estimated_time": "55 min",
+    "filament_g": 21.69,
     "support_g_by_object": {}
   },
   {
-    "project": "SoleSense_02_Pressure_Head_A1mini_PLA.3mf",
+    "project": "SoleSense_02_Pressure_Head_X1E_PETG.3mf",
     "estimated_time": "1 h 17 min",
-    "filament_g": 19.71,
+    "filament_g": 19.66,
     "support_g_by_object": {
-      "61_Pressure_Shell_Upper": 0.73,
-      "62_Pressure_Shell_Lower": 0.77,
+      "61_Pressure_Shell_Upper": 0.75,
+      "62_Pressure_Shell_Lower": 0.74,
       "65_Magnet_Cap": 0.01,
-      "69_Carriage_Front": 0.44,
+      "69_Carriage_Front": 0.45,
       "70_Filament_Cartridge": 0.19,
-      "71_Bench_Calibration_Tip": 0.16
+      "71_Bench_Calibration_Tip": 0.14
     }
   },
   {
-    "project": "SoleSense_03_Vibration_Head_A1mini_PLA.3mf",
+    "project": "SoleSense_03_Vibration_Head_X1E_PETG.3mf",
     "estimated_time": "53 min",
-    "filament_g": 14.39,
+    "filament_g": 14.53,
     "support_g_by_object": {
-      "74_Vibration_Shell_Upper": 0.79,
-      "75_Vibration_Shell_Lower": 0.72,
-      "77_Vibration_Dome_Cap": 0.44
+      "74_Vibration_Shell_Upper": 0.83,
+      "75_Vibration_Shell_Lower": 0.76,
+      "77_Vibration_Dome_Cap": 0.45
     }
   },
   {
-    "project": "SoleSense_04_Handle_Halves_and_Trays_A1mini_PLA.3mf",
-    "estimated_time": "4 h 27 min",
-    "filament_g": 101.85,
+    "project": "SoleSense_04_Handle_Halves_and_Trays_X1E_PETG.3mf",
+    "estimated_time": "4 h 33 min",
+    "filament_g": 101.05,
     "support_g_by_object": {
-      "01_Handle_Lower": 4.89,
-      "02_Handle_Upper": 9.2
+      "01_Handle_Lower": 5.12,
+      "02_Handle_Upper": 9.68
     }
   },
   {
-    "project": "SoleSense_05_Handle_Small_Parts_A1mini_PLA.3mf",
-    "estimated_time": "26 min",
-    "filament_g": 7.06,
+    "project": "SoleSense_05_Handle_Small_Parts_X1E_PETG.3mf",
+    "estimated_time": "27 min",
+    "filament_g": 7.2,
     "support_g_by_object": {}
   }
 ]

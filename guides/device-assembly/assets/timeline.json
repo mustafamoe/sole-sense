@@ -69,23 +69,23 @@
     "id": "electronics",
     "title": "Check the electronic modules",
     "kicker": "PREPARE  /  ELECTRONICS",
-    "duration": 16,
+    "duration": 24,
     "view": "electronics",
     "points": [
       "Seven modules you already have",
       "Battery, switches and plug jumper to buy",
-      "Measure the magnets and microSD board"
+      "Measure the magnets, microSD board and ESP32 socket"
     ],
     "hardware": "SIZES AND SOURCES: hardware/source/purchased_parts.json",
-    "check": "Headers stay off the ESP32 and display; wires solder straight on.",
+    "check": "ESP32 headers soldered, long pins down; display headers stay off.",
     "body": [
-      "Each module has a printed seat sized from its listing or, for the magnets and the microSD board, from a photo. Measure those two before printing.",
-      "Leave the ESP32 and display headers unsoldered: wires solder directly to the pin holes, which keeps both boards low enough for their seats."
+      "Each module has a printed seat sized from its listing or, for the magnets and the microSD board, from a photo. Measure those two before printing. Also measure how far the ESP32's USB-C socket sticks out past the board edge (assumed 1.0 mm): the tray's heel stops place the socket from that number.",
+      "The ESP32's header pins are soldered on, long pins down: they pass through two slots in tray 03, and the wires solder to the short pin ends on top. Measure how far the pins reach below the board (assumed 8.5 mm). Leave the display's header off: its wires solder directly to the pin holes."
     ],
-    "voice": "Check the modules against this list. Each has a printed seat. The magnets and micro SD board were sized from a photo, so measure them first. Leave the header pins off the ESP thirty two and the display.",
+    "voice": "Check the modules against this list. Each has a printed seat. The magnets and micro SD board were sized from a photo, so measure them first, and check how far the ESP thirty two's USB C socket sticks out past its board. The ESP thirty two keeps its soldered header pins; they pass down through slots in its tray. Leave the header pins off the display.",
     "start": 62,
-    "end": 78,
-    "spoken_seconds": 12.42
+    "end": 86,
+    "spoken_seconds": 21.59
   },
   {
     "id": "wiring",
@@ -95,7 +95,7 @@
     "view": "wiring",
     "points": [
       "Set the boost module to 5 V and measure it",
-      "Solder to the ESP32 pin holes from the top",
+      "Solder to the ESP32 pin ends on top of the board",
       "Power up once before fitting anything"
     ],
     "hardware": "ESP32 PIN MAP  /  4-PIN HEAD PLUG",
@@ -106,31 +106,31 @@
       "Bridge the boost module's 5 V jumper, switch on and measure VOUT with a meter before connecting the ESP32."
     ],
     "voice": "Wire everything on the bench first. Bridge the boost module's five volt jumper and measure its output before connecting the ESP thirty two. Follow the pin map for the display, card, button and the four head plug wires, then power up once.",
-    "start": 78,
-    "end": 102,
+    "start": 86,
+    "end": 110,
     "spoken_seconds": 14.65
   },
   {
     "id": "inserts",
     "title": "Fit the six handle inserts",
-    "kicker": "02  /  LOWER HANDLE",
+    "kicker": "02  /  BOTH HANDLE HALVES",
     "duration": 15,
     "view": "inserts",
     "points": [
-      "Heat-set six M3 inserts",
-      "Four along the grip, two in the nose",
+      "Lower half: four, mid-grip and nose",
+      "Upper half: two at the heel, from the split face",
       "Press them straight and flush; let them cool"
     ],
     "hardware": "6 x M3 HEAT-SET INSERTS",
     "check": "Each insert sits flush and square in its seat.",
     "body": [
-      "Heat-set six M3 inserts into the lower handle: two at the heel, two in the middle and two in the nose. Test one in the 4.1 mm hole of coupon 52 first.",
-      "Keep the soldering tip square to the seat and stop as soon as the insert is flush. Let the handle cool before going further."
+      "Heat-set four M3 inserts into the lower handle, two in the middle and two in the nose, and two into the heel seats of the upper handle, working from its split face. Test one in the 4.1 mm hole of coupon 52 first.",
+      "Keep the soldering tip square to the seat and stop as soon as the insert is flush. Let both halves cool before going further."
     ],
-    "voice": "Heat-set six M three inserts into the lower handle: four along the grip and two in the nose. Press each one straight and flush, and let the handle cool.",
-    "start": 102,
-    "end": 117,
-    "spoken_seconds": 8.95
+    "voice": "Heat-set four M three inserts into the lower handle, in the middle and the nose, and two into the heel of the upper handle. Press each one straight and flush, and let both halves cool.",
+    "start": 110,
+    "end": 125,
+    "spoken_seconds": 10.34
   },
   {
     "id": "power",
@@ -141,18 +141,18 @@
     "points": [
       "18650 lies in the two saddles",
       "TP4056 on tray 04 in the side pod",
-      "Its USB-C port meets the side opening"
+      "Its USB-C port sits behind the side slot"
     ],
     "hardware": "18650 CELL  /  TP4056 USB-C CHARGER  /  CABLE TIES",
-    "check": "A USB-C cable plugs into the charger through the side opening.",
+    "check": "A USB-C cable pushes fully home into the charger through the side slot.",
     "body": [
       "Solder the cell's tabs to the charger's B+ and B-. Strap the TP4056 to tray 04 with a cable tie through its slots.",
-      "Seat the tray in the side pod so the USB-C port sits behind the opening, then lay the cell in its two saddles. The charger's protection circuit replaces a separate protection board."
+      "Seat the tray in the side pod so the USB-C port sits just behind the 10 x 4 mm slot, then lay the cell in its two saddles. The charger's protection circuit replaces a separate protection board."
     ],
-    "voice": "Solder the cell tabs to the charger, strap the charger to tray zero four, and seat it in the side pod with its USB C port at the opening. Then lay the cell in its two saddles.",
-    "start": 117,
-    "end": 136,
-    "spoken_seconds": 10.66
+    "voice": "Solder the cell tabs to the charger, strap the charger to tray zero four, and seat it in the side pod with its USB C port just behind the side slot. Then lay the cell in its two saddles.",
+    "start": 125,
+    "end": 144,
+    "spoken_seconds": 11.39
   },
   {
     "id": "storage",
@@ -172,31 +172,31 @@
       "Strap the boost module to shelf 20 with its VIN end toward the heel. Fix the shelf to the four tray columns with M2 x 8 screws; they thread into the printed pilots."
     ],
     "voice": "Strap the micro SD module to tray zero five, card slot forward, and set it on its supports. Strap the boost module to shelf twenty, input end toward the heel, and screw the shelf to the four columns with M two by eight screws.",
-    "start": 136,
-    "end": 157,
+    "start": 144,
+    "end": 165,
     "spoken_seconds": 14.25
   },
   {
     "id": "controller",
     "title": "Fit the ESP32 controller",
     "kicker": "05  /  CONTROLLER",
-    "duration": 18,
+    "duration": 20,
     "view": "controller",
     "points": [
-      "ESP32 on tray 03, USB-C toward the heel",
+      "Header pins drop through the two long slots",
       "Board end against the two heel stops",
-      "Strap through the two slots"
+      "Cable tie up beside each board edge"
     ],
     "hardware": "ESP32 38-PIN BOARD  /  CABLE TIES",
-    "check": "The USB-C port lines up with the heel opening.",
+    "check": "The USB-C socket sits just behind the heel wall, in line with the heel slot.",
     "body": [
-      "Lay the ESP32 on the two rails of tray 03 with its USB-C end against the heel stops. Strap it through the slots.",
-      "Set the tray on its supports above the battery. The port now sits behind the opening in the heel, so you can program the board without opening the handle."
+      "Lower the ESP32 onto the two rails of tray 03 so its two rows of header pins drop through the long slots, USB-C end against the heel stops. Strap it with a cable tie passed up through the small passage at the outer edge of each slot and over the board.",
+      "Set the tray on its supports above the battery; the pins hang down beside the cell. The stops put the socket just behind the heel wall, where the upper half's 10 x 4 mm slot meets it, so you can program the board without opening the handle."
     ],
-    "voice": "Lay the ESP thirty two on tray zero three with its USB C end against the two heel stops, and strap it down. Set the tray above the battery. Its port lines up with the opening in the heel.",
-    "start": 157,
-    "end": 175,
-    "spoken_seconds": 11.71
+    "voice": "Lower the ESP thirty two onto tray zero three so its header pins drop through the two long slots, with its USB C end against the two heel stops, and strap it down. Set the tray above the battery. Its port now sits just behind the heel wall, ready for the slot in the upper half.",
+    "start": 165,
+    "end": 185,
+    "spoken_seconds": 17.06
   },
   {
     "id": "display",
@@ -216,8 +216,8 @@
       "Drop button cap 12 into its hole from inside and glue the slide switch under the heel slot, lever through the slot."
     ],
     "voice": "Turn the upper handle over. Lay the display face down in its pod, pins toward the slot, and fit retainer thirty with two M two by eight screws. Drop in the button cap and glue the slide switch under the heel slot.",
-    "start": 175,
-    "end": 196,
+    "start": 185,
+    "end": 206,
     "spoken_seconds": 12.67
   },
   {
@@ -239,8 +239,8 @@
       "Run the wires back through wire clamp 14 (two M2 x 8) to the ESP32. Leave about 20 mm of slack between the clamp and the carrier so it can turn 35 degrees."
     ],
     "voice": "Fit the tactile switch on button platform twenty nine and screw it down. Glue the female end of the four way jumper into plug carrier sixty, with wire one at the bottom and a small capacitor across wires one and two. Run the wires back through clamp fourteen, leaving about twenty millimetres of slack so the carrier can turn.",
-    "start": 196,
-    "end": 218,
+    "start": 206,
+    "end": 228,
     "spoken_seconds": 18.86
   },
   {
@@ -251,20 +251,20 @@
     "view": "close",
     "points": [
       "Carrier disc in the lower nose groove, tab in its pocket",
-      "Six M3 x 16 into the inserts",
-      "Tighten evenly, do not crush"
+      "Lower the upper half straight down",
+      "Four M3 x 16 from above, two from below at the heel"
     ],
-    "hardware": "6 x M3 x 16",
-    "check": "Both USB-C ports take a cable, the button clicks and the carrier still turns 35 degrees.",
+    "hardware": "6 x M3 x 16  /  TIGHTEN EVENLY, DO NOT CRUSH",
+    "check": "A USB-C cable pushes fully home in both slots, the button clicks and the carrier still turns 35 degrees.",
     "body": [
       "Lay the plug carrier's disc in the lower half of the nose groove, with its tab in the tab pocket.",
-      "Lower the upper handle onto the lower half, checking that no wire is pinched at the seam. Fit six M3 x 16 screws into the inserts, four along the grip and two in the nose, and tighten evenly.",
-      "Check that the carrier still turns freely through its 35 degrees and that a USB-C cable reaches both the heel port and the charger port."
+      "Lower the upper handle straight down onto the lower half: the heel wall behind the ESP32's socket is thin and clears it only on a straight path. Check that no wire is pinched at the seam.",
+      "Fit four M3 x 16 screws from above into the lower inserts, two mid-grip and two in the nose, then two from below at the heel into the upper inserts; their heads sit in recesses low on each side. Tighten evenly. Check that the carrier still turns freely through its 35 degrees."
     ],
-    "voice": "Lay the plug carrier's disc in the lower nose groove, with its tab in the pocket. Lower the upper handle into place, making sure no wire is caught at the seam. Fit six M three by sixteen screws into the inserts and tighten them evenly. The carrier should still turn freely.",
-    "start": 218,
-    "end": 238,
-    "spoken_seconds": 16.0
+    "voice": "Lay the plug carrier's disc in the lower nose groove, with its tab in the pocket. Lower the upper handle straight down, making sure no wire is caught at the seam. Fit four M three by sixteen screws from above, and two from below at the heel, and tighten them evenly. The carrier should still turn freely.",
+    "start": 228,
+    "end": 248,
+    "spoken_seconds": 17.54
   },
   {
     "id": "magnet",
@@ -284,8 +284,8 @@
       "Press the brass M2 nut into the hex pocket on the front of the cap. It is brass because it sits right in front of the magnet."
     ],
     "voice": "Start the pressure head with magnet cap sixty five. Let the two disc magnets snap together, glue the stack into the rear pocket flush with the face, and let it cure. Then press the brass M two nut into the hex pocket on the front.",
-    "start": 238,
-    "end": 257,
+    "start": 248,
+    "end": 267,
     "spoken_seconds": 13.63
   },
   {
@@ -306,8 +306,8 @@
       "Tighten into the brass nut until snug only. Hold the rims while you tighten so the thin arms are not twisted. Never pull on the arms."
     ],
     "voice": "Thread the brass screw in from the tip end of carriage front sixty nine. Slide on diaphragm sixty seven, spacer sixty eight, diaphragm sixty six and the magnet cap. Tighten until snug only, holding the rims so the thin arms are not twisted.",
-    "start": 257,
-    "end": 278,
+    "start": 267,
+    "end": 288,
     "spoken_seconds": 14.99
   },
   {
@@ -329,8 +329,8 @@
       "Trim the leads and solder them to the short ends of the header pins: VCC to pin 1, GND to pin 2, OUT to pin 3. Add a small glue fillet at the back of the sensor."
     ],
     "voice": "Push the male header into plug holder sixty three, long pins pointing back, pin one at the bottom. Pass the forty nine E's leads through puck sixty four, flat face forward. Solder V C C, ground and output to pins one, two and three. Pin four stays empty.",
-    "start": 278,
-    "end": 300,
+    "start": 288,
+    "end": 310,
     "spoken_seconds": 16.73
   },
   {
@@ -351,8 +351,8 @@
       "Lay the carriage stack in front, with the two diaphragm rims in their two grooves and the key on the stop collar pointing up. Let each rim settle at its natural angle; do not turn it to line up."
     ],
     "voice": "Set the plug holder and the puck into lower shell sixty two together. Lay the carriage stack in front, with both diaphragm rims in their grooves and the key on the collar pointing up. The magnet now faces the sensor, five millimetres away.",
-    "start": 300,
-    "end": 322,
+    "start": 310,
+    "end": 332,
     "spoken_seconds": 13.9
   },
   {
@@ -373,8 +373,8 @@
       "Press the blue tip. It should move about 2 mm, stop firmly and spring back without rubbing."
     ],
     "voice": "Fit upper shell sixty one. Screw the halves together from below: M two by eight at the rear and front, M two by twelve in the middle. Press the blue tip. It should move about two millimetres and spring back.",
-    "start": 322,
-    "end": 341,
+    "start": 332,
+    "end": 351,
     "spoken_seconds": 12.13
   },
   {
@@ -384,7 +384,7 @@
     "duration": 18,
     "view": "cartridge",
     "points": [
-      "Glue 0.9 mm filament in cartridge 70, 38 mm free",
+      "Glue 0.9 mm filament in cartridge 70 with 38 mm free",
       "Hold the blue tip",
       "Push in, twist 30 degrees to lock"
     ],
@@ -395,8 +395,8 @@
       "Holding the blue tip, push the cartridge in and twist it 30 degrees counter-clockwise (looking at the tip) to lock. Holding the tip puts the twist on the shell's key, not on the springs. Zero again after every change."
     ],
     "voice": "Glue the filament into cartridge seventy with thirty eight millimetres free. Hold the blue tip, push the cartridge in, and twist it thirty degrees to lock. Holding the tip keeps the twist off the springs.",
-    "start": 341,
-    "end": 359,
+    "start": 351,
+    "end": 369,
     "spoken_seconds": 11.62
   },
   {
@@ -417,8 +417,8 @@
       "Stick the motor's adhesive face inside dome 77, against the dome face, and solder its leads to the board. Lay the holder, the board (parts up) and the dome into lower shell 75; the dome's rib sits in the front groove."
     ],
     "voice": "For the vibration head, push the second header into plug holder seventy six, pin one at the bottom, and wire it to the driver board. Stick the motor inside dome seventy seven. Lay the holder, the board and the dome into lower shell seventy five.",
-    "start": 359,
-    "end": 380,
+    "start": 369,
+    "end": 390,
     "spoken_seconds": 14.56
   },
   {
@@ -439,8 +439,8 @@
       "The rear of this head is the same as on the pressure head: the same lugs, shroud and plug, so it fits the handle the same way."
     ],
     "voice": "Fit upper shell seventy four and screw the halves together from below: M two by eight at the rear, M two by twelve at the front. The rear of this head matches the pressure head, so it fits the handle the same way.",
-    "start": 380,
-    "end": 398,
+    "start": 390,
+    "end": 408,
     "spoken_seconds": 12.18
   },
   {
@@ -461,8 +461,8 @@
       "To remove, twist 35 degrees clockwise and pull straight out. If a head stops about 8 mm short, the plug disc was turned by hand: push it back clockwise to its stop with a pen."
     ],
     "voice": "Looking at the tip, hold the head with its seam turned thirty five degrees clockwise from the handle's seam. Push it straight in, then twist it thirty five degrees counter-clockwise until it stops. The seams line up and the plug is connected. To remove it, twist back and pull straight out.",
-    "start": 398,
-    "end": 420,
+    "start": 408,
+    "end": 430,
     "spoken_seconds": 16.51
   },
   {
@@ -484,8 +484,8 @@
       "Then follow the calibration procedure against a checked reference balance."
     ],
     "voice": "Fit bench tip seventy one in place of the cartridge. Charge, switch on, and check that the Hall reading sits between about one point two and two point two volts and moves smoothly when you press the tip. Then calibrate against a checked balance.",
-    "start": 420,
-    "end": 442,
+    "start": 430,
+    "end": 452,
     "spoken_seconds": 13.95
   }
 ]

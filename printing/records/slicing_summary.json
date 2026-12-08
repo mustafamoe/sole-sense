@@ -1,29 +1,29 @@
 [
   {
-    "project": "SoleSense_01_Print_First_A1mini_PLA.3mf",
+    "project": "SoleSense_01_Print_First_X1E_PETG.3mf",
     "bambu_studio": "02.08.02.61",
     "result": "Success.",
     "return_code": 0,
     "warning_message": "",
-    "estimated_time": "53 min",
-    "estimated_seconds": 3238,
-    "filament_g": 21.77,
+    "estimated_time": "55 min",
+    "estimated_seconds": 3338,
+    "filament_g": 21.69,
     "support_g": 0.0,
     "layers": 96,
     "layer_height_mm": 0.2,
     "extrusion_xy_bounds_mm": [
-      13.23,
-      57.42,
-      166.78,
-      122.63
+      25.53,
+      95.42,
+      230.53,
+      160.63
     ],
-    "printer": "Bambu Lab A1 mini 0.4 nozzle",
-    "process": "0.20mm Standard @BBL A1M",
-    "filament": "Bambu PLA Basic @BBL A1M",
+    "printer": "Bambu Lab X1E 0.4 nozzle",
+    "process": "0.20mm Standard @BBL X1C",
+    "filament": "Bambu PETG HF @BBL X1C",
     "bed": "Textured PEI Plate",
     "objects": {
       "52_Hardware_Fit_Coupon": {
-        "filament_g": 9.27,
+        "filament_g": 9.12,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -39,7 +39,7 @@
         ]
       },
       "53_Joint_Socket_Coupon": {
-        "filament_g": 7.41,
+        "filament_g": 7.29,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -55,7 +55,7 @@
         ]
       },
       "54_Joint_Spigot_Coupon": {
-        "filament_g": 3.25,
+        "filament_g": 3.19,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -137,7 +137,7 @@
         ]
       },
       "(no object: purge, wipe or shared)": {
-        "filament_g": 0.07,
+        "filament_g": 0.34,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -147,30 +147,30 @@
     }
   },
   {
-    "project": "SoleSense_02_Pressure_Head_A1mini_PLA.3mf",
+    "project": "SoleSense_02_Pressure_Head_X1E_PETG.3mf",
     "bambu_studio": "02.08.02.61",
     "result": "Success.",
     "return_code": 0,
     "warning_message": "It seems object 62_Pressure_Shell_Lower has floating regions. Please re-orient the object or enable support generation.",
-    "estimated_time": "1 h 5 min",
-    "estimated_seconds": 3935,
+    "estimated_time": "1 h 7 min",
+    "estimated_seconds": 4062,
     "filament_g": 17.68,
-    "support_g": 0.24,
+    "support_g": 0.22,
     "layers": 100,
     "layer_height_mm": 0.2,
     "extrusion_xy_bounds_mm": [
-      18.75,
-      65.32,
-      156.74,
-      114.75
+      10.18,
+      108.82,
+      243.52,
+      152.75
     ],
-    "printer": "Bambu Lab A1 mini 0.4 nozzle",
-    "process": "0.20mm Standard @BBL A1M",
-    "filament": "Bambu PLA Basic @BBL A1M",
+    "printer": "Bambu Lab X1E 0.4 nozzle",
+    "process": "0.20mm Standard @BBL X1C",
+    "filament": "Bambu PETG HF @BBL X1C",
     "bed": "Textured PEI Plate",
     "objects": {
       "61_Pressure_Shell_Upper": {
-        "filament_g": 7.51,
+        "filament_g": 7.38,
         "support_g": 0.07,
         "brim_g": 0.0,
         "features": [
@@ -188,7 +188,7 @@
         ]
       },
       "62_Pressure_Shell_Lower": {
-        "filament_g": 7.02,
+        "filament_g": 6.9,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -205,7 +205,7 @@
         ]
       },
       "63_Pressure_Plug_Holder": {
-        "filament_g": 0.68,
+        "filament_g": 0.67,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -245,7 +245,7 @@
         ]
       },
       "68_Carriage_Spacer": {
-        "filament_g": 0.62,
+        "filament_g": 0.61,
         "support_g": 0.0,
         "brim_g": 0.05,
         "features": [
@@ -257,10 +257,11 @@
         ]
       },
       "69_Carriage_Front": {
-        "filament_g": 0.63,
+        "filament_g": 0.67,
         "support_g": 0.0,
-        "brim_g": 0.0,
+        "brim_g": 0.06,
         "features": [
+          "Brim",
           "Gap infill",
           "Inner wall",
           "Internal solid infill",
@@ -270,7 +271,7 @@
         ]
       },
       "70_Filament_Cartridge": {
-        "filament_g": 0.24,
+        "filament_g": 0.23,
         "support_g": 0.0,
         "brim_g": 0.02,
         "features": [
@@ -284,8 +285,8 @@
         ]
       },
       "71_Bench_Calibration_Tip": {
-        "filament_g": 0.48,
-        "support_g": 0.16,
+        "filament_g": 0.45,
+        "support_g": 0.14,
         "brim_g": 0.0,
         "features": [
           "Bottom surface",
@@ -300,7 +301,7 @@
         ]
       },
       "(no object: purge, wipe or shared)": {
-        "filament_g": 0.07,
+        "filament_g": 0.34,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -310,30 +311,30 @@
     }
   },
   {
-    "project": "SoleSense_03_Vibration_Head_A1mini_PLA.3mf",
+    "project": "SoleSense_03_Vibration_Head_X1E_PETG.3mf",
     "bambu_studio": "02.08.02.61",
     "result": "Success.",
     "return_code": 0,
     "warning_message": "",
-    "estimated_time": "43 min",
-    "estimated_seconds": 2590,
-    "filament_g": 12.51,
+    "estimated_time": "44 min",
+    "estimated_seconds": 2645,
+    "filament_g": 12.57,
     "support_g": 0.07,
     "layers": 63,
     "layer_height_mm": 0.2,
     "extrusion_xy_bounds_mm": [
-      15.35,
-      77.82,
-      160.14,
-      102.18
+      53.23,
+      115.82,
+      198.14,
+      140.18
     ],
-    "printer": "Bambu Lab A1 mini 0.4 nozzle",
-    "process": "0.20mm Standard @BBL A1M",
-    "filament": "Bambu PLA Basic @BBL A1M",
+    "printer": "Bambu Lab X1E 0.4 nozzle",
+    "process": "0.20mm Standard @BBL X1C",
+    "filament": "Bambu PETG HF @BBL X1C",
     "bed": "Textured PEI Plate",
     "objects": {
       "74_Vibration_Shell_Upper": {
-        "filament_g": 4.4,
+        "filament_g": 4.33,
         "support_g": 0.07,
         "brim_g": 0.0,
         "features": [
@@ -350,7 +351,7 @@
         ]
       },
       "75_Vibration_Shell_Lower": {
-        "filament_g": 4.0,
+        "filament_g": 3.94,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -366,7 +367,7 @@
         ]
       },
       "76_Vibration_Plug_Holder": {
-        "filament_g": 0.68,
+        "filament_g": 0.67,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -381,7 +382,7 @@
         ]
       },
       "77_Vibration_Dome_Cap": {
-        "filament_g": 3.35,
+        "filament_g": 3.29,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -397,7 +398,7 @@
         ]
       },
       "(no object: purge, wipe or shared)": {
-        "filament_g": 0.07,
+        "filament_g": 0.34,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -407,31 +408,31 @@
     }
   },
   {
-    "project": "SoleSense_04_Handle_Halves_and_Trays_A1mini_PLA.3mf",
+    "project": "SoleSense_04_Handle_Halves_and_Trays_X1E_PETG.3mf",
     "bambu_studio": "02.08.02.61",
     "result": "Success.",
     "return_code": 0,
     "warning_message": "",
-    "estimated_time": "4 h 27 min",
-    "estimated_seconds": 16040,
-    "filament_g": 101.85,
-    "support_g": 14.09,
+    "estimated_time": "4 h 33 min",
+    "estimated_seconds": 16406,
+    "filament_g": 101.37,
+    "support_g": 14.8,
     "layers": 174,
     "layer_height_mm": 0.2,
     "extrusion_xy_bounds_mm": [
-      8.04,
-      13.94,
-      168.68,
-      160.79
+      5.38,
+      52.71,
+      241.09,
+      198.49
     ],
-    "printer": "Bambu Lab A1 mini 0.4 nozzle",
-    "process": "0.20mm Standard @BBL A1M",
-    "filament": "Bambu PLA Basic @BBL A1M",
+    "printer": "Bambu Lab X1E 0.4 nozzle",
+    "process": "0.20mm Standard @BBL X1C",
+    "filament": "Bambu PETG HF @BBL X1C",
     "bed": "Textured PEI Plate",
     "objects": {
       "01_Handle_Lower": {
-        "filament_g": 46.19,
-        "support_g": 4.89,
+        "filament_g": 45.19,
+        "support_g": 5.12,
         "brim_g": 0.0,
         "features": [
           "Bridge",
@@ -448,8 +449,8 @@
         ]
       },
       "02_Handle_Upper": {
-        "filament_g": 47.91,
-        "support_g": 9.2,
+        "filament_g": 47.35,
+        "support_g": 9.68,
         "brim_g": 0.0,
         "features": [
           "Bottom surface",
@@ -467,7 +468,7 @@
         ]
       },
       "03_Controller_Tray": {
-        "filament_g": 4.65,
+        "filament_g": 5.52,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -482,7 +483,7 @@
         ]
       },
       "04_Charger_Tray": {
-        "filament_g": 1.42,
+        "filament_g": 1.4,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -495,7 +496,7 @@
         ]
       },
       "30_OLED_096in_Retainer": {
-        "filament_g": 1.61,
+        "filament_g": 1.58,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -508,7 +509,7 @@
         ]
       },
       "(no object: purge, wipe or shared)": {
-        "filament_g": 0.07,
+        "filament_g": 0.34,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -518,30 +519,30 @@
     }
   },
   {
-    "project": "SoleSense_05_Handle_Small_Parts_A1mini_PLA.3mf",
+    "project": "SoleSense_05_Handle_Small_Parts_X1E_PETG.3mf",
     "bambu_studio": "02.08.02.61",
     "result": "Success.",
     "return_code": 0,
     "warning_message": "",
-    "estimated_time": "26 min",
-    "estimated_seconds": 1580,
-    "filament_g": 7.06,
+    "estimated_time": "27 min",
+    "estimated_seconds": 1633,
+    "filament_g": 7.2,
     "support_g": 0.0,
     "layers": 52,
     "layer_height_mm": 0.2,
     "extrusion_xy_bounds_mm": [
-      17.86,
-      67.81,
-      162.14,
-      112.19
+      46.46,
+      115.21,
+      209.53,
+      140.79
     ],
-    "printer": "Bambu Lab A1 mini 0.4 nozzle",
-    "process": "0.20mm Standard @BBL A1M",
-    "filament": "Bambu PLA Basic @BBL A1M",
+    "printer": "Bambu Lab X1E 0.4 nozzle",
+    "process": "0.20mm Standard @BBL X1C",
+    "filament": "Bambu PETG HF @BBL X1C",
     "bed": "Textured PEI Plate",
     "objects": {
       "05_SD_Tray": {
-        "filament_g": 1.68,
+        "filament_g": 1.65,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -570,7 +571,7 @@
         ]
       },
       "14_Handle_Wire_Clamp": {
-        "filament_g": 0.37,
+        "filament_g": 0.36,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -584,7 +585,7 @@
         ]
       },
       "20_Boost_Shelf": {
-        "filament_g": 1.54,
+        "filament_g": 1.51,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -597,7 +598,7 @@
         ]
       },
       "29_Button_Platform": {
-        "filament_g": 0.62,
+        "filament_g": 0.61,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -610,7 +611,7 @@
         ]
       },
       "60_Plug_Carrier": {
-        "filament_g": 2.41,
+        "filament_g": 2.37,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [
@@ -626,7 +627,7 @@
         ]
       },
       "(no object: purge, wipe or shared)": {
-        "filament_g": 0.07,
+        "filament_g": 0.34,
         "support_g": 0.0,
         "brim_g": 0.0,
         "features": [

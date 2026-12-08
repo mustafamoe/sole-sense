@@ -1,9 +1,9 @@
 {
   "comment": "Bambu Studio project spec. Same five-plate split as hardware/print_plates/. Each part takes the profile named next to it; quantities come from hardware/source/assembly_manifest.json. Rebuild with: python3 printing/source/make_bambu_projects.py",
-  "settings_template": "A1mini_PLA_020_project_settings.json",
+  "settings_template": "X1E_PETG_020_project_settings.json",
   "bed_mm": [
-    180,
-    180
+    256,
+    256
   ],
   "margin_mm": 12,
   "gap_mm": 8,
@@ -45,9 +45,10 @@
       }
     },
     "diaphragm": {
-      "why": "Spiral spring: solid, no supports, no brim touching the arms, slow walls, Arachne walls so the narrow arms stay continuous.",
+      "why": "Spiral spring: solid, no supports, no brim touching the arms, slow walls, Arachne walls so the narrow arms stay continuous. Elephant-foot compensation off: the X1E preset's 0.15 mm would trim the first of the four arm layers.",
       "settings": {
         "sparse_infill_density": "100%",
+        "elefant_foot_compensation": "0",
         "enable_support": "0",
         "brim_type": "no_brim",
         "outer_wall_speed": "30",
@@ -58,7 +59,7 @@
   },
   "projects": [
     {
-      "file": "SoleSense_01_Print_First_A1mini_PLA.3mf",
+      "file": "SoleSense_01_Print_First_X1E_PETG.3mf",
       "plate": "01_Print_First",
       "title": "Print first: fit coupons 52-54 and all spiral diaphragms",
       "parts": {
@@ -72,7 +73,7 @@
       }
     },
     {
-      "file": "SoleSense_02_Pressure_Head_A1mini_PLA.3mf",
+      "file": "SoleSense_02_Pressure_Head_X1E_PETG.3mf",
       "plate": "02_Pressure_Head",
       "title": "Pressure head 61-65, 68-70 and bench calibration tip 71 (diaphragms are on plate 01)",
       "parts": {
@@ -94,7 +95,7 @@
       ]
     },
     {
-      "file": "SoleSense_03_Vibration_Head_A1mini_PLA.3mf",
+      "file": "SoleSense_03_Vibration_Head_X1E_PETG.3mf",
       "plate": "03_Vibration_Head",
       "title": "Vibration head 74-77",
       "parts": {
@@ -105,7 +106,7 @@
       }
     },
     {
-      "file": "SoleSense_04_Handle_Halves_and_Trays_A1mini_PLA.3mf",
+      "file": "SoleSense_04_Handle_Halves_and_Trays_X1E_PETG.3mf",
       "plate": "04_Handle_Halves_and_Trays",
       "title": "Handle halves 01/02, trays 03/04 and display retainer 30",
       "parts": {
@@ -117,7 +118,7 @@
       }
     },
     {
-      "file": "SoleSense_05_Handle_Small_Parts_A1mini_PLA.3mf",
+      "file": "SoleSense_05_Handle_Small_Parts_X1E_PETG.3mf",
       "plate": "05_Handle_Small_Parts",
       "title": "Handle small parts 05, 12, 14, 20, 29 and plug carrier 60",
       "parts": {

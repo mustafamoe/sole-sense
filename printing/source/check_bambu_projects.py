@@ -7,6 +7,9 @@ diaphragms it rasterises each layer's extrusion and compares it with the arm
 outline from the STL: every arm must be covered along its whole length in all
 four 0.2 mm arm layers, as one connected path from hub to rim, with no brim.
 
+For every part with 1 g or more of support it maps where the support touches
+the part (records/support_contact.png and .json), which is where marks can be left.
+
 With --support-audit it also slices a copy of each project with supports
 turned on for every part except the diaphragms, to show where Bambu's
 automatic supports would have gone on the parts set to print without them.
@@ -90,6 +93,11 @@ def parse_gcode(path):
             else:
                 segs.append((layer, z, h, feature, label, x, y, nx, ny, e))
         x, y = nx, ny
+    # Bambu writes G-code = plate position - extruder_offset (0x2 on the X1 series, 0x0 on the A1 mini).
+    # Add it back so every check works in plate coordinates, the same frame as the 3MF layout and the STLs.
+    ox, oy = (float(v) for v in conf.get('extruder_offset', '0x0').split(',')[0].split('x'))
+    if ox or oy:
+        segs = [(*s[:5], s[5] + ox, s[6] + oy, s[7] + ox, s[8] + oy, s[9]) for s in segs]
     return segs, conf, header
 
 
@@ -316,6 +324,66 @@ def draw(figures, path):
     plt.close(fig)
 
 
+def support_contact(obj, segs, cell=0.5):
+    """Where support touches one object: cells (cell x cell mm) where the part rests on support within one or two
+    layers, or where a support stands on the part. Returns the report and the points for the picture."""
+    part, top, bottom = {}, {}, {}
+    for s in segs:
+        if not s[3]:
+            continue
+        c = (round((s[5] + s[7]) / 2 / cell), round((s[6] + s[8]) / 2 / cell))
+        if 'Support' in s[3]:
+            top[c] = max(top.get(c, -1.0), s[1])
+            bottom[c] = min(bottom.get(c, 1e9), s[1])
+        else:
+            part.setdefault(c, []).append(s[1])
+    held, standing = [], []
+    for c, zt in top.items():
+        above = [z for z in part.get(c, []) if z > zt + 1e-6]
+        if above and min(above) - zt < 0.65:
+            held.append((c[0] * cell, c[1] * cell, min(above)))
+        below = [z for z in part.get(c, []) if z < bottom[c] - 1e-6]
+        if below and bottom[c] > 0.3 and bottom[c] - max(below) < 0.65:
+            standing.append((c[0] * cell, c[1] * cell, max(below)))
+    gaps = {}
+    for c, zt in top.items():
+        above = [z for z in part.get(c, []) if z > zt + 1e-6]
+        if above:
+            g = round(min(above) - zt - 0.2, 2)  # air gap below a 0.2 mm part layer
+            if 0 < g < 0.65:
+                gaps[g] = gaps.get(g, 0) + 1
+    area = cell * cell
+    report = {'object': obj, 'part_rests_on_support_mm2': round(len(held) * area, 1),
+              'support_stands_on_part_mm2': round(len(standing) * area, 1),
+              'top_gap_mm_cell_counts': {str(k): v for k, v in sorted(gaps.items())}}
+    pts = np.array([(c[0] * cell, c[1] * cell, max(z)) for c, z in part.items()])
+    return report, (obj, pts, np.array(held).reshape(-1, 3), np.array(standing).reshape(-1, 3))
+
+
+def draw_contact(figures, path, title):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(len(figures), 2, figsize=(13, 3.6 * len(figures)), squeeze=False)
+    for row, (obj, pts, held, standing) in enumerate(figures):
+        for col, (i, j, view) in enumerate([(0, 1, 'from above (X, Y)'), (0, 2, 'from the front (X, Z)')]):
+            ax = axes[row][col]
+            ax.scatter(pts[:, i], pts[:, j], s=1, c='#cfcfcf', marker='s')
+            if len(held):
+                ax.scatter(held[:, i], held[:, j], s=3, c='#d62728', marker='s', label='part rests on support here')
+            if len(standing):
+                ax.scatter(standing[:, i], standing[:, j], s=3, c='#1f77b4', marker='s', label='support stands on the part here')
+            ax.set_aspect('equal')
+            ax.set_title(f'{obj}: {view}', fontsize=10)
+            ax.tick_params(labelsize=7)
+            if col == 0:
+                ax.legend(fontsize=7, loc='upper right')
+    fig.suptitle(title, fontsize=10)
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--work', type=Path, default=None)
@@ -323,7 +391,7 @@ def main():
     args = ap.parse_args()
     work = args.work or Path(tempfile.mkdtemp(prefix='solesense-slices-'))
     layouts = {r['file']: r for r in json.loads((PRINTING / 'records/layouts.json').read_text())}
-    summary, diaphragms, figures, audit = [], [], [], []
+    summary, diaphragms, figures, audit, contacts, contact_figs = [], [], [], [], [], []
     for name, layout in layouts.items():
         project = PRINTING / name
         result, gcode = slice_project(project, work / project.stem)
@@ -335,6 +403,11 @@ def main():
             if entry['object'].startswith(DIAPHRAGMS):
                 d = check_diaphragm(entry['object'], entry, [x for x in segs if x[4] == label], conf, figures)
                 diaphragms.append(d)
+        for label, entry in zip(labels, layout['objects']):
+            if s['objects'][entry['object']]['support_g'] >= 1.0:  # parts with real support: map where it touches
+                c, f = support_contact(entry['object'], [x for x in segs if x[4] == label])
+                contacts.append({'project': name, **c})
+                contact_figs.append(f)
         print(f"{name}: {s['result']} {s['estimated_time']} {s['filament_g']} g (support {s['support_g']} g), {s['layers']} layers, warnings: {s['warning_message'] or 'none'}", flush=True)
         if args.support_audit:
             copy = work / f'{project.stem}_support_audit.3mf'
@@ -351,6 +424,10 @@ def main():
     if audit:
         (records / 'support_audit.json').write_text(json.dumps(audit, indent=2) + '\n')
     draw(figures, records / 'diaphragm_toolpaths.png')
+    (records / 'support_contact.json').write_text(json.dumps(contacts, indent=2) + '\n')
+    if contact_figs:
+        draw_contact(contact_figs, records / 'support_contact.png',
+                     f'Where tree support touches each part with 1 g or more of support. Grey = part. {summary[0]["printer"]}, {summary[0]["filament"]}.')
     for d in diaphragms:
         worst = min(a['covered'] for l in d['arm_layers'] for a in l['arms'])
         print(f"  {d['object']}: {'PASS' if d['pass'] else 'FAIL'} - {d['arms_found']} arms, {len(d['arm_layers'])} arm layers, lowest arm coverage {worst:.3f}")

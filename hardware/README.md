@@ -4,7 +4,7 @@ Each head is a Ø24.8 mm barrel that pushes into the handle's nose at one angle 
 
 ![Inside the pressure head](previews/02_Inside_Head.png)
 
-The handle is fitted to the electronics already bought: an ESP32 board (programmable through a USB-C opening in the heel), a 0.96 in OLED, a TP4056 USB-C charger, a TPS61088 5 V boost module and a microSD module, powered by an 18650 cell. Part sizes and their sources are in [`source/purchased_parts.json`](source/purchased_parts.json).
+The handle is fitted to the electronics already bought: an ESP32 board (programmable through a 10 × 4 mm USB-C slot in the heel), a 0.96 in OLED, a TP4056 USB-C charger (charging through a matching slot in the side pod), a TPS61088 5 V boost module and a microSD module, powered by an 18650 cell. Part sizes and their sources are in [`source/purchased_parts.json`](source/purchased_parts.json).
 
 | Task | Files |
 |---|---|

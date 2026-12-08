@@ -33,7 +33,7 @@ for d in json.loads((R/'source/assembly_manifest.json').read_text()):
  if n.startswith('REF_CoinMotor'):c=(.68,.66,.6)
  if n.startswith('REF_Magnet_Stack'):c=(.8,.2,.15)
  if d['group']=='Fasteners' or n.startswith(('REF_PH_Pin','REF_VH_Pin','REF_Hall_Lead','REF_Nylon')):c=GOLD
- if n.startswith(('REF_Brass','REF_Nose_Insert')):c=BRASS
+ if n.startswith(('REF_Brass','REF_Nose_Insert','REF_Heel_Insert')):c=BRASS
  if n.startswith('REF_Handle_Wire'):c=tuple(d['color'])
  o.color=(*c,1)
 def cylinder(name,r,p0,p1,color=GOLD):
@@ -44,8 +44,8 @@ def cylinder(name,r,p0,p1,color=GOLD):
 def screw(name,axis_head,axis_tip,head_r,head_h,r):
  h,t=Vector(axis_head),Vector(axis_tip);u=(h-t).normalized()
  cylinder(name+'_shank',r,t,h);cylinder(name+'_head',head_r,h,h+u*head_h)
-# Purchased fasteners and inserts that the CAD does not model as solids. The two nose screws and inserts are in the CAD.
-BOSSES=[(6,-13),(6,13),(85,-16),(85,16)]
+# Purchased fasteners and inserts that the CAD does not model as solids. The nose and heel screws and inserts are in the CAD.
+BOSSES=[(85,-16),(85,16)]
 for i,(x,y) in enumerate(BOSSES,1):
  cylinder(f'Insert_{i}',2.15,(x,y,-4.35),(x,y,-.1),BRASS);screw(f'HScrew_{i}',(x,y,10),(x,y,-6),2.85,1.65,1.5)
 for i,x in enumerate([23.4,56.6],1):screw(f'RetScrew_{i}',(x,0,21),(x,0,29),1.75,1.3,1)
@@ -60,10 +60,10 @@ LOW=keys('01_');INSERTS=keys('Insert_','REF_Nose_Insert');BATT=keys('REF_18650')
 SDT=keys('05_','REF_MicroSD');SHELF=keys('20_','REF_TPS61088');SHELFS=keys('ShelfScrew');CTRL=keys('03_','REF_ESP32')
 BUTTON=keys('29_','REF_Button');PLATS=keys('PlatScrew');CLAMP=keys('14_');CLAMPS=keys('ClampScrew')
 CARRIER=keys('60_','REF_Female_Dupont','REF_Handle_Wire');FEMALE=keys('REF_Female_Dupont','REF_Handle_Wire')
-UP=keys('02_');OLED=keys('REF_OLED');RET=keys('30_');RETS=keys('RetScrew');CAP=keys('12_');SWITCH=keys('REF_Power_Slide')
-HSCREWS=keys('HScrew','REF_Nose_Screw')
+UP=keys('02_');HEEL_INS=keys('REF_Heel_Insert');OLED=keys('REF_OLED');RET=keys('30_');RETS=keys('RetScrew');CAP=keys('12_');SWITCH=keys('REF_Power_Slide')
+TOP_SCREWS=keys('HScrew','REF_Nose_Screw');HEEL_SCREWS=keys('REF_Heel_Screw');HSCREWS=TOP_SCREWS+HEEL_SCREWS
 LOWER_ALL=LOW+INSERTS+BATT+CHG+SDT+SHELF+SHELFS+CTRL+BUTTON+PLATS+CLAMP+CLAMPS+CARRIER
-UPPER_ALL=UP+OLED+RET+RETS+CAP+SWITCH
+UPPER_ALL=UP+HEEL_INS+OLED+RET+RETS+CAP+SWITCH
 CLOSED=LOWER_ALL+UPPER_ALL+HSCREWS
 # Pressure head groups.
 PH_UP=keys('61_');PH_LO=keys('62_');PH_PLUG=keys('63_','REF_PH_Male_Header','REF_PH_Pin');PH_HDR=keys('REF_PH_Male_Header','REF_PH_Pin')
@@ -100,7 +100,10 @@ def pose(view,q):
  if view=='stack_detail':show(PH_STACK);return
  if view=='hero':show(CLOSED+PHEAD);return
  if view=='inserts':
-  show(LOW+INSERTS);shift(INSERTS,(0,0,16*(1-ramp(q,0,1))))
+  # The upper half lies turned over beside the lower half, split face up, for its two heel inserts.
+  show(LOW+INSERTS+UP+HEEL_INS)
+  for n in UP+HEEL_INS:O[n].rotation_euler.x=math.pi;O[n].location.y=UPPER_BESIDE
+  shift(INSERTS+HEEL_INS,(0,0,16*(1-ramp(q,0,1))))
  elif view=='power':
   show(LOW+INSERTS+BATT+CHG);shift(CHG,(0,0,26*(1-ramp(q,0,.5))));shift(BATT,(0,0,36*(1-ramp(q,.5,1))))
  elif view=='storage':
@@ -120,7 +123,8 @@ def pose(view,q):
   shift(CLAMP,(0,0,16*(1-ramp(q,.65,.85))));shift(CLAMPS,(0,0,16*(1-ramp(q,.65,.85))+12*(1-ramp(q,.85,1))))
  elif view=='close':
   show(LOWER_ALL+UPPER_ALL+HSCREWS);k=1-ramp(q,0,.25);shift(CARRIER,(14*k,0,30*k))
-  shift(UPPER_ALL,(0,0,48*(1-ramp(q,.3,.7))));shift(HSCREWS,(0,0,48*(1-ramp(q,.3,.7))+26*(1-ramp(q,.7,1))))
+  shift(UPPER_ALL,(0,0,48*(1-ramp(q,.3,.7))));shift(TOP_SCREWS,(0,0,48*(1-ramp(q,.3,.7))+26*(1-ramp(q,.7,1))))
+  shift(HEEL_SCREWS,(0,0,-HEEL_DROP*(1-ramp(q,.7,1))))   # the heel screws go in from below
  elif view=='magnet':
   show(PH_CAP);shift(keys('REF_Magnet_Stack'),(-14*(1-ramp(q,0,.5)),0,0));shift(keys('REF_Brass_Nut'),(12*(1-ramp(q,.5,1)),0,0))
  elif view=='carriage':
@@ -153,7 +157,7 @@ def pose(view,q):
  elif view=='check':
   show([n for n in PHEAD if n not in CART]+TIP);shift(TIP,(20*(1-ramp(q,0,.45)),0,0));rotx(TIP,-30*(1-ramp(q,.5,.85)))
 
-CROP_X={'attach':98}
+CROP_X={'attach':98};UPPER_BESIDE=62;HEEL_DROP=30
 def fit(view):
  cam.rotation_euler=Vector(DIRS[view]).to_track_quat('Z','Y').to_euler();rot=cam.rotation_euler.to_matrix();inv=rot.inverted();pts=[]
  for q in [0,.4,.7,1]:
@@ -168,13 +172,13 @@ def project(pt):
 def objpoint(n,pt):return project(O[n].matrix_world@Vector(pt))
 def annotations(view):
  L={
- 'inserts':{'Heel inserts':objpoint('Insert_2',(6,13,-.1)),'Middle inserts':objpoint('Insert_4',(85,16,-.1)),'Nose inserts':objpoint('REF_Nose_Insert_M3_1',(128.5,16,-.2))},
- 'power':{'18650 cell':objpoint('REF_18650_67x18p6',(45,0,-.4)),'TP4056 on tray 04':objpoint('REF_TP4056_USB_C_Protected',(104,-8,-9.4)),'USB-C side opening':project((104.5,-26,-7.8))},
+ 'inserts':{'Heel inserts, upper half':objpoint('REF_Heel_Insert_M3_1',(5.6,-17.6,.2)),'Middle inserts':objpoint('Insert_2',(85,16,-.1)),'Nose inserts':objpoint('REF_Nose_Insert_M3_1',(128.5,16,-.2))},
+ 'power':{'18650 cell':objpoint('REF_18650_67x18p6',(45,0,-.4)),'TP4056 on tray 04':objpoint('REF_TP4056_USB_C_Protected',(104,-8,-9.4)),'USB-C side slot':project((104.5,-25.4,-7.8))},
  'storage':{'microSD, card slot forward':objpoint('REF_MicroSD_Mini_SPI',(108,0,7.2)),'Boost on shelf 20':objpoint('REF_TPS61088_Boost_40x22',(115,5,14.4)),'4 x M2 x 8':objpoint('ShelfScrew_4_head',(116.6,11,11.2))},
- 'controller':{'ESP32 on tray 03':objpoint('REF_ESP32_DevKit_38pin',(45,0,9)),'USB-C toward the heel':objpoint('REF_ESP32_DevKit_38pin',(9,0,8.8)),'Heel stops':objpoint('03_Controller_Tray',(9.4,-8,5.6))},
+ 'controller':{'ESP32, header pins down through tray 03':objpoint('REF_ESP32_DevKit_38pin',(45,0,9)),'USB-C toward the heel':objpoint('REF_ESP32_DevKit_38pin',(1.4,0,8.8)),'Cable-tie passage':objpoint('03_Controller_Tray',(15.9,-15.4,2.55))},
  'display':{'Display face-down':objpoint('REF_OLED_096in_SSD1306',(40,0,23.1)),'Retainer 30 + 2 x M2 x 8':objpoint('RetScrew_1_head',(23.4,0,19.7)),'Slide switch':objpoint('REF_Power_Slide_Switch',(9.5,0,17.6))},
  'plug':{'Button platform 29':objpoint('29_Button_Platform',(77,8,14)),'Plug into carrier 60':objpoint('60_Plug_Carrier',(135,-6,6)),'Wire clamp 14':objpoint('14_Handle_Wire_Clamp',(117,-10,.8))},
- 'close':{'Carrier disc into the nose groove':objpoint('60_Plug_Carrier',(132,-7.6,7.6)),'6 x M3 x 16':objpoint('HScrew_4_head',(85,16,11.6)),'Heel USB-C opening':project((0,0,7.25))},
+ 'close':{'Carrier disc into the nose groove':objpoint('60_Plug_Carrier',(132,-7.6,7.6)),'4 x M3 x 16 from above':objpoint('HScrew_2_head',(85,16,11.6)),'2 x M3 x 16 from below':objpoint('REF_Heel_Screw_M3x16_1',(5.6,-17.6,-10.5))},
  'magnet':{'Magnet stack, flush at the rear':objpoint('REF_Magnet_Stack',(155.5,0,-1)),'Magnet cap 65':objpoint('65_Magnet_Cap',(158,-2,2.2)),'Brass M2 nut':objpoint('REF_Brass_Nut_M2',(161.4,-1,1.6))},
  'carriage':{'Brass M2 x 30 from the tip end':objpoint('REF_Brass_Screw_M2x30',(191,0,1.9)),'Spacer 68 between 66 and 67':objpoint('68_Carriage_Spacer',(172,0,3)),'Magnet cap 65 last':objpoint('65_Magnet_Cap',(158,0,3))},
  'sensor':{'Pin 1 (3V3) at the bottom':objpoint('REF_PH_Pin_1_3V3',(136,0,-3.8)),'Plug holder 63':objpoint('63_Pressure_Plug_Holder',(142,-4,7)),'49E, flat face forward':objpoint('REF_49E_Hall_TO92S',(150.5,-1,1.2))},

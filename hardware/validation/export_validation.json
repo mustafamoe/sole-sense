@@ -1,29 +1,29 @@
 [
   {
     "name": "01_Handle_Lower.stl",
-    "facets": 39796,
+    "facets": 39744,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 1.9050376415252686,
-    "mesh_volume_mm3": 34964.68359375,
+    "mesh_volume_mm3": 34483.73046875,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 0.000713685053256059
+    "volume_relative_error": 0.0006200958496584017
   },
   {
     "name": "02_Handle_Upper.stl",
-    "facets": 41578,
+    "facets": 41482,
     "mesh_closed": true,
     "non_manifold": false,
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.061234988272190094,
-    "mesh_volume_mm3": 32735.609375,
+    "mesh_volume_mm3": 32465.8828125,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 0.0007346394839826277
+    "volume_relative_error": 0.0008588177428207726
   },
   {
     "name": "03_Controller_Tray.stl",
@@ -33,10 +33,10 @@
     "components": 1,
     "self_intersections": false,
     "minimum_z_mm": 0.0,
-    "mesh_volume_mm3": 3765.779296875,
+    "mesh_volume_mm3": 4575.37158203125,
     "step_valid": true,
     "step_solids": 1,
-    "volume_relative_error": 1.8671430625264588e-07
+    "volume_relative_error": 2.583465703933047e-07
   },
   {
     "name": "04_Charger_Tray.stl",

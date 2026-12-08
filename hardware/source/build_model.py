@@ -66,16 +66,60 @@ def rounded(x,y,z,dx,dy,dz,r):
     s=box(x,y,z,dx,dy,dz)
     return s.makeFillet(r,[e for e in s.Edges if e.BoundBox.ZLength>dz-.01 and e.BoundBox.XLength<.01 and e.BoundBox.YLength<.01])
 low=retained['01_Handle_Lower'];up=retained['02_Handle_Upper']
-# ESP32 lies USB-C toward the heel; a cable-sized tunnel through the heel cap reaches the port.
-ctl=P['controller'];cl,cw,ct=ctl['pcb_mm'];CX=10.0;CZ=4.05;USB_Z=CZ+ct+1.6
-up=cut(up,box(-1,-6.5,USB_Z-3.75,CX,13,7.5))
-tray=box(CX,-14.5,.35,60,29,2.2)
+# Both USB-C ports open through a 10 x 4 mm rounded slot (OpenAT Design Guide USB-C knockout). Each socket sits no more than
+# 2 mm behind the outside surface, so the plug's plastic grip rests on the case and the plug still goes fully in.
+USB_W,USB_H=10.0,4.0;PORT_WALL=1.2
+def slot(axis,a,z,s0,length,w=USB_W,h=USB_H):
+    """Rounded slot w wide x h tall, ends fully rounded, from s0 for `length` along +X (centred at Y=a) or +Y (centred at X=a)."""
+    s=(w-h)/2;r=h/2
+    if axis=='x':return fuse(box(s0,a-s,z-r,length,2*s,h),cyl(r,length,s0,a-s,z),cyl(r,length,s0,a+s,z))
+    return fuse(box(a-s,s0,z-r,2*s,length,h),cyl(r,length,a-s,s0,z,V(0,1,0)),cyl(r,length,a+s,s0,z,V(0,1,0)))
+BARREL=cyl(23.0,40,-1);RING=cut(cyl(23.0,12,1),cyl(20.6,14,0))   # barrel outside and wall at the heel end
+# Heel screws sit beside the ESP32. The retained posts at (6, +/-13) stood where the board now goes: remove them and restore
+# the barrel wall their holes broke through. New posts at (5.6, +/-17.6); the screws go in from below into inserts in the upper half.
+HS_X,HS_Y,HS_HEAD_Z=5.6,17.6,-7.5
+for y in [-13,13]:
+    up=cut(up,cyl(3.55,30,6,y,.1,Z));low=cut(low,cyl(3.55,30,6,y,-30.1,Z))
+    patch=RING.common(box(2.4,y-3.6,-30,7.2,7.2,60))
+    up=fuse(up,patch.common(box(0,-30,.15,20,60,40)));low=fuse(low,patch.common(box(0,-30,-40,20,60,39.85)))
+heel_screws,heel_inserts=[],[]
+for y in [-HS_Y,HS_Y]:
+    web=lambda z0,h:box(2.0,y-2.0,z0,HS_X-2.0,4.0,h)   # ties each post to the heel wall
+    up=cut(fuse(up,fuse(cyl(3.0,14,HS_X,y,.15,Z),web(.15,14)).common(BARREL)),cyl(2.05,4.25,HS_X,y,.1,Z),cyl(1.7,6,HS_X,y,4.3,Z))
+    # The lower post is wider so 0.6 mm or more of plastic surrounds the head recess, which opens on the side of the barrel.
+    low=cut(fuse(low,fuse(cyl(4.0,20,HS_X,y,-20.15,Z),web(-20.15,20)).common(BARREL)),cyl(1.7,9,HS_X,y,HS_HEAD_Z,Z),cyl(3.05,30,HS_X,y,HS_HEAD_Z-30,Z))
+    heel_screws.append(fuse(cyl(1.5,16,HS_X,y,HS_HEAD_Z,Z),cyl(2.75,3.0,HS_X,y,HS_HEAD_Z-3.0,Z)))
+    heel_inserts.append(cut(cyl(2.0,4.1,HS_X,y,.2,Z),cyl(1.5,5,HS_X,y,0,Z)))
+# ESP32 lies USB-C toward the heel, its socket 0.2 mm behind the heel wall. Behind the port the wall is thinned to 1.2 mm,
+# from the split upward, so the upper half drops straight on past the board end. The tray's two heel stops set the position.
+ctl=P['controller'];cl,cw,ct=ctl['pcb_mm'];CZ=4.05;USB_Z=CZ+ct+1.6
+T0=PORT_WALL+.2;CX=T0+ctl['usb_c_overhang_mm']
+assert CX-T0>=.5,'usb_c_overhang_mm under 0.5 mm: the tray heel stops get too thin; rework them before building'
+up=cut(up,box(PORT_WALL,-cw/2-.5,.1,2.5-PORT_WALL,cw+1,USB_Z+USB_H/2+.25),slot('x',0,USB_Z,-1,PORT_WALL+1))
+# The board's two header strips are soldered on, long pins down. Each row drops through its own slot in the tray floor and
+# hangs in the channel between the battery cradle and the barrel wall. The floor is widened outboard of the slots from
+# TRAY_WIDE_X on; nearer the heel the screw posts leave no room, so there each slot opens out through the side.
+hdr=ctl['header'];PITCH=hdr['pitch_mm'];ROW_Y=hdr['row_spacing_mm']/2
+PIN_X=[CX+hdr['first_pin_from_usb_edge_mm']+i*PITCH for i in range(hdr['pins_per_row'])]
+HDR_BOT=CZ-hdr['plastic_mm'];PIN_TIP=HDR_BOT-hdr['pin_below_plastic_mm']
+SLOT_HALF=PITCH/2+.33;SLOT_X0=PIN_X[0]-PITCH/2-.33-1.0;SLOT_X1=PIN_X[-1]+PITCH/2+.33+1.0   # 1 mm either way for the unmeasured pin position
+TRAY_WIDE_X,TRAY_HALF_W=9.0,17.2;STRAP_X,STRAP_LEN,STRAP_OUT_Y=[CX+12,CX+46],3.0,15.9
+assert SLOT_X0>=T0+.5,'Pin slot reaches the heel stops: check first_pin_from_usb_edge_mm'
+assert ROW_Y-SLOT_HALF-5.5>=2.0,'Pin slots too close to the rails: check row_spacing_mm'
+tray=fuse(box(T0,-14.5,.35,70-T0,29,2.2),box(TRAY_WIDE_X,-TRAY_HALF_W,.35,70-TRAY_WIDE_X,2*TRAY_HALF_W,2.2))
 for y in [-5.5,4.0]:tray=fuse(tray,box(CX+3,y,2.55,cl-6,1.5,CZ-2.55))
-for y in [-9.6,6.6]:tray=fuse(tray,box(CX-1.2,y,.35,1.2,3.0,CZ+ct-.35))
-for x in [22,56]:tray=cut(tray,box(x,-12,-1,2.8,24,6))
-add('03_Controller_Tray',tray,'Handle',TEAL,note='ESP32 board sits on two 1.5 mm rails between its pin rows, USB-C end against the two heel stops so the port lines up with the heel opening. Strap the board through the two slots. Lift out to reach the battery.')
-esp=fuse(box(CX,-cw/2,CZ,cl,cw,ct),box(CX+1.5,-cw/2+2,CZ+ct,cl-3,cw-4,ctl['top_components_mm']),box(CX-ctl['usb_c_overhang_mm'],-4.5,CZ+ct,7.5,9,3.2))
-add('REF_ESP32_DevKit_38pin',esp,'Handle',GREEN,'reference',ctl['part']+'. '+ctl['status'])
+for y in [-9.6,6.6]:tray=fuse(tray,box(T0,y,.35,CX-T0,3.0,CZ+ct-.35))
+for sy in [-1,1]:
+    y_in=sy*(ROW_Y-SLOT_HALF)
+    tray=cut(tray,box(SLOT_X0,sy*ROW_Y-SLOT_HALF,-1,SLOT_X1-SLOT_X0,2*SLOT_HALF,6),
+             box(SLOT_X0,min(y_in,sy*20),-1,TRAY_WIDE_X-SLOT_X0,abs(sy*20-y_in),6),
+             *[box(x,min(sy*ROW_Y,sy*STRAP_OUT_Y),-1,STRAP_LEN,STRAP_OUT_Y-ROW_Y,6) for x in STRAP_X])
+for y in [-HS_Y,HS_Y]:tray=cut(tray,cyl(3.3,10,HS_X,y,-1,Z))
+add('03_Controller_Tray',tray,'Handle',TEAL,note=f'ESP32 board sits on two 1.5 mm rails between its pin rows, USB-C end against the two heel stops so the port sits just behind the heel slot. Its soldered header pins drop through two {SLOT_X1-SLOT_X0:.1f} x {2*SLOT_HALF:.1f} mm slots. Strap it with a cable tie up through the passage at the outer edge of each slot and over the board. Lift out, board and all, to reach the battery.')
+pins=[box(x-hdr['pin_square_mm']/2,sy*ROW_Y-hdr['pin_square_mm']/2,PIN_TIP,hdr['pin_square_mm'],hdr['pin_square_mm'],CZ+ct+hdr['pin_above_board_mm']-PIN_TIP) for sy in [-1,1] for x in PIN_X]
+strips=[box(PIN_X[0]-PITCH/2,sy*ROW_Y-PITCH/2,HDR_BOT,len(PIN_X)*PITCH,PITCH,hdr['plastic_mm']) for sy in [-1,1]]
+esp=fuse(box(CX,-cw/2,CZ,cl,cw,ct),box(CX+1.5,-cw/2+2,CZ+ct,cl-3,cw-4,ctl['top_components_mm']),slot('x',0,USB_Z,CX-ctl['usb_c_overhang_mm'],7.5,9.0,3.2),*strips,*pins)
+add('REF_ESP32_DevKit_38pin',esp,'Handle',GREEN,'reference',ctl['part']+'. '+ctl['status']+f' USB-C socket modelled as its 9 x 3.2 mm rounded shell. Header pins reach {CZ-PIN_TIP:g} mm below the board (assumed).')
 # Smaller display pod for the 0.96 in module; the old 1.3 in pod is removed and the shell restored.
 dsp=P['display'];dw,dd,dt=dsp['pcb_mm'];gw,gd,gt=dsp['glass_mm'];aw,ad=dsp['active_area_mm'];hx,hy=dsp['mounting_hole_offsets_mm']
 DX=40.0;GLASS_TOP=27.3;GY=-dsp['glass_center_offset_from_pin_edge_mm']
@@ -115,9 +159,11 @@ for x in [89.4,116.6]:
 for y in [-6,4.5]:sd=fuse(sd,box(94,y,3.15,18,1.5,1.0))
 add('05_SD_Tray',sd,'Handle',TEAL,note='microSD module on two 1 mm rails, card slot toward the front (+X). Strap through the slots; the four columns carry the boost shelf.')
 add('REF_MicroSD_Mini_SPI',fuse(box(92,-sw/2,4.15,sl,sw,st),box(99,-7,4.15+st,15,14,sdd['socket_height_mm'])),'Handle',GREEN,'reference',sdd['part']+'. '+sdd['status'])
-# TP4056 keeps the side pod; the opening now takes a standard USB-C plug overmould.
-chg=P['charger'];kx,ky,kt=chg['pcb_mm']
-low=cut(low,box(98.1,-28,-11.3,12.8,6,7.0))
+# TP4056 keeps the side pod. The retained opening is closed, the pod face shaved to Y -25.4 (1.2 mm wall, socket 1.3 mm behind it)
+# and the same 10 x 4 mm slot cut in line with the socket.
+chg=P['charger'];kx,ky,kt=chg['pcb_mm'];POD_FACE_Y=-25.4;CHG_X,CHG_Z=104.5,-11.0+kt+1.6
+low=fuse(low,box(97.0,-26.0,-10.6,15.0,1.8,5.7))
+low=cut(low,box(85,-27,-20,40,27+POD_FACE_Y,20),slot('y',CHG_X,CHG_Z,-27,3.0))
 # Kit screws throughout: wire-clamp insert bores become M2 pilots; button and slider pilots run deeper.
 for y in [-16,-4]:low=cut(fuse(low,cyl(1.7,4.2,117,y,-7.35,Z).common(box(110,-30,-12,15,40,8.85))),cyl(.8,5,117,y,-7.6,Z))
 for y in [-6.5,6.5]:low=cut(low,cyl(.85,7.2,81.5,y,5.0,Z))
@@ -129,8 +175,11 @@ nose_up,nose_lo,nose_screws,nose_inserts=H.handle_nose_halves()
 keep=box(-10,-60,-60,CUT_X+10,120,120)
 low=fuse(low.common(keep),nose_lo)
 up=fuse(up.common(keep),nose_up)
-add('01_Handle_Lower',low,'Handle',WHITE,note='Battery saddles, board supports and six M3 heat-set insert seats (two in the nose). Enlarged USB-C opening for the TP4056 charger in the side pod. The tapered nose ends in the twist-lock socket; its lower half of the groove holds the plug carrier.')
-add('02_Handle_Upper',up,'Handle',WHITE,note='0.96 in display pod with two retainer bosses, button opening, heel USB-C opening for programming the ESP32, six recessed M3 screw channels (two in the nose). Upper half of the nose socket and the carrier groove.')
+add('01_Handle_Lower',low,'Handle',WHITE,note='Battery saddles, board supports and four M3 heat-set insert seats (two mid-grip, two in the nose). Two heel screws go in from below; their heads sit in recesses low on each side of the heel. 10 x 4 mm USB-C slot for the TP4056 charger in the side pod. The tapered nose ends in the twist-lock socket; its lower half of the groove holds the plug carrier.')
+add('02_Handle_Upper',up,'Handle',WHITE,note='0.96 in display pod with two retainer bosses, button opening, 10 x 4 mm heel USB-C slot for programming the ESP32 (wall thinned to 1.2 mm behind it), two heat-set insert seats for the heel screws, four recessed M3 screw channels (two in the nose). Upper half of the nose socket and the carrier groove.')
+for i,(s,ins) in enumerate(zip(heel_screws,heel_inserts),1):
+    add(f'REF_Heel_Screw_M3x16_{i}',s,'Fasteners',GOLD,'reference','M3 x 16 from below into a heat-set insert in the upper half; the head sits in a recess low on the side of the heel.')
+    add(f'REF_Heel_Insert_M3_{i}',ins,'Fasteners',BRONZE,'reference','M3 heat-set insert, 4 mm long, pressed into the upper heel seat from the split face.')
 for i,(s,ins) in enumerate(zip(nose_screws,nose_inserts),1):
     add(f'REF_Nose_Screw_M3x16_{i}',s,'Fasteners',GOLD,'reference','M3 x 16 from the top into a heat-set insert; same screw and insert as the other four handle screws.')
     add(f'REF_Nose_Insert_M3_{i}',ins,'Fasteners',BRONZE,'reference','M3 heat-set insert, 4 mm long, pressed into the lower nose seat.')
@@ -254,13 +303,16 @@ dimensions={'joint':'push in at the one entry angle, twist {} deg; three lugs'.f
     'carrier_rest_deg':H.carrier_rest_deg(),'carrier_lock_stop_deg':H.carrier_lock_stop_deg(),
     'flexure':'two identical printed spiral diaphragms, 20 mm apart','flexure_arm_width_mm':J['flex_w'],'flexure_alternative_widths_mm':J['flex_w_alternatives'],
     'flexure_thickness_mm':J['flex_t'],'flexure_sweep_deg':J['flex_sweep_deg'],'flexure_arms':3,'flexure_hub_rim_radii_mm':[J['flex_hub_r'][1],J['flex_rim_r'][0]],
-    'flexure_material':'PLA assumption; actual filament and process must be tested','compression_stop_mm':J['stop_compression'],'extension_stop_mm':J['stop_extension'],
+    'flexure_material':'PETG for the first build; the actual filament and process must be tested','compression_stop_mm':J['stop_compression'],'extension_stop_mm':J['stop_extension'],
     'magnet_mm':[mag['diameter_mm'],mag['thickness_mm']],'magnet_stack':mag['stack'],'magnet_type':'axially magnetized neodymium discs, grade unknown',
     'hall_part':'49E linear Hall, TO-92S','package_face_gap_nominal_mm':GAP,'hall_face_x_mm':HALL_FACE,'magnet_face_x_mm':X_MAG,
     'pressure_shell_screws':[f'M2 x {s["length"]}' for s in ph_screws],'vibration_shell_screws':[f'M2 x {s["length"]}' for s in vh_screws],
     'carriage_screw':'brass M2 x 30 with brass M2 nut','nose_screws':'2 x M3 x 16 into heat-set inserts',
+    'usb_c_slot_mm':[USB_W,USB_H],'usb_c_wall_at_slot_mm':PORT_WALL,'esp32_socket_face_x_mm':round(CX-ctl['usb_c_overhang_mm'],2),
+    'esp32_header_pins_below_board_mm':round(CZ-PIN_TIP,2),'esp32_pin_slots_mm':[round(SLOT_X1-SLOT_X0,2),round(2*SLOT_HALF,2)],'controller_tray_width_mm':[29.0,2*TRAY_HALF_W],'pod_face_y_mm':POD_FACE_Y,
+    'heel_screws':'2 x M3 x 16 from below into heat-set inserts in the upper half',
     'controller':ctl['part'],'display':dsp['part'],'charger':chg['part'],'boost':bst['part'],'storage':sdd['part'],'filament_axis_y_mm':0,
-    'printer_assumption':'FDM 0.4 mm nozzle, 0.2 mm layer, PLA for bench prototype; coupons required','date':'2026-11-23'}
+    'printer_assumption':'FDM 0.4 mm nozzle, 0.2 mm layer, PETG for bench prototype; coupons required','date':'2026-11-25'}
 (OUT/'source/design_dimensions.json').write_text(json.dumps(dimensions,indent=2))
 (OUT/'validation/geometry_build.json').write_text(json.dumps(report,indent=2))
 bad={n:d for n,d in report['parts'].items() if not(d['valid'] and d['closed'] and d['solids']==1)}

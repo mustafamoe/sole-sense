@@ -148,6 +148,20 @@
       "engaged_length_mm": 4.1,
       "head_seats_on": "02_Handle_Upper",
       "seat_mm3": 1.468
+    },
+    {
+      "screw": "REF_Heel_Screw_M3x16_1",
+      "threads_into": "REF_Heel_Insert_M3_1",
+      "engaged_length_mm": 4.1,
+      "head_seats_on": "01_Handle_Lower",
+      "seat_mm3": 1.468
+    },
+    {
+      "screw": "REF_Heel_Screw_M3x16_2",
+      "threads_into": "REF_Heel_Insert_M3_2",
+      "engaged_length_mm": 4.1,
+      "head_seats_on": "01_Handle_Lower",
+      "seat_mm3": 1.468
     }
   ],
   "travel": [
@@ -531,5 +545,13 @@
     "vibration_dome_groove": 2.05,
     "nose_over_channels": 1.76,
     "nose_over_carrier_groove": 8.98
+  },
+  "handle_closing": [],
+  "esp32_pins_below_tray_gap_mm": {
+    "01_Handle_Lower": 0.6,
+    "03_Controller_Tray": 1.28,
+    "REF_18650_67x18p6": 4.15,
+    "REF_Heel_Screw_M3x16_1": 3.1,
+    "REF_Heel_Screw_M3x16_2": 3.1
   }
 }

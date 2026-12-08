@@ -1,0 +1,24 @@
+[
+  {
+    "project": "SoleSense_04_Handle_Halves_and_Trays_X1E_PETG.3mf",
+    "object": "01_Handle_Lower",
+    "part_rests_on_support_mm2": 412.8,
+    "support_stands_on_part_mm2": 18.8,
+    "top_gap_mm_cell_counts": {
+      "0.2": 1036,
+      "0.4": 494,
+      "0.6": 232
+    }
+  },
+  {
+    "project": "SoleSense_04_Handle_Halves_and_Trays_X1E_PETG.3mf",
+    "object": "02_Handle_Upper",
+    "part_rests_on_support_mm2": 368.5,
+    "support_stands_on_part_mm2": 0.0,
+    "top_gap_mm_cell_counts": {
+      "0.2": 806,
+      "0.4": 640,
+      "0.6": 287
+    }
+  }
+]

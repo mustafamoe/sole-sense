@@ -71,7 +71,8 @@ def show(names):
  for n,o in objects.items():o.hide_render=n not in names
 def section(names,cut_y=0.0):
  """Display-only copies with the near half (y < cut_y) removed; originals are hidden while they render."""
- cutter=cube('Display-only cutaway',(150,cut_y-60,0),(400,120,200),PAPER);cutter.hide_render=True;dups=[]
+ # Cut 0.05 mm off the mid-plane: the meshes have vertices exactly on it, which folds the exact boolean's cut face.
+ cutter=cube('Display-only cutaway',(150,cut_y+.05-60,0),(400,120,200),PAPER);cutter.hide_render=True;dups=[]
  for n in names:
   o=objects[n];d=o.copy();d.data=o.data.copy();s.collection.objects.link(d);bpy.context.view_layer.objects.active=d
   m=d.modifiers.new('cut','BOOLEAN');m.operation='DIFFERENCE';m.solver='EXACT';m.object=cutter

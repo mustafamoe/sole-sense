@@ -2,12 +2,12 @@
 
 Inputs: hardware/stl/*.stl (already in print orientation), quantities from
 hardware/source/assembly_manifest.json, the plate split and per-part profiles
-in projects.json, and the A1 mini / PLA Basic / 0.20 mm process settings saved
-from the earlier hand-prepared Bambu project (A1mini_PLA_020_project_settings.json).
+in projects.json, and the X1E / PETG HF / 0.20 mm project settings
+written by make_settings_template.py (X1E_PETG_020_project_settings.json).
 
 Geometry is never scaled or rotated. Each part is only moved: centred on its
 own bounding box (Bambu's convention), dropped so its lowest vertex sits on
-Z=0, and placed in XY on the 180 x 180 mm plate. The projects are not sliced;
+Z=0, and placed in XY on the plate size given in projects.json. The projects are not sliced;
 run check_bambu_projects.py afterwards. Needs only Python 3 and numpy.
 
     python3 printing/source/make_bambu_projects.py
@@ -153,8 +153,9 @@ def build_project(spec, project, settings_template, manifest, today):
     E.indent(config, space='  ')
 
     meta = [('Application', APP), ('BambuStudio:3mfVersion', '1'), ('CreationDate', today), ('ModificationDate', today),
-            ('Title', f'SoleSense {stamp}'), ('Description', project['title'] + '. Bambu Lab A1 mini, 0.4 mm nozzle, '
-             'Bambu PLA Basic, Textured PEI, 0.20 mm layers. Re-slice before printing.')]
+            ('Title', f'SoleSense {stamp}'), ('Description', project['title'] + f'. {settings_template["printer_model"]}, '
+             f'{settings_template["nozzle_diameter"][0]} mm nozzle, {settings_template["filament_settings_id"][0]}, '
+             f'{settings_template["curr_bed_type"]}, {settings_template["layer_height"]} mm layers. Re-slice before printing.')]
     files['3D/3dmodel.model'] = (head + ''.join(f' <metadata name="{k}">{v}</metadata>\n' for k, v in meta)
                                  + ' <resources>\n' + ''.join(resources) + ' </resources>\n'
                                  + f' <build p:UUID="{uuid.uuid5(NS, stamp + "/build")}">\n' + ''.join(items) + ' </build>\n</model>\n')

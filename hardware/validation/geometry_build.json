@@ -89,10 +89,10 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 3765.78,
+      "volume_mm3": 4575.370400000001,
       "bbox_mm": [
-        61.2,
-        29.0,
+        68.6,
+        34.4,
         5.300000000000001
       ],
       "kind": "print"
@@ -101,11 +101,11 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 6911.600000000002,
+      "volume_mm3": 7634.187712983006,
       "bbox_mm": [
         56.0,
         28.5,
-        5.000000000000001
+        13.5
       ],
       "kind": "reference"
     },
@@ -197,10 +197,10 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 34989.649786032256,
+      "volume_mm3": 34505.12375860784,
       "bbox_mm": [
         150.0,
-        50.8944911701286,
+        50.29449117012861,
         36.79502060672506
       ],
       "kind": "print"
@@ -209,13 +209,61 @@
       "valid": true,
       "closed": true,
       "solids": 1,
-      "volume_mm3": 32759.670925337727,
+      "volume_mm3": 32493.787573191137,
       "bbox_mm": [
         150.0,
         49.78898234026049,
         29.911234989535203
       ],
       "kind": "print"
+    },
+    "REF_Heel_Screw_M3x16_1": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 184.372218857551,
+      "bbox_mm": [
+        5.5,
+        5.5,
+        19.0
+      ],
+      "kind": "reference"
+    },
+    "REF_Heel_Insert_M3_1": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 22.54092728950676,
+      "bbox_mm": [
+        4.0,
+        4.0,
+        4.1
+      ],
+      "kind": "reference"
+    },
+    "REF_Heel_Screw_M3x16_2": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 184.372218857551,
+      "bbox_mm": [
+        5.5,
+        5.5,
+        19.0
+      ],
+      "kind": "reference"
+    },
+    "REF_Heel_Insert_M3_2": {
+      "valid": true,
+      "closed": true,
+      "solids": 1,
+      "volume_mm3": 22.54092728950677,
+      "bbox_mm": [
+        4.0,
+        4.0,
+        4.1
+      ],
+      "kind": "reference"
     },
     "REF_Nose_Screw_M3x16_1": {
       "valid": true,

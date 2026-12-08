@@ -35,7 +35,7 @@ def clashes(a_names,b_names,dx=0,angle=0,b_angle=None,b_shapes=None):
             if v>TOL:rows.append({'a':n,'b':m,'mm3':round(v,4)})
     return rows
 
-HANDLE_SIDE=[n for n,d in items.items() if d['group']=='Handle' or n.startswith(('REF_Female','REF_Handle_Wire','REF_Nose_'))]
+HANDLE_SIDE=[n for n,d in items.items() if d['group']=='Handle' or n.startswith(('REF_Female','REF_Handle_Wire','REF_Nose_','REF_Heel_'))]
 PH=[n for n,d in items.items() if d['group'] in ['Pressure_head','Flexures'] or n.startswith(('REF_PH_','REF_49E','REF_Hall_Lead','REF_Magnet','REF_Brass','REF_Nylon'))]
 VH=[n for n,d in items.items() if d['group']=='Vibration_head' or n.startswith('REF_VH_')]
 MOVING=[n for n in PH if items[n]['moving']]
@@ -59,10 +59,11 @@ for config,names in [('pressure',HANDLE_SIDE+PH),('vibration',HANDLE_SIDE+VH)]:
 pairs=[(n,'61_Pressure_Shell_Upper','62_Pressure_Shell_Lower',.1) for n in PH if n.startswith('REF_PH_Shell_Screw')]
 pairs+=[(n,'74_Vibration_Shell_Upper','75_Vibration_Shell_Lower',.1) for n in VH if n.startswith('REF_VH_Shell_Screw')]
 pairs+=[(n,'REF_Nose_Insert_M3_'+n[-1],'02_Handle_Upper',-.1) for n in items if n.startswith('REF_Nose_Screw')]
+pairs+=[(n,'REF_Heel_Insert_M3_'+n[-1],'01_Handle_Lower',.1) for n in items if n.startswith('REF_Heel_Screw')]   # heel screws go in from below
 report['screws']=[]
 for n,thread_part,seat_part,dz in pairs:
     sh=shape(n).copy();sh.translate(V(0,0,dz))
-    if thread_part.startswith('REF_Nose_Insert'):   # machine screw in a brass insert: report the engaged length instead
+    if thread_part.startswith(('REF_Nose_Insert','REF_Heel_Insert')):   # machine screw in a brass insert: report the engaged length instead
         a,b=shape(n).BoundBox,shape(thread_part).BoundBox;thread=round(min(a.ZMax,b.ZMax)-max(a.ZMin,b.ZMin),2);key='engaged_length_mm'
     else:thread=round(overlap(shape(n),shape(thread_part)),3);key='thread_mm3'
     report['screws'].append({'screw':n,'threads_into':thread_part,key:thread,'head_seats_on':seat_part,'seat_mm3':round(overlap(sh,shape(seat_part)),3)})
@@ -128,6 +129,19 @@ report['thinnest_skin_mm']={'pressure_groove_A':round(skin(H.ph_outer(),161.45,1
     'nose_over_channels':round(min(H.nose_r(J['channel_x'][0]+i*(J['joint_face_x']-.6-J['channel_x'][0])/16) for i in range(17))-J['channel_r'],2),
     'nose_over_carrier_groove':round(min(H.nose_r(x) for x in J['carrier_groove'][:2])-J['carrier_groove'][2],2)}
 
+# 7. Closing the handle: the upper half is lowered straight onto the lower half with the ESP32 and its tray already in place.
+# Behind the heel USB-C slot the wall is thinned from the split up, so nothing may touch on the way down.
+heel_up=shape('02_Handle_Upper').common(Part.makeBox(16,60,40,V(-1,-30,-1)))
+report['handle_closing']=[]
+for i in range(1,81):
+    v=sum(overlap(heel_up.translated(V(0,0,i*.25)),shape(m)) for m in ['REF_ESP32_DevKit_38pin','03_Controller_Tray'])
+    if v>TOL:report['handle_closing'].append({'lift_mm':i*.25,'mm3':round(v,4)})
+
+# 8. ESP32 header pins: below the tray floor they hang between the battery cradle and the barrel wall.
+pins_below=shape('REF_ESP32_DevKit_38pin').common(Part.makeBox(200,100,50,V(-50,-50,-49.65)))   # under the tray floor (Z .35)
+report['esp32_pins_below_tray_gap_mm']={m:round(pins_below.distToShape(shape(m))[0],2) for m in
+    ['01_Handle_Lower','03_Controller_Tray','REF_18650_67x18p6','REF_Heel_Screw_M3x16_1','REF_Heel_Screw_M3x16_2']}
+
 (OUT/'validation/assembly_checks.json').write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=1),flush=True)
 for config in ['pressure','vibration']:assert not report[f'static_{config}']['collisions'],f'Static collision ({config})'
@@ -146,4 +160,6 @@ for tag in ['pressure','vibration']:
     assert all(r['collides'] for r in j['wrong_angle_6mm_in']),f'Head enters at a wrong angle ({tag})'
 t=list(report['carrier_tab'].values());assert t[0]>TOL and t[-1]>TOL and max(t[1:-1])<TOL,'Carrier tab stops'
 assert min(report['thinnest_skin_mm'].values())>=1.2,'Skin under 1.2 mm'
+assert not report['handle_closing'],'Upper half hits the ESP32 or its tray while closing'
+assert min(report['esp32_pins_below_tray_gap_mm'].values())>=.3,'ESP32 header pins under 0.3 mm from the handle, tray, cell or heel screws'
 print('ASSEMBLY_AND_TRAVEL_PASSED')

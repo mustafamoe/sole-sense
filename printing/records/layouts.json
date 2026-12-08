@@ -1,6 +1,6 @@
 [
   {
-    "file": "SoleSense_01_Print_First_A1mini_PLA.3mf",
+    "file": "SoleSense_01_Print_First_X1E_PETG.3mf",
     "plate": "01_Print_First",
     "title": "Print first: fit coupons 52-54 and all spiral diaphragms",
     "objects": [
@@ -16,8 +16,8 @@
           5.0
         ],
         "center_xy_mm": [
-          96.949,
-          76.501
+          107.953,
+          114.501
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 2204
@@ -34,8 +34,8 @@
           16.0
         ],
         "center_xy_mm": [
-          33.603,
-          76.501
+          44.607,
+          114.501
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 8580
@@ -52,8 +52,8 @@
           19.25
         ],
         "center_xy_mm": [
-          153.346,
-          76.501
+          164.35,
+          114.501
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 8918
@@ -64,6 +64,7 @@
         "profile": "diaphragm",
         "overrides": {
           "sparse_infill_density": "100%",
+          "elefant_foot_compensation": "0",
           "enable_support": "0",
           "brim_type": "no_brim",
           "outer_wall_speed": "30",
@@ -77,8 +78,8 @@
           1.6
         ],
         "center_xy_mm": [
-          22.511,
-          113.345
+          194.245,
+          114.501
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 5458
@@ -89,6 +90,7 @@
         "profile": "diaphragm",
         "overrides": {
           "sparse_infill_density": "100%",
+          "elefant_foot_compensation": "0",
           "enable_support": "0",
           "brim_type": "no_brim",
           "outer_wall_speed": "30",
@@ -102,8 +104,8 @@
           1.6
         ],
         "center_xy_mm": [
-          49.506,
-          113.345
+          221.241,
+          114.501
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 5456
@@ -114,6 +116,7 @@
         "profile": "diaphragm",
         "overrides": {
           "sparse_infill_density": "100%",
+          "elefant_foot_compensation": "0",
           "enable_support": "0",
           "brim_type": "no_brim",
           "outer_wall_speed": "30",
@@ -127,8 +130,8 @@
           1.6
         ],
         "center_xy_mm": [
-          76.502,
-          113.345
+          87.506,
+          151.345
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 5454
@@ -139,6 +142,7 @@
         "profile": "diaphragm",
         "overrides": {
           "sparse_infill_density": "100%",
+          "elefant_foot_compensation": "0",
           "enable_support": "0",
           "brim_type": "no_brim",
           "outer_wall_speed": "30",
@@ -152,8 +156,8 @@
           1.6
         ],
         "center_xy_mm": [
-          103.498,
-          113.345
+          114.502,
+          151.345
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 5454
@@ -164,6 +168,7 @@
         "profile": "diaphragm",
         "overrides": {
           "sparse_infill_density": "100%",
+          "elefant_foot_compensation": "0",
           "enable_support": "0",
           "brim_type": "no_brim",
           "outer_wall_speed": "30",
@@ -177,8 +182,8 @@
           1.6
         ],
         "center_xy_mm": [
-          130.494,
-          113.345
+          141.498,
+          151.345
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 5452
@@ -189,6 +194,7 @@
         "profile": "diaphragm",
         "overrides": {
           "sparse_infill_density": "100%",
+          "elefant_foot_compensation": "0",
           "enable_support": "0",
           "brim_type": "no_brim",
           "outer_wall_speed": "30",
@@ -202,8 +208,8 @@
           1.6
         ],
         "center_xy_mm": [
-          157.489,
-          113.345
+          168.494,
+          151.345
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 5452
@@ -211,7 +217,7 @@
     ]
   },
   {
-    "file": "SoleSense_02_Pressure_Head_A1mini_PLA.3mf",
+    "file": "SoleSense_02_Pressure_Head_X1E_PETG.3mf",
     "plate": "02_Pressure_Head",
     "title": "Pressure head 61-65, 68-70 and bench calibration tip 71 (diaphragms are on plate 01)",
     "objects": [
@@ -230,8 +236,8 @@
           12.4
         ],
         "center_xy_mm": [
-          54.525,
-          77.501
+          46.081,
+          121.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 12246
@@ -250,8 +256,8 @@
           12.395
         ],
         "center_xy_mm": [
-          125.475,
-          77.501
+          117.031,
+          121.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 19468
@@ -270,8 +276,8 @@
           2.8
         ],
         "center_xy_mm": [
-          42.055,
-          106.4
+          165.004,
+          121.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 436
@@ -291,8 +297,8 @@
           4.95
         ],
         "center_xy_mm": [
-          83.15,
-          106.4
+          206.099,
+          121.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 2124
@@ -311,8 +317,8 @@
           6.0
         ],
         "center_xy_mm": [
-          129.445,
-          106.4
+          121.001,
+          144.4
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 1284
@@ -331,8 +337,8 @@
           20.0
         ],
         "center_xy_mm": [
-          143.444,
-          106.4
+          134.999,
+          144.4
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 1680
@@ -352,8 +358,8 @@
           17.4
         ],
         "center_xy_mm": [
-          64.602,
-          106.4
+          187.551,
+          121.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 2282
@@ -373,8 +379,8 @@
           11.2
         ],
         "center_xy_mm": [
-          115.046,
-          106.4
+          237.995,
+          121.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 2318
@@ -393,8 +399,8 @@
           14.0
         ],
         "center_xy_mm": [
-          99.648,
-          106.4
+          222.597,
+          121.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 1788
@@ -402,7 +408,7 @@
     ]
   },
   {
-    "file": "SoleSense_03_Vibration_Head_A1mini_PLA.3mf",
+    "file": "SoleSense_03_Vibration_Head_X1E_PETG.3mf",
     "plate": "03_Vibration_Head",
     "title": "Vibration head 74-77",
     "objects": [
@@ -421,8 +427,8 @@
           12.4
         ],
         "center_xy_mm": [
-          38.779,
-          90.0
+          76.779,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 8062
@@ -441,8 +447,8 @@
           12.395
         ],
         "center_xy_mm": [
-          85.029,
-          90.0
+          123.029,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 11080
@@ -461,8 +467,8 @@
           2.8
         ],
         "center_xy_mm": [
-          151.847,
-          90.0
+          189.847,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 436
@@ -482,8 +488,8 @@
           12.6
         ],
         "center_xy_mm": [
-          123.752,
-          90.0
+          161.752,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 3500
@@ -491,7 +497,7 @@
     ]
   },
   {
-    "file": "SoleSense_04_Handle_Halves_and_Trays_A1mini_PLA.3mf",
+    "file": "SoleSense_04_Handle_Halves_and_Trays_X1E_PETG.3mf",
     "plate": "04_Handle_Halves_and_Trays",
     "title": "Handle halves 01/02, trays 03/04 and display retainer 30",
     "objects": [
@@ -503,15 +509,15 @@
         "print_orientation": "flat",
         "size_mm": [
           150.0,
-          49.0,
+          48.4,
           34.89
         ],
         "center_xy_mm": [
-          90.0,
-          43.5
+          128.0,
+          81.5
         ],
         "stl_lowest_z_mm": 1.905,
-        "triangles": 39796
+        "triangles": 39744
       },
       {
         "object": "02_Handle_Upper",
@@ -525,11 +531,11 @@
           29.85
         ],
         "center_xy_mm": [
-          90.0,
-          99.0
+          89.7,
+          136.7
         ],
         "stl_lowest_z_mm": 0.061,
-        "triangles": 41578
+        "triangles": 41482
       },
       {
         "object": "03_Controller_Tray",
@@ -540,13 +546,13 @@
         },
         "print_orientation": "flat",
         "size_mm": [
-          61.2,
-          29.0,
+          68.6,
+          34.4,
           5.3
         ],
         "center_xy_mm": [
-          82.3,
-          145.499
+          207.0,
+          136.7
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 188
@@ -565,8 +571,8 @@
           2.0
         ],
         "center_xy_mm": [
-          33.2,
-          145.499
+          105.8,
+          183.199
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 52
@@ -585,8 +591,8 @@
           3.2
         ],
         "center_xy_mm": [
-          139.1,
-          145.499
+          142.5,
+          183.199
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 2572
@@ -594,7 +600,7 @@
     ]
   },
   {
-    "file": "SoleSense_05_Handle_Small_Parts_A1mini_PLA.3mf",
+    "file": "SoleSense_05_Handle_Small_Parts_X1E_PETG.3mf",
     "plate": "05_Handle_Small_Parts",
     "title": "Handle small parts 05, 12, 14, 20, 29 and plug carrier 60",
     "objects": [
@@ -612,8 +618,8 @@
           7.35
         ],
         "center_xy_mm": [
-          32.652,
-          80.601
+          61.254,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 3460
@@ -630,8 +636,8 @@
           5.8
         ],
         "center_xy_mm": [
-          90.0,
-          107.0
+          204.348,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 836
@@ -648,8 +654,8 @@
           3.65
         ],
         "center_xy_mm": [
-          159.348,
-          80.601
+          187.949,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 1504
@@ -668,8 +674,8 @@
           2.8
         ],
         "center_xy_mm": [
-          76.652,
-          80.601
+          105.254,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 1636
@@ -686,8 +692,8 @@
           1.8
         ],
         "center_xy_mm": [
-          112.202,
-          80.601
+          140.804,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 860
@@ -707,8 +713,8 @@
           10.35
         ],
         "center_xy_mm": [
-          137.55,
-          80.601
+          166.151,
+          128.0
         ],
         "stl_lowest_z_mm": 0.0,
         "triangles": 1258

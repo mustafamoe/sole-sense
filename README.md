@@ -10,7 +10,7 @@ The device explores interchangeable slim pressure and vibration heads and a repl
 
 | You want to… | Open |
 | --- | --- |
-| Print parts | [Print-first parts](hardware/print_first/) · [31 individual STLs](hardware/stl/) · [Five 3MF plates](hardware/print_plates/) · [Prepared Bambu Studio projects (A1 mini, PLA)](printing/README.md) |
+| Print parts | [Print-first parts](hardware/print_first/) · [31 individual STLs](hardware/stl/) · [Five 3MF plates](hardware/print_plates/) · [Prepared Bambu Studio projects (X1E, PETG)](printing/README.md) · [Print settings](printing/PRINT_SETTINGS.md) |
 | Edit the 3D design | [FreeCAD model](hardware/cad/SoleSense.FCStd) · [CAD and STEP files](hardware/cad/) |
 | View in another CAD tool | [Device with pressure head (STEP)](hardware/cad/SoleSense_Pressure_Assembly.step) · [with vibration head](hardware/cad/SoleSense_Vibration_Assembly.step) |
 | Build the device | [Assembly video](output/video/SoleSense_Assembly_Guide.mp4) · [Illustrated assembly PDF](output/pdf/SoleSense_Assembly_Guide.pdf) · [Build guide](hardware/docs/BUILD_GUIDE.md) · [Print-shop brief](hardware/docs/PRINT_SHOP_BRIEF.txt) |
@@ -27,7 +27,7 @@ The pressure head is a Ø24.8 mm barrel. Fit **one matched pair** of spiral diap
 This is an **experimental bench prototype**. [CAD checks](hardware/validation/) pass for solids, exports, carriage travel and stops, spring-arm clearance, screw engagement, and fitting and twisting both heads with the plug. Physical printing, fit, plastic creep/fatigue and force calibration remain outstanding.
 
 - **1, 10 and 75 gf are intended force targets**, not demonstrated accuracy. The baseline springs may bottom out before 75 gf; select and calibrate based on bench results.
-- The magnets and microSD module are sized from a photo; measure them and rebuild before printing (see [parts list](hardware/docs/SHOPPING_LIST.md)). A battery, switches, heat-set inserts, a pack of Dupont jumpers and a brass M2 screw and nut are still to buy.
+- The magnets and microSD module are sized from a photo, and the ESP32's USB-C socket overhang is assumed; measure them and rebuild before printing (see [parts list](hardware/docs/SHOPPING_LIST.md)). A battery, switches, heat-set inserts, a pack of Dupont jumpers and a brass M2 screw and nut are still to buy.
 - Heads connect through a 4-pin Dupont plug built into the joint; the joint has no detent yet. The ESP32's own ADC reads the Hall sensor; resolving 1 gf may need the optional ADS1115.
 - The nylon filament is an unrated geometry reference; firmware is not implemented.
 
@@ -36,7 +36,7 @@ See the [engineering notes](hardware/docs/ENGINEERING_NOTES.md).
 ## Assembly and printing
 
 - [Assembly video, 7:22](output/video/SoleSense_Assembly_Guide.mp4) and [illustrated 27-page PDF](output/pdf/SoleSense_Assembly_Guide.pdf): the handle electronics, both slim heads, fitting a head and first power-up, with every screw and the wiring. [Guide sources](guides/device-assembly/README.md): content, render, narration and production scripts.
-- [Prepared Bambu Studio projects](printing/README.md): five A1 mini PLA projects covering all 31 printed parts, starting with the fit coupons and spiral diaphragms.
+- [Prepared Bambu Studio projects](printing/README.md): five X1E PETG projects covering all 31 printed parts, starting with the fit coupons and spiral diaphragms.
 
 ## Repository layout
 

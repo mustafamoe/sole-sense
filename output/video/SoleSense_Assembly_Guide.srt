@@ -51,225 +51,229 @@ Check the modules against this list.
 Each has a printed seat.
 
 14
-00:01:06,363 --> 00:01:10,927
-The magnets and micro SD board were sized from a photo, so measure them first.
+00:01:06,363 --> 00:01:15,977
+The magnets and micro SD board were sized from a photo, so measure them first, and check how far the ESP thirty two's USB C socket sticks out past its board.
 
 15
-00:01:11,147 --> 00:01:14,425
-Leave the header pins off the ESP thirty two and the display.
+00:01:16,197 --> 00:01:21,443
+The ESP thirty two keeps its soldered header pins; they pass down through slots in its tray.
 
 16
-00:01:18,700 --> 00:01:20,513
-Wire everything on the bench first.
+00:01:21,663 --> 00:01:23,595
+Leave the header pins off the display.
 
 17
-00:01:20,733 --> 00:01:26,264
-Bridge the boost module's five volt jumper and measure its output before connecting the ESP thirty two.
+00:01:26,700 --> 00:01:28,513
+Wire everything on the bench first.
 
 18
-00:01:26,484 --> 00:01:32,651
-Follow the pin map for the display, card, button and the four head plug wires, then power up once.
+00:01:28,733 --> 00:01:34,264
+Bridge the boost module's five volt jumper and measure its output before connecting the ESP thirty two.
 
 19
-00:01:42,700 --> 00:01:47,491
-Heat-set six M three inserts into the lower handle: four along the grip and two in the nose.
+00:01:34,484 --> 00:01:40,651
+Follow the pin map for the display, card, button and the four head plug wires, then power up once.
 
 20
-00:01:47,711 --> 00:01:50,948
-Press each one straight and flush, and let the handle cool.
+00:01:50,700 --> 00:01:56,826
+Heat-set four M three inserts into the lower handle, in the middle and the nose, and two into the heel of the upper handle.
 
 21
-00:01:57,700 --> 00:02:05,574
-Solder the cell tabs to the charger, strap the charger to tray zero four, and seat it in the side pod with its USB C port at the opening.
+00:01:57,046 --> 00:02:00,341
+Press each one straight and flush, and let both halves cool.
 
 22
-00:02:05,794 --> 00:02:07,662
-Then lay the cell in its two saddles.
+00:02:05,700 --> 00:02:14,306
+Solder the cell tabs to the charger, strap the charger to tray zero four, and seat it in the side pod with its USB C port just behind the side slot.
 
 23
-00:02:16,700 --> 00:02:22,820
-Strap the micro SD module to tray zero five, card slot forward, and set it on its supports.
+00:02:14,526 --> 00:02:16,394
+Then lay the cell in its two saddles.
 
 24
-00:02:23,040 --> 00:02:30,252
-Strap the boost module to shelf twenty, input end toward the heel, and screw the shelf to the four columns with M two by eight screws.
+00:02:24,700 --> 00:02:30,820
+Strap the micro SD module to tray zero five, card slot forward, and set it on its supports.
 
 25
-00:02:37,700 --> 00:02:44,391
-Lay the ESP thirty two on tray zero three with its USB C end against the two heel stops, and strap it down.
+00:02:31,040 --> 00:02:38,252
+Strap the boost module to shelf twenty, input end toward the heel, and screw the shelf to the four columns with M two by eight screws.
 
 26
-00:02:44,611 --> 00:02:46,170
-Set the tray above the battery.
+00:02:45,700 --> 00:02:55,596
+Lower the ESP thirty two onto tray zero three so its header pins drop through the two long slots, with its USB C end against the two heel stops, and strap it down.
 
 27
-00:02:46,390 --> 00:02:48,709
-Its port lines up with the opening in the heel.
+00:02:55,816 --> 00:02:57,374
+Set the tray above the battery.
 
 28
-00:02:55,700 --> 00:02:57,128
-Turn the upper handle over.
+00:02:57,594 --> 00:03:02,061
+Its port now sits just behind the heel wall, ready for the slot in the upper half.
 
 29
-00:02:57,348 --> 00:03:04,028
-Lay the display face down in its pod, pins toward the slot, and fit retainer thirty with two M two by eight screws.
+00:03:05,700 --> 00:03:07,128
+Turn the upper handle over.
 
 30
-00:03:04,248 --> 00:03:07,665
-Drop in the button cap and glue the slide switch under the heel slot.
+00:03:07,348 --> 00:03:14,028
+Lay the display face down in its pod, pins toward the slot, and fit retainer thirty with two M two by eight screws.
 
 31
-00:03:16,700 --> 00:03:20,637
-Fit the tactile switch on button platform twenty nine and screw it down.
+00:03:14,248 --> 00:03:17,665
+Drop in the button cap and glue the slide switch under the heel slot.
 
 32
-00:03:20,857 --> 00:03:28,736
-Glue the female end of the four way jumper into plug carrier sixty, with wire one at the bottom and a small capacitor across wires one and two.
+00:03:26,700 --> 00:03:30,637
+Fit the tactile switch on button platform twenty nine and screw it down.
 
 33
-00:03:28,956 --> 00:03:34,861
-Run the wires back through clamp fourteen, leaving about twenty millimetres of slack so the carrier can turn.
+00:03:30,857 --> 00:03:38,736
+Glue the female end of the four way jumper into plug carrier sixty, with wire one at the bottom and a small capacitor across wires one and two.
 
 34
-00:03:38,700 --> 00:03:42,977
-Lay the plug carrier's disc in the lower nose groove, with its tab in the pocket.
+00:03:38,956 --> 00:03:44,861
+Run the wires back through clamp fourteen, leaving about twenty millimetres of slack so the carrier can turn.
 
 35
-00:03:43,197 --> 00:03:47,496
-Lower the upper handle into place, making sure no wire is caught at the seam.
+00:03:48,700 --> 00:03:52,977
+Lay the plug carrier's disc in the lower nose groove, with its tab in the pocket.
 
 36
-00:03:47,716 --> 00:03:51,885
-Fit six M three by sixteen screws into the inserts and tighten them evenly.
+00:03:53,197 --> 00:03:57,508
+Lower the upper handle straight down, making sure no wire is caught at the seam.
 
 37
-00:03:52,105 --> 00:03:53,998
-The carrier should still turn freely.
+00:03:57,728 --> 00:04:03,430
+Fit four M three by sixteen screws from above, and two from below at the heel, and tighten them evenly.
 
 38
-00:03:58,700 --> 00:04:01,628
-Start the pressure head with magnet cap sixty five.
+00:04:03,650 --> 00:04:05,543
+The carrier should still turn freely.
 
 39
-00:04:01,848 --> 00:04:08,110
-Let the two disc magnets snap together, glue the stack into the rear pocket flush with the face, and let it cure.
+00:04:08,700 --> 00:04:11,628
+Start the pressure head with magnet cap sixty five.
 
 40
-00:04:08,330 --> 00:04:11,625
-Then press the brass M two nut into the hex pocket on the front.
+00:04:11,848 --> 00:04:18,110
+Let the two disc magnets snap together, glue the stack into the rear pocket flush with the face, and let it cure.
 
 41
-00:04:17,700 --> 00:04:21,242
-Thread the brass screw in from the tip end of carriage front sixty nine.
+00:04:18,330 --> 00:04:21,625
+Then press the brass M two nut into the hex pocket on the front.
 
 42
-00:04:21,462 --> 00:04:27,653
-Slide on diaphragm sixty seven, spacer sixty eight, diaphragm sixty six and the magnet cap.
+00:04:27,700 --> 00:04:31,242
+Thread the brass screw in from the tip end of carriage front sixty nine.
 
 43
-00:04:27,873 --> 00:04:31,995
-Tighten until snug only, holding the rims so the thin arms are not twisted.
+00:04:31,462 --> 00:04:37,653
+Slide on diaphragm sixty seven, spacer sixty eight, diaphragm sixty six and the magnet cap.
 
 44
-00:04:38,700 --> 00:04:44,340
-Push the male header into plug holder sixty three, long pins pointing back, pin one at the bottom.
+00:04:37,873 --> 00:04:41,995
+Tighten until snug only, holding the rims so the thin arms are not twisted.
 
 45
-00:04:44,560 --> 00:04:48,810
-Pass the forty nine E's leads through puck sixty four, flat face forward.
+00:04:48,700 --> 00:04:54,340
+Push the male header into plug holder sixty three, long pins pointing back, pin one at the bottom.
 
 46
-00:04:49,030 --> 00:04:53,142
-Solder V C C, ground and output to pins one, two and three.
+00:04:54,560 --> 00:04:58,810
+Pass the forty nine E's leads through puck sixty four, flat face forward.
 
 47
-00:04:53,362 --> 00:04:54,729
-Pin four stays empty.
+00:04:59,030 --> 00:05:03,142
+Solder V C C, ground and output to pins one, two and three.
 
 48
-00:05:00,700 --> 00:05:04,337
-Set the plug holder and the puck into lower shell sixty two together.
+00:05:03,362 --> 00:05:04,729
+Pin four stays empty.
 
 49
-00:05:04,557 --> 00:05:10,157
-Lay the carriage stack in front, with both diaphragm rims in their grooves and the key on the collar pointing up.
+00:05:10,700 --> 00:05:14,337
+Set the plug holder and the puck into lower shell sixty two together.
 
 50
-00:05:10,377 --> 00:05:13,895
-The magnet now faces the sensor, five millimetres away.
+00:05:14,557 --> 00:05:20,157
+Lay the carriage stack in front, with both diaphragm rims in their grooves and the key on the collar pointing up.
 
 51
-00:05:22,700 --> 00:05:24,397
-Fit upper shell sixty one.
+00:05:20,377 --> 00:05:23,895
+The magnet now faces the sensor, five millimetres away.
 
 52
-00:05:24,617 --> 00:05:30,157
-Screw the halves together from below: M two by eight at the rear and front, M two by twelve in the middle.
+00:05:32,700 --> 00:05:34,397
+Fit upper shell sixty one.
 
 53
-00:05:30,377 --> 00:05:31,373
-Press the blue tip.
+00:05:34,617 --> 00:05:40,157
+Screw the halves together from below: M two by eight at the rear and front, M two by twelve in the middle.
 
 54
-00:05:31,593 --> 00:05:34,132
-It should move about two millimetres and spring back.
+00:05:40,377 --> 00:05:41,373
+Press the blue tip.
 
 55
-00:05:41,700 --> 00:05:45,361
-Glue the filament into cartridge seventy with thirty eight millimetres free.
+00:05:41,593 --> 00:05:44,132
+It should move about two millimetres and spring back.
 
 56
-00:05:45,581 --> 00:05:49,966
-Hold the blue tip, push the cartridge in, and twist it thirty degrees to lock.
+00:05:51,700 --> 00:05:55,361
+Glue the filament into cartridge seventy with thirty eight millimetres free.
 
 57
-00:05:50,186 --> 00:05:52,620
-Holding the tip keeps the twist off the springs.
+00:05:55,581 --> 00:05:59,966
+Hold the blue tip, push the cartridge in, and twist it thirty degrees to lock.
 
 58
-00:05:59,700 --> 00:06:07,178
-For the vibration head, push the second header into plug holder seventy six, pin one at the bottom, and wire it to the driver board.
+00:06:00,186 --> 00:06:02,620
+Holding the tip keeps the twist off the springs.
 
 59
-00:06:07,398 --> 00:06:09,804
-Stick the motor inside dome seventy seven.
+00:06:09,700 --> 00:06:17,178
+For the vibration head, push the second header into plug holder seventy six, pin one at the bottom, and wire it to the driver board.
 
 60
-00:06:10,024 --> 00:06:13,557
-Lay the holder, the board and the dome into lower shell seventy five.
+00:06:17,398 --> 00:06:19,804
+Stick the motor inside dome seventy seven.
 
 61
-00:06:20,700 --> 00:06:27,551
-Fit upper shell seventy four and screw the halves together from below: M two by eight at the rear, M two by twelve at the front.
+00:06:20,024 --> 00:06:23,557
+Lay the holder, the board and the dome into lower shell seventy five.
 
 62
-00:06:27,771 --> 00:06:32,184
-The rear of this head matches the pressure head, so it fits the handle the same way.
+00:06:30,700 --> 00:06:37,551
+Fit upper shell seventy four and screw the halves together from below: M two by eight at the rear, M two by twelve at the front.
 
 63
-00:06:38,700 --> 00:06:44,161
-Looking at the tip, hold the head with its seam turned thirty five degrees clockwise from the handle's seam.
+00:06:37,771 --> 00:06:42,184
+The rear of this head matches the pressure head, so it fits the handle the same way.
 
 64
-00:06:44,381 --> 00:06:49,348
-Push it straight in, then twist it thirty five degrees counter-clockwise until it stops.
+00:06:48,700 --> 00:06:54,161
+Looking at the tip, hold the head with its seam turned thirty five degrees clockwise from the handle's seam.
 
 65
-00:06:49,568 --> 00:06:51,728
-The seams line up and the plug is connected.
+00:06:54,381 --> 00:06:59,348
+Push it straight in, then twist it thirty five degrees counter-clockwise until it stops.
 
 66
-00:06:51,948 --> 00:06:54,514
-To remove it, twist back and pull straight out.
+00:06:59,568 --> 00:07:01,728
+The seams line up and the plug is connected.
 
 67
-00:07:00,700 --> 00:07:03,441
-Fit bench tip seventy one in place of the cartridge.
+00:07:01,948 --> 00:07:04,514
+To remove it, twist back and pull straight out.
 
 68
-00:07:03,661 --> 00:07:11,529
-Charge, switch on, and check that the Hall reading sits between about one point two and two point two volts and moves smoothly when you press the tip.
+00:07:10,700 --> 00:07:13,441
+Fit bench tip seventy one in place of the cartridge.
 
 69
-00:07:11,749 --> 00:07:13,954
+00:07:13,661 --> 00:07:21,529
+Charge, switch on, and check that the Hall reading sits between about one point two and two point two volts and moves smoothly when you press the tip.
+
+70
+00:07:21,749 --> 00:07:23,954
 Then calibrate against a checked balance.

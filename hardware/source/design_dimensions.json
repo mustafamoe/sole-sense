@@ -38,7 +38,7 @@
     3.6,
     8.0
   ],
-  "flexure_material": "PLA assumption; actual filament and process must be tested",
+  "flexure_material": "PETG for the first build; the actual filament and process must be tested",
   "compression_stop_mm": 2.0,
   "extension_stop_mm": 0.6,
   "magnet_mm": [
@@ -67,12 +67,29 @@
   ],
   "carriage_screw": "brass M2 x 30 with brass M2 nut",
   "nose_screws": "2 x M3 x 16 into heat-set inserts",
+  "usb_c_slot_mm": [
+    10.0,
+    4.0
+  ],
+  "usb_c_wall_at_slot_mm": 1.2,
+  "esp32_socket_face_x_mm": 1.4,
+  "esp32_header_pins_below_board_mm": 8.5,
+  "esp32_pin_slots_mm": [
+    50.92,
+    3.2
+  ],
+  "controller_tray_width_mm": [
+    29.0,
+    34.4
+  ],
+  "pod_face_y_mm": -25.4,
+  "heel_screws": "2 x M3 x 16 from below into heat-set inserts in the upper half",
   "controller": "ESP32-WROOM-32 development board, 38 pins, USB-C, CP2102",
   "display": "0.96 in SSD1306 I2C OLED, GME12864-13, 4 pins (GND VCC SCL SDA), two-colour",
   "charger": "TP4056 USB-C charger with DW01 protection (HiLetgo, HW-373 V1.2.1)",
   "boost": "EC Buying TPS61088 boost module, set to 5 V",
   "storage": "Mini microSD SPI module, 3.3 V, 6 pins (WWZMDiB)",
   "filament_axis_y_mm": 0,
-  "printer_assumption": "FDM 0.4 mm nozzle, 0.2 mm layer, PLA for bench prototype; coupons required",
-  "date": "2026-11-23"
+  "printer_assumption": "FDM 0.4 mm nozzle, 0.2 mm layer, PETG for bench prototype; coupons required",
+  "date": "2026-11-25"
 }

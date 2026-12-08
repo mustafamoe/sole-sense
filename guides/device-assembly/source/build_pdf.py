@@ -68,7 +68,7 @@ for j,(view,title,note) in enumerate(panels):
 finish()
 page_header('Ports and sensor gap','REFERENCE  /  HANDLE PORTS + PRESSURE SENSING',PORTS)
 imagefit(Image.open(GUIDE/'assets/ports_end.png'),22,108,393,240)
-para('<b>Two USB-C ports.</b> The heel opening reaches the ESP32 for programming; the side pod reaches the TP4056 charger. Both take a standard USB-C plug. <b>Switch off before programming</b>: on many boards USB 5 V meets the 5V pin through only a diode.',35,352,365,'body')
+para('<b>Two USB-C ports.</b> The 10 x 4 mm heel slot reaches the ESP32 for programming; the matching slot in the side pod reaches the TP4056 charger. Each socket sits within 1.4 mm of the outside, so a standard USB-C plug pushes fully home. <b>Switch off before programming</b>: on many boards USB 5 V meets the 5V pin through only a diode.',35,352,365,'body')
 imagefit(Image.open(GUIDE/'assets/sensor_close_end.png'),430,108,380,240)
 para('<b>Gap.</b> The 49E\'s branded flat face sits 5.0 mm from the magnet stack at rest. The length of puck 64 sets the gap; a different gap needs a reprinted puck. The stack is two discs of about Ø3 x 2 mm with matching polarity.',445,352,365,'body')
 para('Estimated field: about 17 mT at rest to 50 mT at the 2 mm stop, inside the 49E\'s linear range. At 3.3 V that is roughly 0.3 V of signal over full travel. Measure your magnets; different ones change these numbers.',445,440,365,'small')

@@ -28,9 +28,11 @@ The plug is a standard 2.54 mm 1 × 4 Dupont pair. In the handle, the female hou
 
 Full table: [`flexure_sizing.json`](../validation/flexure_sizing.json). At an assumed E of 1200 MPa the baseline pair reaches the stop at about 69 gf, so **75 gf is not assured with the 1.0 mm pair**. The stiffer pair is supplied so measured stiffness and travel can guide selection. A wider arm also reduces the displacement produced by 1 gf.
 
+The first build is printed in **PETG**, which is roughly 40% less stiff than PLA. At an assumed E of 2000 MPa the baseline 1.0 mm pair reaches 75 gf at about 1.3 mm of travel (115 gf at the 2.0 mm stop) and moves about 17 µm per gram-force. The 0.8 mm pair only just reaches 75 gf before the stop (78 gf), so it is unlikely to suit PETG. These are still assumed values; measure the springs you print.
+
 Peak strain is about a third of the earlier flat cassette's, because each arm is long (about 24 mm of arc) for its travel. The model ignores fillets (the arm roots are sharp; see open items), print variation, creep and tilt. It is not a fatigue, yield, creep or service-life qualification.
 
-Printed flexure stages are feasible, as demonstrated in [Sharkey et al., 2016](https://arxiv.org/abs/1509.05394). That work does not validate this design. PLA creep and physical aging remain relevant, including below its glass-transition temperature; see [Fischbach and Weinberg, 2023](https://arxiv.org/abs/2302.11240). Use measured dwell, recovery and repeated-cycle data to evaluate the springs, especially before claiming 1 gf capability.
+Printed flexure stages are feasible, as demonstrated in [Sharkey et al., 2016](https://arxiv.org/abs/1509.05394). That work does not validate this design. Plastic creep and physical aging remain relevant for PETG as for PLA, including below the glass-transition temperature; see [Fischbach and Weinberg, 2023](https://arxiv.org/abs/2302.11240). Use measured dwell, recovery and repeated-cycle data to evaluate the springs, especially before claiming 1 gf capability.
 
 ## CAD checks and their limits
 
@@ -38,7 +40,9 @@ Printed flexure stages are feasible, as demonstrated in [Sharkey et al., 2016](h
 - `export_validation.json`: each printable STL is closed, connected, without detected self-intersections or non-manifold edges, at Z≈0, and agrees with its STEP volume within 1%.
 - `assembly_checks.json`:
   - no unexpected overlaps in the pressure or the vibration configuration;
-  - every shell screw threads into one half and seats its head on the other;
+  - every shell screw threads into one half and seats its head on the other, including the handle's heel screws, which go in from below;
+  - the upper handle half lowers straight onto the assembled lower half without touching the ESP32 or its tray;
+  - the ESP32's soldered header pins, where they hang below tray 03, keep at least 0.3 mm from the handle, the tray, the cell and the heel screws (closest today: 0.6 mm to the lower heel screw posts);
   - free carriage travel from −0.55 to +1.95 mm, with contact just past both stops;
   - nothing enters the volume the spiral arms sweep between the stops;
   - cartridge twist and withdrawal;
@@ -47,7 +51,7 @@ Printed flexure stages are feasible, as demonstrated in [Sharkey et al., 2016](h
   - the carrier tab stops;
   - the plug engagement order;
   - thinnest skins.
-- `electronics_checks.json`: a USB-C plug overmould (12.4 × 6.5 mm) reaches the ESP32 and charger ports, nothing covers the display's active area, the motor and driver board fit the vibration head, the four pins line up with the female holes in the same order as the handle wires, and the magnet's estimated field range.
+- `electronics_checks.json`: a USB-C plug's metal end passes through each 10 × 4 mm slot into the ESP32 and charger sockets while its grip (up to 12.4 × 6.5 mm) rests clear on the outside, and each socket sits no more than 2 mm behind the surface ([OpenAT Design Guide](https://makersmakingchange.github.io/OpenAT_Design_Guide/Commercial_Components/USB-Connector.html)); nothing covers the display's active area, the motor and driver board fit the vibration head, the four pins line up with the female holes in the same order as the handle wires, and the magnet's estimated field range.
 - `plate_validation.json`: millimetre units, non-overlapping placements and archive/XML integrity for geometry-only 180 × 180 mm 3MF plates.
 - `flexure_sizing.json`: reproducible beam-model sizing, explicitly unvalidated.
 
@@ -62,6 +66,7 @@ No physical print, slicer toolpath, stress analysis, fatigue test, force calibra
 - **Diaphragm rims.** Add crush ribs in the grooves if the rims rattle, and 0.4–0.5 mm root fillets on the arms once a fillet builds cleanly for all three widths (FreeCAD fails on the 0.8 and 1.0 mm arms today).
 - **Shroud arch.** The Ø17.2 mm bore in the head's rear is a round arch when printed split-face down; it may need support inside.
 - **Plug parts.** Measure a real female housing and male header and update `female_body` and `header_body_x` in `head_geometry.py`. Dupont contacts are rated for tens to a few hundred cycles.
+- **ESP32 header pins.** The pin length below the board (8.5 mm), the row spacing (25.4 mm) and the first pin's distance from the USB-C end (2.5 mm) are standard header values, not measurements. Measure them, edit `controller.header` in `purchased_parts.json` and rebuild. The first two pins pass the lower heel screw posts with 0.6 mm; if the rows are more than about 1 mm further apart, notch the posts.
 - **Moving mass.** About 3 g including magnets and screw, giving roughly a 3 gf change with orientation before taring.
 
 ## Rebuilding and checking

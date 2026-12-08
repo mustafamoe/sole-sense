@@ -5,7 +5,19 @@
     "pcb_mm": [55.0, 28.5, 1.6],
     "top_components_mm": 3.4,
     "usb_c_overhang_mm": 1.0,
-    "status": "published range 51-55 x 25.5-28 mm; envelope uses the largest. Headers assumed NOT soldered; wires solder to the pin holes from the top."
+    "status": "published range 51-55 x 25.5-28 mm; envelope uses the largest. Both 19-pin header strips are soldered on (on hand), long pins down; wires solder to the short pin ends on top.",
+  "header": {
+    "pitch_mm": 2.54,
+    "pins_per_row": 19,
+    "row_spacing_mm": 25.4,
+    "first_pin_from_usb_edge_mm": 2.5,
+    "plastic_mm": 2.5,
+    "pin_below_plastic_mm": 6.0,
+    "pin_above_board_mm": 1.4,
+    "pin_square_mm": 0.64,
+    "status": "ASSUMED standard 2.54 mm male header, not measured. Measure the pin length below the board (plastic + pin, assumed 8.5 mm), the row spacing centre to centre and the USB-C edge to the nearest pin, edit here and rebuild: the tray slots follow these numbers (they allow 1 mm either way along the board)."
+  },
+    "usb_c_overhang_note": "ASSUMED, not measured. Measure how far the USB-C socket sticks out past the board edge, then edit usb_c_overhang_mm and rebuild: the tray heel stops place the socket from it."
   },
   "display": {
     "part": "0.96 in SSD1306 I2C OLED, GME12864-13, 4 pins (GND VCC SCL SDA), two-colour",
